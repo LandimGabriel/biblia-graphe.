@@ -7,7 +7,7 @@
   const HL = ['amarelo', 'verde', 'azul', 'rosa', 'roxo'];
   G.HL = HL;
 
-  const other = (tr) => (tr === 'almeida' ? 'livre' : 'almeida');
+  const other = (tr) => G.other(tr);
 
   /* ---------- cabeçalho ---------- */
   G.renderTop = () => {
@@ -128,7 +128,7 @@
         h += '</div><div class="chap-grid">';
         for (let c = 1; c <= B.ch; c++) {
           const hasN = (G.noteIndex[sel + '.' + c] || []).length;
-          h += '<button class="chap' + (sel === G.pos.b && c === G.pos.c ? ' cur' : '') + '" data-c="' + c + '">' + c + (hasN ? '<i class="dot-note"></i>' : '') + '</button>';
+          h += '<button class="chap' + (sel === G.pos.b && c === G.pos.c ? ' cur' : '') + (G.user.read && G.user.read[sel + '.' + c] ? ' read' : '') + '" data-c="' + c + '">' + c + (hasN ? '<i class="dot-note"></i>' : '') + '</button>';
         }
         h += '</div>';
       } else {

@@ -1,0 +1,122 @@
+/* Bíblia Graphé — como as principais tradições protestantes entendem os temas em que divergem.
+   notas: "livro:referência da nota" → tema (mostra a seção no painel de estudo daquele versículo). */
+window.TRADICOES = {
+  ordem: ['presbiteriana', 'batista', 'reformada', 'luterana', 'anglicana', 'metodista', 'pentecostal'],
+  tradicoes: {
+    presbiteriana: { nome: 'Presbiterianos', doc: 'Confissão de Westminster' },
+    batista: { nome: 'Batistas', doc: 'Confissão de 1689 · Declaração da CBB' },
+    reformada: { nome: 'Reformados continentais', doc: 'Confissão Belga · Heidelberg · Dort' },
+    luterana: { nome: 'Luteranos', doc: 'Confissão de Augsburgo · Catecismo Menor' },
+    anglicana: { nome: 'Anglicanos', doc: '39 Artigos de Religião' },
+    metodista: { nome: 'Metodistas', doc: 'Artigos de Religião de Wesley' },
+    pentecostal: { nome: 'Assembleia de Deus', doc: 'Declaração de Fé das ADs' },
+  },
+  temas: {
+    batismo: {
+      nome: 'o batismo', intro: 'Quem deve ser batizado, de que modo e o que o batismo significa.',
+      pos: {
+        presbiteriana: 'Sinal e selo da aliança da graça, que une o batizado a Cristo e à igreja visível. São batizados os que professam a fé e também os filhos de pais crentes, como os filhos de Abraão recebiam a circuncisão. A aspersão e a efusão são modos adequados (CFW 28).',
+        batista: 'Ordenança para quem se arrependeu e professa fé pessoal em Cristo; por isso não se batizam bebês. O modo é a imersão, que retrata a morte, o sepultamento e a ressurreição com Cristo (1689, cap. 29).',
+        reformada: 'Como os presbiterianos: o batismo é sinal e selo das promessas de Deus, e os filhos dos crentes o recebem por pertencerem à aliança (Catecismo de Heidelberg, P. 74; Confissão Belga, art. 34).',
+        luterana: 'Não é apenas um sinal: pela Palavra unida à água, Deus concede o perdão dos pecados, livra da morte e do diabo e dá a salvação a todos os que creem. Os bebês são batizados (Catecismo Menor, IV; Confissão de Augsburgo, art. 9).',
+        anglicana: 'Sinal de profissão de fé e também sinal da regeneração, pelo qual os que o recebem corretamente são enxertados na Igreja. O batismo de crianças deve ser mantido (39 Artigos, art. 27).',
+        metodista: 'Sinal de profissão de fé e sinal da regeneração; o batismo de crianças é mantido na Igreja (Artigos de Religião, art. 17). Em geral, aceita-se aspersão, efusão ou imersão.',
+        pentecostal: 'Ordenança para quem já creu, feita por imersão, em nome do Pai, do Filho e do Espírito Santo. É testemunho público da fé, não meio de salvação. Crianças pequenas não são batizadas, mas apresentadas ao Senhor.',
+      },
+    },
+    ceia: {
+      nome: 'a Ceia do Senhor', intro: 'O que acontece quando a igreja come o pão e bebe o cálice.',
+      pos: {
+        presbiteriana: 'Cristo está presente de modo real, mas espiritual: o pão e o vinho continuam sendo pão e vinho, e pela fé os crentes são alimentados pelo corpo e pelo sangue de Cristo, por ação do Espírito Santo (CFW 29.7).',
+        batista: 'A Confissão de 1689 (30.7) ensina a mesma presença espiritual de Westminster. Muitos batistas hoje, porém, entendem a Ceia sobretudo como memorial e proclamação da morte de Cristo.',
+        reformada: 'Presença espiritual: assim como o pão e o vinho sustentam o corpo, Cristo alimenta a alma com seu corpo e sangue, recebidos pela fé por obra do Espírito (Catecismo de Heidelberg, P. 75-79; Confissão Belga, art. 35).',
+        luterana: 'Presença real: o verdadeiro corpo e sangue de Cristo estão presentes com o pão e o vinho e são recebidos por todos os que comungam, para o perdão dos pecados (Confissão de Augsburgo, art. 10; Catecismo Menor, VI).',
+        anglicana: 'O corpo de Cristo é dado, recebido e comido na Ceia somente de modo celestial e espiritual, e o meio pelo qual é recebido é a fé. A transubstanciação é rejeitada (39 Artigos, art. 28).',
+        metodista: 'Os Artigos de Wesley repetem o artigo anglicano: o corpo de Cristo é recebido de modo celestial e espiritual, pela fé, e a transubstanciação é rejeitada (art. 18). A Ceia é um meio de graça a ser buscado com frequência.',
+        pentecostal: 'Ordenança memorial: o pão e o vinho são símbolos do corpo e do sangue de Cristo, celebrados pelos crentes em memória da sua morte até que ele venha.',
+      },
+    },
+    eleicao: {
+      nome: 'a eleição e a graça', intro: 'Por que alguns creem: a escolha de Deus e a resposta humana.',
+      pos: {
+        presbiteriana: 'Eleição incondicional: antes da fundação do mundo, Deus escolheu em Cristo um povo para a salvação, por pura graça, e não por prever fé ou obras. A fé é fruto da eleição, não sua causa (CFW 3.5; 10.2).',
+        batista: 'A Confissão de 1689 ensina a mesma eleição incondicional de Westminster (cap. 3). A Declaração Doutrinária da Convenção Batista Brasileira afirma a eleição em Cristo pela graça, sem mérito humano, e destaca a responsabilidade de cada pessoa de crer.',
+        reformada: 'Eleição incondicional, definida no Sínodo de Dort (1618-1619) contra os arminianos: Deus escolheu os seus por graça, a obra de Cristo é eficaz para eles, a graça vence a resistência do pecador e os santos perseveram (Cânones de Dort; Confissão Belga, art. 16).',
+        luterana: 'Deus elegeu os seus para a salvação somente por graça, e isso é consolo para o crente. Mas os luteranos não ensinam que Deus predestinou alguém à condenação: quem se perde, perde-se por resistir à graça (Fórmula de Concórdia, art. 11).',
+        anglicana: 'O artigo 17 afirma a predestinação para a vida, decretada antes da fundação do mundo, e a apresenta como consolo para os piedosos. Há anglicanos de leitura mais calvinista e outros de leitura mais arminiana.',
+        metodista: 'Visão arminiana: pela graça preveniente, Deus capacita todas as pessoas a responder ao evangelho; a eleição é em Cristo e está ligada à fé que Deus conhece de antemão. A graça pode ser resistida (João Wesley).',
+        pentecostal: 'Visão arminiana: Deus quer que todos se salvem, a graça é oferecida a todos e pode ser rejeitada; a eleição é em Cristo, e eleitos são os que nele creem.',
+      },
+    },
+    perseveranca: {
+      nome: 'a segurança da salvação', intro: 'Quem verdadeiramente crê pode perder a salvação?',
+      pos: {
+        presbiteriana: 'Não. Os que Deus chamou eficazmente e justificou não podem cair total nem finalmente do estado de graça. Perseverarão até o fim, não por força própria, mas pela fidelidade de Deus e pela intercessão de Cristo (CFW 17).',
+        batista: 'Não. A Confissão de 1689 (cap. 17) ensina a perseverança dos santos, e a segurança da salvação dos regenerados é uma das convicções mais comuns entre os batistas.',
+        reformada: 'Não. Deus preserva os seus: eles podem cair em pecados graves, mas não perdem a fé por completo e são restaurados (Cânones de Dort, cap. 5).',
+        luterana: 'É possível cair. O crente tem plena certeza da salvação em Cristo, mas pode cair da graça pela incredulidade e pelo pecado deliberado, e ser restaurado pelo arrependimento (Confissão de Augsburgo, art. 12).',
+        anglicana: 'O artigo 16 ensina que, depois de receber o Espírito Santo, é possível afastar-se da graça e cair em pecado, e também levantar-se de novo pelo arrependimento. Há anglicanos calvinistas e arminianos neste ponto.',
+        metodista: 'É possível cair. O crente pode afastar-se da graça e se perder se abandonar a fé; por isso a vida cristã exige vigilância e busca contínua da santificação (Artigos de Religião, art. 12).',
+        pentecostal: 'É possível perder. A salvação é segura para quem permanece em Cristo, mas pode ser perdida por quem o abandona deliberadamente.',
+      },
+    },
+    governo: {
+      nome: 'o governo da igreja', intro: 'Quem governa a igreja local e como as igrejas se relacionam.',
+      pos: {
+        presbiteriana: 'Governo por presbíteros eleitos pela igreja, reunidos em concílios: conselho da igreja local, presbitério, sínodo e supremo concílio. As decisões dos concílios maiores valem para as igrejas (CFW 31).',
+        batista: 'Governo congregacional: cada igreja local é autônoma, e a assembleia dos membros tem a palavra final, sob a liderança de pastores e diáconos. As igrejas cooperam em associações e convenções, que não têm autoridade sobre elas (1689, cap. 26).',
+        reformada: 'Governo presbiteral-sinodal, com pastores, presbíteros e diáconos, e igrejas ligadas por classes e sínodos (Confissão Belga, art. 30-32).',
+        luterana: 'A Confissão de Augsburgo exige ministros chamados de forma regular para pregar e administrar os sacramentos (art. 14), mas não fixa um modelo único: há igrejas luteranas com bispos e outras com governo sinodal, como no Brasil.',
+        anglicana: 'Governo episcopal, com bispos, presbíteros e diáconos; o bispo ordena os ministros e supervisiona as igrejas da diocese (39 Artigos, art. 36).',
+        metodista: 'Governo conexional: as igrejas são ligadas por conferências, com bispos que supervisionam e nomeiam os pastores para as igrejas locais.',
+        pentecostal: 'Cada igreja ou ministério é dirigido por um pastor-presidente, com presbíteros, evangelistas e diáconos, e se liga a convenções estaduais e nacionais. O modelo varia entre os ministérios.',
+      },
+    },
+    dons: {
+      nome: 'os dons do Espírito', intro: 'Línguas, profecia e curas continuam hoje? O que é o batismo no Espírito Santo?',
+      pos: {
+        presbiteriana: 'Predomina o cessacionismo: os dons de revelação e de sinais confirmaram o ministério dos apóstolos e cessaram com a conclusão das Escrituras (CFW 1.1, 1.6). Todo crente recebe o Espírito na conversão. Há também presbiterianos continuístas, que creem que os dons continuam, sem acrescentar nada à Bíblia.',
+        batista: 'Há batistas cessacionistas e continuístas. Em geral, não veem o batismo no Espírito como uma segunda experiência: todo crente é batizado no Espírito ao se unir a Cristo (1Co 12.13). Existem também igrejas batistas renovadas, abertas aos dons.',
+        reformada: 'Majoritariamente cessacionista quanto aos dons de revelação, com ênfase na Palavra e nos sacramentos como meios ordinários da graça.',
+        luterana: 'A ênfase está nos meios da graça, a Palavra e os sacramentos, pelos quais o Espírito age. Os luteranos confessionais desconfiam de buscar experiências espirituais fora da Palavra; há também correntes carismáticas no luteranismo.',
+        anglicana: 'Posição variada: há anglicanos tradicionais e um movimento carismático forte, sobretudo na África e na América Latina.',
+        metodista: 'Wesley valorizava a experiência do Espírito e a santificação. Muitas igrejas metodistas, inclusive no Brasil, são abertas aos dons espirituais, com ênfases diferentes.',
+        pentecostal: 'Continuísta: todos os dons de 1Coríntios 12 continuam hoje. O batismo no Espírito Santo é uma experiência distinta e posterior à conversão, que dá poder para testemunhar, e tem como evidência inicial o falar em línguas.',
+      },
+    },
+    sabado: {
+      nome: 'o dia de descanso', intro: 'Como o quarto mandamento se aplica ao cristão.',
+      pos: {
+        presbiteriana: 'Sábado cristão: o quarto mandamento é moral e permanente. Desde a ressurreição, o dia de descanso passou a ser o domingo, o Dia do Senhor, dedicado ao culto e às obras de necessidade e misericórdia (CFW 21.7-8).',
+        batista: 'A Confissão de 1689 (22.7-8) ensina o mesmo que Westminster. Muitos batistas hoje veem o domingo como dia de culto e descanso, sem a observância estrita do sábado.',
+        reformada: 'O Catecismo de Heidelberg (P. 103) resume o mandamento em participar fielmente do culto no dia de descanso e em descansar das más obras todos os dias, começando já nesta vida o descanso eterno.',
+        luterana: 'O culto no domingo é um costume da igreja ligado à ressurreição, e não uma obrigação da lei de Moisés; o cristão é livre quanto aos dias, mas deve ouvir e honrar a Palavra (Confissão de Augsburgo, art. 28; Catecismo Menor).',
+        anglicana: 'O domingo é o Dia do Senhor, dia de culto e de descanso; a guarda do dia é valorizada, em geral com menos rigor que entre os puritanos.',
+        metodista: 'O domingo é o Dia do Senhor, dedicado ao culto e às boas obras; Wesley defendia uma guarda séria do dia.',
+        pentecostal: 'O domingo é o dia de culto, por causa da ressurreição; rejeita-se a obrigação de guardar o sábado do sétimo dia.',
+      },
+    },
+    fim: {
+      nome: 'a volta de Cristo e o milênio', intro: 'A segunda vinda, o juízo e o reino de mil anos de Apocalipse 20.',
+      pos: {
+        presbiteriana: 'Cristo voltará de modo visível para ressuscitar os mortos, julgar o mundo e consumar o reino (CFW 33). Quanto ao milênio, predominam o amilenismo (o milênio é o reinado atual de Cristo) e o pós-milenismo.',
+        batista: 'Os batistas variam: há amilenistas, pré-milenistas históricos e pré-milenistas dispensacionalistas, que esperam o arrebatamento da Igreja antes da Grande Tribulação. A Confissão de 1689 afirma a volta visível e o juízo final (cap. 32).',
+        reformada: 'Predomina o amilenismo: o milênio representa o reinado de Cristo desde a sua ressurreição até a sua volta, quando haverá o juízo final (Confissão Belga, art. 37).',
+        luterana: 'Amilenista: a Confissão de Augsburgo (art. 17) rejeita a ideia de um reino terreno dos santos antes da ressurreição dos mortos; Cristo voltará para o juízo final.',
+        anglicana: 'Afirmam a volta de Cristo e o juízo final, como nos Credos; não há posição oficial sobre o milênio, e predomina a leitura amilenista.',
+        metodista: 'Afirmam a volta de Cristo e o juízo final; não há posição oficial sobre o milênio.',
+        pentecostal: 'Pré-milenista e dispensacionalista: arrebatamento da Igreja antes da Grande Tribulação, volta visível de Cristo e reino literal de mil anos na terra.',
+      },
+    },
+  },
+  notas: {
+    '39:3:13-17': 'batismo', '43:2:38-39': 'batismo', '43:16:31-34': 'batismo', '40:10:13-16': 'batismo', '44:6:3-4': 'batismo', '0:17:9-14': 'batismo',
+    '39:26:26-29': 'ceia', '41:22:19-20': 'ceia', '42:6:53-56': 'ceia',
+    '43:13:48': 'eleicao', '44:8:29-30': 'eleicao', '44:9:10-13': 'eleicao', '44:9:14-18': 'eleicao', '42:6:37': 'eleicao', '42:6:44': 'eleicao', '39:20:28': 'eleicao',
+    '42:10:27-29': 'perseveranca', '41:22:31-32': 'perseveranca', '44:8:35-39': 'perseveranca',
+    '43:14:23': 'governo', '43:15:1-29': 'governo', '39:18:15-20': 'governo',
+    '43:2:1-4': 'dons', '43:8:14-17': 'dons', '43:19:1-7': 'dons',
+    '40:2:27-28': 'sabado', '0:2:2-3': 'sabado', '44:14:5-6': 'sabado',
+    '39:24:34': 'fim',
+  },
+};

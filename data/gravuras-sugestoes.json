@@ -1,261 +1,255 @@
 [
  {
   "livro": "gn",
-  "ref": "intro",
-  "titulo": "A criação da luz",
-  "busca": "Gustave Doré The Creation of Light"
+  "ref": "Gn 6.14-22",
+  "titulo": "Noé constrói a arca",
+  "busca": "Schnorr von Carolsfeld Noah building the ark Bibel in Bildern"
  },
  {
   "livro": "gn",
-  "ref": "Gn 3.22-24",
-  "titulo": "Adão e Eva expulsos do Éden",
-  "busca": "Gustave Doré Adam and Eve are driven out of Eden"
+  "ref": "Gn 18.1-15",
+  "titulo": "Abraão recebe os três visitantes",
+  "busca": "Gustave Doré Abraham and the Three Angels"
  },
  {
   "livro": "gn",
-  "ref": "Gn 4.8",
-  "titulo": "Caim mata Abel",
-  "busca": "Gustave Doré Cain slays Abel"
+  "ref": "Gn 21.14-19",
+  "titulo": "Agar e Ismael no deserto",
+  "busca": "Gustave Doré Hagar in the Wilderness"
  },
  {
   "livro": "gn",
-  "ref": "Gn 7",
-  "titulo": "O dilúvio",
-  "busca": "Gustave Doré The Deluge"
+  "ref": "Gn 24.15-27",
+  "titulo": "Rebeca junto ao poço",
+  "busca": "Gustave Doré Eliezer and Rebekah"
  },
  {
   "livro": "gn",
-  "ref": "Gn 8.6-12",
-  "titulo": "A pomba enviada da arca",
-  "busca": "Gustave Doré The Dove Sent Forth from the Ark"
+  "ref": "Gn 37.23-28",
+  "titulo": "José vendido pelos irmãos",
+  "busca": "Gustave Doré Joseph Sold into Egypt"
  },
  {
   "livro": "gn",
-  "ref": "Gn 11.1-9",
-  "titulo": "A confusão das línguas (Babel)",
-  "busca": "Gustave Doré The Confusion of Tongues"
- },
- {
-  "livro": "gn",
-  "ref": "Gn 12.1-9",
-  "titulo": "Abraão a caminho de Canaã",
-  "busca": "Gustave Doré Abraham Journeying into the Land of Canaan"
- },
- {
-  "livro": "gn",
-  "ref": "Gn 19.24-28",
-  "titulo": "A destruição de Sodoma",
-  "busca": "Gustave Doré Destruction of Sodom"
- },
- {
-  "livro": "gn",
-  "ref": "Gn 22.1-14",
-  "titulo": "A prova da fé de Abraão",
-  "busca": "Gustave Doré Abraham sacrifice of Isaac"
- },
- {
-  "livro": "gn",
-  "ref": "Gn 28.10-22",
-  "titulo": "O sonho de Jacó",
-  "busca": "Gustave Doré Jacob's Dream"
- },
- {
-  "livro": "gn",
-  "ref": "Gn 32.24-32",
-  "titulo": "Jacó luta com o anjo",
-  "busca": "Gustave Doré Jacob Wrestling with the Angel"
- },
- {
-  "livro": "gn",
-  "ref": "Gn 45.1-15",
-  "titulo": "José se revela aos irmãos",
-  "busca": "Gustave Doré Joseph Makes Himself Known to His Brethren"
+  "ref": "Gn 41.14-36",
+  "titulo": "José interpreta os sonhos de Faraó",
+  "busca": "Gustave Doré Joseph Interpreting Pharaoh's Dream"
  },
  {
   "livro": "ex",
-  "ref": "intro",
-  "titulo": "Moisés desce do Sinai com as tábuas",
-  "busca": "Gustave Doré Moses Coming Down from Mount Sinai"
+  "ref": "Êx 2.1-10",
+  "titulo": "Moisés salvo das águas",
+  "busca": "Gustave Doré Moses in the Bulrushes"
  },
  {
   "livro": "ex",
-  "ref": "Ex 14.21-31",
-  "titulo": "Os egípcios afogados no mar Vermelho",
-  "busca": "Gustave Doré The Egyptians Drowned in the Red Sea"
+  "ref": "Êx 3.1-6",
+  "titulo": "Moisés diante da sarça ardente",
+  "busca": "Schnorr von Carolsfeld Moses burning bush"
+ },
+ {
+  "livro": "ex",
+  "ref": "Êx 12.29-32",
+  "titulo": "A morte dos primogênitos do Egito",
+  "busca": "Gustave Doré Death of the Firstborn"
+ },
+ {
+  "livro": "ex",
+  "ref": "Êx 17.8-13",
+  "titulo": "Moisés de braços erguidos",
+  "busca": "Schnorr von Carolsfeld Moses Aaron Hur battle Amalek"
+ },
+ {
+  "livro": "ex",
+  "ref": "Êx 32.15-20",
+  "titulo": "Moisés quebra as tábuas da Lei",
+  "busca": "Gustave Doré Moses Breaking the Tables of the Law"
  },
  {
   "livro": "nm",
-  "ref": "Nm 21.4-9",
-  "titulo": "A serpente de bronze",
-  "busca": "Gustave Doré The Brazen Serpent"
+  "ref": "Nm 13.23-27",
+  "titulo": "Os espias voltam de Canaã",
+  "busca": "Gustave Doré The Return of the Spies from the Land of Promise"
  },
  {
-  "livro": "dt",
-  "ref": "Dt 34",
-  "titulo": "A morte de Moisés",
-  "busca": "Gustave Doré Death of Moses"
+  "livro": "nm",
+  "ref": "Nm 22.21-35",
+  "titulo": "Balaão e o anjo",
+  "busca": "Gustave Doré Balaam and the Angel"
  },
  {
   "livro": "js",
-  "ref": "Js 6",
-  "titulo": "A queda das muralhas de Jericó",
-  "busca": "Gustave Doré The Walls of Jericho Falling Down"
+  "ref": "Js 10.12-14",
+  "titulo": "Josué manda o sol parar",
+  "busca": "Gustave Doré Joshua Commanding the Sun to Stand Still"
  },
  {
   "livro": "jz",
-  "ref": "Jz 16.23-31",
-  "titulo": "Sansão destrói o templo",
-  "busca": "Gustave Doré Samson Destroying the Temple"
+  "ref": "Jz 11.34-35",
+  "titulo": "A filha de Jefté",
+  "busca": "Gustave Doré Jephthah's Daughter Coming to Meet Her Father"
  },
  {
-  "livro": "rt",
-  "ref": "intro",
-  "titulo": "Rute e Noemi",
-  "busca": "Gustave Doré Naomi and Her Daughters-in-Law"
+  "livro": "jz",
+  "ref": "Jz 16.4-21",
+  "titulo": "Sansão e Dalila",
+  "busca": "Gustave Doré Samson and Delilah"
  },
  {
   "livro": "1sm",
-  "ref": "1Sm 17",
-  "titulo": "Davi e Golias",
-  "busca": "Gustave Doré David Slays Goliath"
- },
- {
-  "livro": "2sm",
-  "ref": "2Sm 18.33",
-  "titulo": "Davi chora Absalão",
-  "busca": "Gustave Doré David Mourning the Death of Absalom"
- },
- {
-  "livro": "1rs",
-  "ref": "1Rs 3.16-28",
-  "titulo": "O julgamento de Salomão",
-  "busca": "Gustave Doré The Judgment of Solomon"
- },
- {
-  "livro": "2rs",
-  "ref": "2Rs 2.11",
-  "titulo": "Elias arrebatado ao céu",
-  "busca": "Gustave Doré Elijah Taken up to Heaven in a Chariot of Fire"
- },
- {
-  "livro": "ne",
-  "ref": "intro",
-  "titulo": "Reconstrução dos muros de Jerusalém",
-  "busca": "Gustave Doré Rebuilding the Temple"
- },
- {
-  "livro": "et",
-  "ref": "intro",
-  "titulo": "Ester acusa Hamã",
-  "busca": "Gustave Doré Esther Accusing Haman"
- },
- {
-  "livro": "jo-b",
-  "ref": "intro",
-  "titulo": "Jó e seus amigos",
-  "busca": "Gustave Doré Job and His Friends"
+  "ref": "1Sm 16.23",
+  "titulo": "Davi toca harpa para Saul",
+  "busca": "Schnorr von Carolsfeld David plays the harp before Saul"
  },
  {
   "livro": "sl",
   "ref": "intro",
-  "titulo": "Davi toca a harpa",
-  "busca": "engraving David playing the harp 19th century Bible illustration"
+  "titulo": "Davi, o salmista (pode usar o mesmo arquivo de 1Sm 16.23)",
+  "busca": "Schnorr von Carolsfeld David playing harp"
  },
  {
-  "livro": "is",
+  "livro": "1sm",
+  "ref": "1Sm 18.10-11",
+  "titulo": "Saul tenta matar Davi",
+  "busca": "Gustave Doré Saul Attempts the Life of David"
+ },
+ {
+  "livro": "1sm",
+  "ref": "1Sm 28.7-14",
+  "titulo": "Saul e a médium de En-Dor",
+  "busca": "Gustave Doré The Witch of Endor"
+ },
+ {
+  "livro": "1rs",
+  "ref": "1Rs 10.1-13",
+  "titulo": "A rainha de Sabá visita Salomão",
+  "busca": "Gustave Doré The Queen of Sheba Visits Solomon"
+ },
+ {
+  "livro": "1rs",
+  "ref": "1Rs 18.36-40",
+  "titulo": "Elias e os profetas de Baal",
+  "busca": "Gustave Doré Slaughter of the Prophets of Baal"
+ },
+ {
+  "livro": "1rs",
+  "ref": "1Rs 19.4-8",
+  "titulo": "Elias alimentado pelo anjo",
+  "busca": "Gustave Doré Elijah Nourished by an Angel"
+ },
+ {
+  "livro": "ed",
   "ref": "intro",
-  "titulo": "O profeta Isaías",
-  "busca": "Gustave Doré Isaiah"
- },
- {
-  "livro": "jr",
-  "ref": "intro",
-  "titulo": "O lamento de Jeremias",
-  "busca": "Gustave Doré Jeremiah Lamenting the Destruction of Jerusalem"
- },
- {
-  "livro": "ez",
-  "ref": "Ez 37.1-14",
-  "titulo": "O vale dos ossos secos",
-  "busca": "Gustave Doré The Vision of the Valley of Dry Bones"
+  "titulo": "Ciro devolve os utensílios do templo",
+  "busca": "Gustave Doré Cyrus Restoring the Vessels of the Temple"
  },
  {
   "livro": "dn",
-  "ref": "Dn 6.16-23",
-  "titulo": "Daniel na cova dos leões",
-  "busca": "Gustave Doré Daniel in the Lions' Den"
- },
- {
-  "livro": "dn",
-  "ref": "Dn 5",
-  "titulo": "O banquete de Belsazar",
-  "busca": "Gustave Doré Belshazzar's Feast"
+  "ref": "Dn 3.19-27",
+  "titulo": "Os três jovens na fornalha",
+  "busca": "Gustave Doré Shadrach Meshach and Abednego in the Fiery Furnace"
  },
  {
   "livro": "jn",
-  "ref": "Jn 2.10",
-  "titulo": "Jonas lançado em terra",
-  "busca": "Gustave Doré Jonah Cast Forth by the Whale"
+  "ref": "Jn 3.1-5",
+  "titulo": "Jonas prega em Nínive",
+  "busca": "Gustave Doré Jonah Calls on the Ninevites to Repent"
  },
  {
-  "livro": "mt",
+  "livro": "lm",
   "ref": "intro",
-  "titulo": "O Sermão do Monte",
-  "busca": "Gustave Doré The Sermon on the Mount"
+  "titulo": "O lamento de Jeremias",
+  "busca": "Gustave Doré Jeremiah lamenting over the destruction of Jerusalem"
  },
  {
   "livro": "mt",
-  "ref": "Mt 2.13-15",
-  "titulo": "A fuga para o Egito",
-  "busca": "Gustave Doré The Flight into Egypt"
+  "ref": "Mt 2.1-12",
+  "titulo": "Os magos seguem a estrela",
+  "busca": "Gustave Doré The Star of Bethlehem wise men"
  },
  {
   "livro": "mt",
-  "ref": "Mt 14.22-33",
-  "titulo": "Jesus anda sobre o mar",
-  "busca": "Gustave Doré Jesus Walking on the Water"
+  "ref": "Mt 3.13-17",
+  "titulo": "O batismo de Jesus",
+  "busca": "Gustave Doré The Baptism of Jesus"
  },
  {
   "livro": "mt",
-  "ref": "Mt 26.36-46",
-  "titulo": "A agonia no Getsêmani",
-  "busca": "Gustave Doré The Agony in the Garden"
+  "ref": "Mt 4.1-11",
+  "titulo": "A tentação no deserto",
+  "busca": "Gustave Doré Jesus Tempted"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 21.1-11",
+  "titulo": "A entrada em Jerusalém",
+  "busca": "Gustave Doré Entry of Jesus into Jerusalem"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 21.12-13",
+  "titulo": "Jesus expulsa os vendilhões do templo",
+  "busca": "Gustave Doré Jesus Driving Out the Money Changers"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 26.26-29",
+  "titulo": "A última ceia",
+  "busca": "Gustave Doré The Last Supper"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 26.47-50",
+  "titulo": "O beijo de Judas",
+  "busca": "Gustave Doré The Judas Kiss"
  },
  {
   "livro": "mc",
-  "ref": "intro",
-  "titulo": "Jesus acalma a tempestade",
-  "busca": "Gustave Doré Jesus Stilling the Tempest"
+  "ref": "Mc 5.35-43",
+  "titulo": "Jesus ressuscita a filha de Jairo",
+  "busca": "Gustave Doré Raising of the Daughter of Jairus"
  },
  {
   "livro": "mc",
-  "ref": "Mc 15.33-39",
+  "ref": "Mc 6.35-44",
+  "titulo": "A multiplicação dos pães",
+  "busca": "Gustave Doré The Miracle of the Loaves and Fishes"
+ },
+ {
+  "livro": "mc",
+  "ref": "Mc 10.13-16",
+  "titulo": "Jesus abençoa as crianças",
+  "busca": "Gustave Doré Christ Blessing the Little Children"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 1.26-38",
+  "titulo": "A anunciação",
+  "busca": "Gustave Doré The Annunciation"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 2.41-52",
+  "titulo": "Jesus entre os doutores no templo",
+  "busca": "Gustave Doré Jesus Questioning the Doctors"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 16.19-31",
+  "titulo": "Lázaro à porta do rico",
+  "busca": "Gustave Doré Lazarus at the Rich Man's House"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 19.1-10",
+  "titulo": "Zaqueu na figueira",
+  "busca": "Schnorr von Carolsfeld Zacchaeus"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 23.33-43",
   "titulo": "A crucificação",
   "busca": "Gustave Doré The Crucifixion"
- },
- {
-  "livro": "lc",
-  "ref": "intro",
-  "titulo": "A Natividade",
-  "busca": "Gustave Doré The Nativity"
- },
- {
-  "livro": "lc",
-  "ref": "Lc 15.11-32",
-  "titulo": "O retorno do filho pródigo",
-  "busca": "Gustave Doré The Return of the Prodigal Son"
- },
- {
-  "livro": "lc",
-  "ref": "Lc 10.25-37",
-  "titulo": "O bom samaritano",
-  "busca": "Gustave Doré The Good Samaritan"
- },
- {
-  "livro": "lc",
-  "ref": "Lc 24.13-35",
-  "titulo": "Os discípulos de Emaús",
-  "busca": "Gustave Doré The Disciples at Emmaus"
  },
  {
   "livro": "jo",
@@ -265,68 +259,98 @@
  },
  {
   "livro": "jo",
-  "ref": "Jo 13.1-17",
-  "titulo": "Jesus lava os pés dos discípulos",
-  "busca": "engraving Jesus washing feet of disciples 19th century"
+  "ref": "Jo 2.1-11",
+  "titulo": "As bodas de Caná",
+  "busca": "Gustave Doré The Marriage in Cana"
  },
  {
   "livro": "jo",
-  "ref": "Jo 20.1-18",
-  "titulo": "A ressurreição",
-  "busca": "Gustave Doré The Resurrection"
+  "ref": "Jo 4.5-26",
+  "titulo": "Jesus e a samaritana",
+  "busca": "Gustave Doré Jesus and the Woman of Samaria"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 8.1-11",
+  "titulo": "A mulher apanhada em adultério",
+  "busca": "Gustave Doré The Woman Taken in Adultery"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 11.38-44",
+  "titulo": "Lázaro sai do sepulcro",
+  "busca": "Schnorr von Carolsfeld Raising of Lazarus"
  },
  {
   "livro": "at",
-  "ref": "intro",
-  "titulo": "A descida do Espírito Santo",
-  "busca": "Gustave Doré The Descent of the Spirit"
+  "ref": "At 7.54-60",
+  "titulo": "O apedrejamento de Estêvão",
+  "busca": "Gustave Doré The Stoning of Stephen"
  },
  {
   "livro": "at",
-  "ref": "At 9.1-9",
-  "titulo": "A conversão de Saulo",
-  "busca": "Gustave Doré The Conversion of Saul"
+  "ref": "At 8.26-39",
+  "titulo": "Filipe e o eunuco etíope",
+  "busca": "Schnorr von Carolsfeld Philip baptizes the eunuch"
+ },
+ {
+  "livro": "at",
+  "ref": "At 12.6-11",
+  "titulo": "Pedro libertado da prisão",
+  "busca": "Gustave Doré The Deliverance of Saint Peter"
+ },
+ {
+  "livro": "at",
+  "ref": "At 16.25-34",
+  "titulo": "Paulo e Silas na prisão",
+  "busca": "Schnorr von Carolsfeld Paul and Silas in prison Philippi"
+ },
+ {
+  "livro": "at",
+  "ref": "At 17.22-31",
+  "titulo": "Paulo no Areópago",
+  "busca": "Paul preaching in Athens engraving public domain"
  },
  {
   "livro": "at",
   "ref": "At 27.39-44",
   "titulo": "O naufrágio de Paulo",
-  "busca": "Gustave Doré Paul Shipwrecked"
+  "busca": "Schnorr von Carolsfeld Paul shipwreck Malta"
  },
  {
   "livro": "at",
-  "ref": "At 19",
-  "titulo": "Paulo em Éfeso",
-  "busca": "Gustave Doré Saint Paul at Ephesus"
+  "ref": "At 28.1-6",
+  "titulo": "Paulo em Malta",
+  "busca": "Gustave Doré Saint Paul at Malta viper"
  },
  {
-  "livro": "rm",
+  "livro": "hb",
   "ref": "intro",
-  "titulo": "Paulo escrevendo suas cartas",
-  "busca": "engraving Saint Paul writing epistles public domain"
+  "titulo": "Os heróis da fé",
+  "busca": "Schnorr von Carolsfeld Abraham faith"
  },
  {
   "livro": "ap",
-  "ref": "intro",
-  "titulo": "São João em Patmos",
-  "busca": "Gustave Doré St. John on Patmos"
+  "ref": "Ap 1.12-16",
+  "titulo": "A visão de João",
+  "busca": "Gustave Doré The Vision of Saint John seven candlesticks"
  },
  {
   "livro": "ap",
-  "ref": "Ap 6.8",
-  "titulo": "A morte no cavalo amarelo",
-  "busca": "Gustave Doré Death on the Pale Horse"
- },
- {
-  "livro": "ap",
-  "ref": "Ap 21.1-4",
-  "titulo": "A nova Jerusalém",
-  "busca": "Gustave Doré The New Jerusalem"
+  "ref": "Ap 19.11-16",
+  "titulo": "O cavaleiro fiel e verdadeiro",
+  "busca": "Gustave Doré The Triumph of Christ Faithful and True"
  },
  {
   "livro": "ap",
   "ref": "Ap 20.1-3",
   "titulo": "O anjo prende o dragão",
-  "busca": "Gustave Doré The Angel Binding Satan"
+  "busca": "Gustave Doré An Angel Binding Satan"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 20.11-15",
+  "titulo": "O juízo final",
+  "busca": "Gustave Doré The Last Judgment Revelation"
  }
 ]

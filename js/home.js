@@ -80,14 +80,6 @@
   };
 
   /* ================= capítulos lidos e notas vistas ================= */
-  const prevHook = G.onChapterRendered;
-  G.onChapterRendered = () => {
-    if (prevHook) prevHook();
-    const nav = $('#reader .ch-nav'); if (!nav || !('IntersectionObserver' in window)) return;
-    const key = G.pos.b + '.' + G.pos.c; if (U.read[key]) return;
-    const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { U.read[key] = 1; G.saveUser(); G.checkMedals(); io.disconnect(); } });
-    io.observe(nav);
-  };
   const prevOpen = G.openVerse;
   G.openVerse = (b, c, v) => {
     prevOpen(b, c, v);
@@ -143,7 +135,7 @@
     h += '<section class="card row-card" data-go-tab="ler"><div><div class="eyebrow">Continuar lendo</div><b class="serif">' + esc(B.name + ' ' + G.pos.c) + '</b><p class="muted small">' + esc(G.eraFor(G.pos.b, G.pos.c) || B.cat) + '</p></div><span class="chev">›</span></section>';
     /* plano */
     const ps = G.planSummary();
-    if (ps) h += '<section class="card" data-plan-read><div class="eyebrow">Plano · ' + esc(ps.name) + '</div><b class="serif">Dia ' + (ps.next + 1) + ': ' + esc(ps.label) + '</b><div class="progress"><i style="width:' + ps.pct + '%"></i></div><p class="muted small">' + ps.done + ' de ' + ps.total + ' dias · ' + ps.pct + '%</p></section>';
+    if (ps) h += '<section class="card" data-plan-read><div class="eyebrow">Plano · ' + esc(ps.name) + '</div><b class="serif">Dia ' + (ps.next + 1) + ': ' + esc(ps.label) + '</b><div class="progress"><i style="width:' + ps.pct + '%"></i></div><p class="muted small">' + ps.done + ' de ' + ps.total + ' dias · ' + ps.pct + '%' + (ps.behind ? ' · <span class="warn">' + ps.behind + (ps.behind === 1 ? ' dia atrasado' : ' dias atrasados') + '</span>' : '') + '</p><div class="row gap"><span class="btn sm">' + (ps.behind ? 'Continuar' : 'Ler o dia') + '</span><span class="btn ghost sm" data-go-tab="planos">Ver plano</span></div></section>';
     else h += '<section class="card row-card" data-go-tab="planos"><div><div class="eyebrow">Planos de leitura</div><b class="serif">Comece um plano</b><p class="muted small">Cronológico, Bíblia em 1 ano, Evangelhos em 30 dias…</p></div><span class="chev">›</span></section>';
     /* estudo do dia */
     const all = []; Object.keys(G.NOTES).forEach((k) => (G.NOTES[k] || []).forEach((n) => all.push(n)));
@@ -176,7 +168,7 @@
       else if (t.dataset.votd) {
         const r = G.votd(); if (!r) return;
         if (t.dataset.votd === 'img') G.openShare(r.b, r.c, r.v, r.v2); else if (t.dataset.votd === 'send') G.shareText(r.b, r.c, r.v, r.v2); else G.go(r.b, r.c, r.v);
-      } else if (t.hasAttribute('data-plan-read')) { const ps = G.planSummary(); const plan = window.PLANS.find((p) => p.id === ps.id); const d = G.planDays(plan)[ps.next]; G._planDay = { i: ps.next, chs: d }; G.go(d[0][0], d[0][1]); }
+      } else if (t.hasAttribute('data-plan-read')) { const ps = G.planSummary(); const plan = window.PLANS.find((p) => p.id === ps.id); const d = G.planDays(plan)[ps.next]; const ck = G.user.plan.chk || {}; const f = d.find(([b, c]) => !ck[ps.next + ':' + b + '.' + c]) || d[0]; G._planDay = { i: ps.next, chs: d }; G.go(f[0], f[1]); }
       else if (t.dataset.study) { const [b, c, v] = t.dataset.study.split('.').map(Number); G.go(b, c, v, true); }
       else if (t.hasAttribute('data-friends')) G.openFriends();
       else if (t.hasAttribute('data-account')) G.openAccount();
@@ -348,22 +340,35 @@
       h += '<button class="list-row" data-notif><span class="grow">Notificações</span><span class="muted small">' + (c.pushOn() ? 'Ativadas · ' + G.settings.push.hour + 'h' : 'Desativadas') + '</span><span class="chev">›</span></button>';
       h += '<button class="list-row" data-quick><span class="grow">Leitura</span><span class="muted small">Letra, tema, fonte</span><span class="chev">›</span></button>';
       h += '<button class="list-row" data-trmenu><span class="grow">Tradução</span><span class="muted small">' + esc(G.TR[G.settings.tr].name) + '</span><span class="chev">›</span></button></div>';
-      const missing = Object.keys(G.TR).filter((id) => !G.bibles[id]);
-      if (missing.length) h += '<div class="list"><button class="list-row" data-dl="' + missing[0] + '"><span class="grow">Baixar ' + esc(G.TR[missing[0]].name) + ' para usar offline</span><span class="chev">›</span></button></div>';
       h += '<h3 class="sec-title">Aplicativo</h3><div class="card">';
       if (G._installEvt) h += '<button class="btn" data-install>Instalar a Bíblia Graphé</button><p class="muted small">Fica na tela inicial e funciona sem internet.</p>';
       else if (c.isStandalone()) h += '<p class="small">✓ Instalado neste aparelho.</p>';
       else h += '<p class="small"><b>Para instalar:</b> no iPhone, toque em Compartilhar e em “Adicionar à Tela de Início”. No Android, menu ⋮ do navegador → “Instalar app”. No PC, ícone de instalar na barra de endereço.</p>';
       h += '<button class="btn ghost sm" data-shareapp>Enviar o app para um amigo</button></div>';
       h += '<h3 class="sec-title">Backup</h3><div class="card"><p class="small">Grifos, anotações, favoritos e planos ficam neste aparelho. Exporte um backup para não perder nada ao trocar de celular.</p><div class="row gap"><button class="btn ghost" data-export>Exportar backup</button><label class="btn ghost">Importar<input type="file" accept="application/json,.json" id="imp" hidden></label></div></div>';
-      h += '<h3 class="sec-title">Sobre</h3><div class="card prose small">';
-      h += '<p><b>Bíblia Graphé</b>: <em>graphé</em> (γραφή) é a palavra grega para "Escritura" em 2Tm 3.16. Bíblia de estudo gratuita, de perspectiva reformada.</p>';
-      h += '<p><b>Sobre as notas:</b> redigidas com auxílio de inteligência artificial a partir da tradição reformada (Confissão de Westminster e Confissão Batista de 1689) e da erudição bíblica. Não substituem a leitura atenta das Escrituras nem o ensino da sua igreja local (At 17.11).</p>';
-      h += '<p><b>Textos e dados:</b> ' + esc(G.TR.almeida.credit) + ' ' + esc(G.TR.livre.credit) + ' Referências cruzadas: OpenBible.info (CC BY). Gravuras: domínio público, créditos em cada imagem. Fontes: Bitter, Inter e Cardo (SIL OFL).</p>';
-      h += '<p class="muted">Versão 1.2 · Notas: Gênesis, Salmos, Mateus, Marcos, Lucas, João, Atos e Romanos.</p></div>';
+      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.3</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
       if (c.user) h += '<button class="btn ghost" data-logout>Sair da conta</button>';
     }
     el.innerHTML = h;
+  };
+
+  /* ---------- Sobre ---------- */
+  G.openAbout = () => {
+    const el = $('#isheet'); const nb = Object.keys(window.NOTES || {}).map(Number).sort((x, y) => x - y).map((b) => G.BOOKS[b].name);
+    const list = nb.length > 1 ? nb.slice(0, -1).join(', ') + ' e ' + nb[nb.length - 1] : nb.join('');
+    let h = '<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Sobre</div><h2>Bíblia Graphé</h2></div><button class="icon-btn" data-close>✕</button></div><div class="sheet-body prose">';
+    h += '<p class="about-greek"><span lang="el">γραφή</span> · <em>graphé</em>, “Escritura”</p>';
+    h += '<p><b>O nome.</b> <em>Graphé</em> é a palavra grega usada por Paulo em 2Timóteo 3.16: “Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção e para a educação na justiça”. “Inspirada” traduz <em>theópneustos</em>, literalmente “soprada por Deus”. A Bíblia não é apenas um livro sobre Deus: é a Palavra que ele mesmo deu.</p>';
+    h += '<p><b>O propósito.</b> Uma Bíblia de estudo gratuita, para ler, entender e aplicar as Escrituras no dia a dia. As notas aparecem nas passagens que pedem estudo: palavras no original hebraico e grego, contexto histórico, mapas, símbolos e as principais interpretações.</p>';
+    h += '<p><b>Os princípios.</b> A Bíblia Graphé parte da fé reformada, expressa na Confissão de Fé de Westminster e na Confissão Batista de 1689, e tem a Escritura como autoridade final (<em>sola Scriptura</em>). Onde cristãos sinceros divergem, as posições das diferentes tradições são apresentadas com respeito, para que o leitor examine tudo à luz da Palavra, como os bereanos (At 17.11).</p>';
+    h += '<p><b>Sempre em aprimoramento.</b> O conteúdo é revisado e está em contínuo aprimoramento: novas notas, livros e recursos são adicionados regularmente. As notas são preparadas com apoio de ferramentas de inteligência artificial e não substituem a leitura atenta das Escrituras nem o ensino da sua igreja local. Hoje há notas de estudo em ' + esc(list) + '.</p>';
+    h += '<p><b>Desenvolvimento.</b> Criada e desenvolvida por <b>Gabriel Landim</b>.</p>';
+    h += '<p><b>Suporte e sugestões.</b> Encontrou um erro ou tem uma ideia? Escreva para <a href="mailto:bibliagraphe@gmail.com">bibliagraphe@gmail.com</a>.</p>';
+    h += '<h4>Créditos</h4><p class="small">' + Object.values(G.TR).map((t) => esc(t.credit)).join('<br>') + '<br>Referências cruzadas: OpenBible.info (CC BY). Gravuras: domínio público, com créditos em cada imagem. Fontes: Bitter, Inter e Cardo (SIL OFL).</p>';
+    h += '<p class="muted small">Versão 1.3 · Gratuita, sem anúncios.</p></div>';
+    el.innerHTML = h; el.scrollTop = 0;
+    el.onclick = (e) => { if (e.target.closest('[data-close]')) G.popLayer(); };
+    if (!el.classList.contains('open')) G.openSheetEl(el);
   };
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -374,6 +379,7 @@
       else if (t.dataset.filter) { filter = t.dataset.filter; G.renderMe(); }
       else if (t.dataset.sub !== undefined && t.hasAttribute('data-sub')) { sub = t.dataset.sub || null; G.renderMe(); window.scrollTo(0, 0); }
       else if (t.dataset.open) { const [b, c, v] = t.dataset.open.split('.').map(Number); G.go(b, c, v, true); }
+      else if (t.hasAttribute('data-about')) G.openAbout();
       else if (t.dataset.img) { const im = U.imgs[+t.dataset.img]; if (im) G.openShare(im.b, im.c, im.v, im.v2, im); }
       else if (t.dataset.goTab) G.showTab(t.dataset.goTab);
       else if (t.hasAttribute('data-account')) G.openAccount();

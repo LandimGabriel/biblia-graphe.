@@ -106,19 +106,10 @@ G.parseRefs = (str) => {
 
 /* ---------- traduções ---------- */
 G.TR = {
-  almeida: {
-    id: 'almeida', short: 'ALM', name: 'Almeida',
-    full: 'Almeida Revista e Corrigida, edição de 1911 (domínio público)',
-    credit: 'Texto: João Ferreira de Almeida, Revista e Corrigida, edição de 1911, domínio público (fonte: projeto open-bibles).',
-    est: 7120909, type: 'usfx',
-    urls: [
-      'https://raw.githubusercontent.com/seven1m/open-bibles/3c3298f0e12b14f279c3080851e07745d8403d0a/por-arc1911.usfx.xml',
-      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-arc1911.usfx.xml',
-    ],
-  },
   livre: {
     id: 'livre', short: 'BL', name: 'Bíblia Livre',
     full: 'Bíblia Livre (Almeida 1819, revisão 2018)',
+    desc: 'Português atual, baseada na Almeida. Recomendada.',
     credit: 'Bíblia Livre (Almeida 1819, rev. 2018), licença Creative Commons BY (fonte: midvash/bible-data).',
     est: 3936656, type: 'json',
     urls: [
@@ -126,7 +117,55 @@ G.TR = {
       'https://raw.githubusercontent.com/midvash/bible-data/main/versions/pt/almeida-livre/almeida-livre.json',
     ],
   },
+  bpm: {
+    id: 'bpm', short: 'BPM', name: 'Bíblia Portuguesa Mundial',
+    full: 'Bíblia Portuguesa Mundial (domínio público)',
+    desc: 'Tradução moderna e fiel ao original, em estilo formal.',
+    credit: 'Bíblia Portuguesa Mundial, domínio público (fonte: eBible.org via projeto open-bibles).',
+    est: 7421724, type: 'usfx',
+    urls: [
+      'https://raw.githubusercontent.com/seven1m/open-bibles/3c3298f0e12b14f279c3080851e07745d8403d0a/por-bpm.usfx.xml',
+      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-bpm.usfx.xml',
+    ],
+  },
+  almeida: {
+    id: 'almeida', short: 'ALM', name: 'Almeida 1911',
+    full: 'Almeida Revista e Corrigida (1911), com ortografia atualizada',
+    desc: 'A Almeida clássica, com a grafia atualizada para hoje.',
+    credit: 'Texto: João Ferreira de Almeida, Revista e Corrigida, edição de 1911, domínio público, com ortografia atualizada pela Bíblia Graphé (fonte: projeto open-bibles).',
+    est: 7120909, type: 'usfx', ver: 'v3', orto: 'data/orto1911.json',
+    urls: [
+      'https://raw.githubusercontent.com/seven1m/open-bibles/3c3298f0e12b14f279c3080851e07745d8403d0a/por-arc1911.usfx.xml',
+      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-arc1911.usfx.xml',
+    ],
+  },
+  bdl: {
+    id: 'bdl', short: 'BDL', name: 'Bíblia Desbloqueada Literal',
+    full: 'Bíblia Desbloqueada Literal (Wycliffe Associates)',
+    desc: 'Bem literal, em português moderno. Boa para estudo.',
+    credit: 'Bíblia Desbloqueada Literal, Wycliffe Associates, licença CC BY-SA 4.0 (fonte: Door43 via projeto open-bibles).',
+    est: 5431187, type: 'usfx',
+    urls: [
+      'https://raw.githubusercontent.com/seven1m/open-bibles/3c3298f0e12b14f279c3080851e07745d8403d0a/por-bdl.usfx.xml',
+      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-bdl.usfx.xml',
+    ],
+  },
+  nbv: {
+    id: 'nbv', short: 'NBV', name: 'Nova Bíblia Viva',
+    full: 'Biblica® Open Nova Bíblia Viva (2007)',
+    desc: 'Linguagem bem simples, para leitura corrida e iniciantes.',
+    credit: 'Biblica® Open Nova Bíblia Viva™, © 2007, 2010 Biblica, Inc., licença CC BY-SA 4.0 (fonte: open.bible via projeto open-bibles).',
+    est: 6304737, type: 'usfx',
+    urls: [
+      'https://raw.githubusercontent.com/seven1m/open-bibles/3c3298f0e12b14f279c3080851e07745d8403d0a/por-onbv.usfx.xml',
+      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-onbv.usfx.xml',
+    ],
+  },
 };
+/* tradução que acompanha a principal no modo paralelo */
+G.other = (tr) => { const p = G.settings && G.settings.tr2; return p && p !== tr && G.TR[p] ? p : (tr === 'livre' ? 'almeida' : 'livre'); };
+G.bibleKey = (id) => 'bible:' + ((G.TR[id] && G.TR[id].ver) || 'v1') + ':' + id;
+
 G.bibles = {};
 
 G.fetchText = async (urls, est, onProgress) => {
@@ -159,6 +198,7 @@ const decodeEnt = (s) => s.replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos);/gi, (m,
   return m;
 });
 
+const USFX_EXTRA = /^(TOB|JDT|ESG|WIS|SIR|BAR|LJE|S3Y|SUS|BEL|1MA|2MA|3MA|4MA|1ES|2ES|MAN|PS2|DAG|EZA|5EZ|6EZ|PSS|ODA|LAO|JUB|ENO|1MQ|2MQ|3MQ|REP|4BA|FRT|BAK|OTH|INT|CNC|GLO|TDX|NDX|XX[A-G])$/;
 G.parseUSFX = (xml) => {
   const books = Array.from({ length: 66 }, () => []);
   xml = xml
@@ -166,13 +206,16 @@ G.parseUSFX = (xml) => {
     .replace(/<x\b[^>]*>[\s\S]*?<\/x>/g, ' ')
     .replace(/<h>[\s\S]*?<\/h>/g, ' ')
     .replace(/<toc\b[^>]*>[\s\S]*?<\/toc>/g, ' ')
+    .replace(/<(s|d|rem|ide|id|cl)\b[^>]*\/>/g, ' ')
     .replace(/<(s|d|rem|ide|id|cl)(\s[^>]*)?>[\s\S]*?<\/\1>/g, ' ');
   const re = /<book\s+id="([^"]+)"[^>]*>|<c\s+id="([^"]+)"[^>]*\/?>|<v\s+id="([^"]+)"[^>]*\/?>|<ve\s*\/>|<\/book>|<[^>]+>|([^<]+)/g;
   let m, bi = -1, order = -1, c = 0, v = 0, inV = false;
   while ((m = re.exec(xml))) {
     if (m[1] !== undefined) {
-      order++; const code = m[1].toUpperCase(); const k = USFX_ALT[code] || code;
-      const idx = USFX_CODES.indexOf(k); bi = idx >= 0 ? idx : (order < 66 ? order : -1); c = 0; v = 0; inV = false;
+      const code = m[1].toUpperCase(); const k = USFX_ALT[code] || code; c = 0; v = 0; inV = false;
+      /* livros deuterocanônicos e extras (Tobias, Macabeus etc.) não entram */
+      if (USFX_EXTRA.test(code)) { bi = -1; continue; }
+      order++; const idx = USFX_CODES.indexOf(k); bi = idx >= 0 ? idx : (order < 66 ? order : -1);
     } else if (m[2] !== undefined) { c = parseInt(m[2], 10) || c; v = 0; inV = false; }
     else if (m[3] !== undefined) { v = parseInt(m[3], 10) || v; inV = bi >= 0 && c > 0; }
     else if (m[0] === '<ve/>' || /^<ve\s*\/>$/.test(m[0]) || m[0] === '</book>') { inV = false; }
@@ -202,18 +245,24 @@ G.parseBibleJSON = (txt) => {
   return books;
 };
 
-G.hasBible = async (id) => !!(G.bibles[id] || (await G.idb.get('bible:v1:' + id)));
+G.hasBible = async (id) => !!(G.bibles[id] || (await G.idb.get(G.bibleKey(id))));
 
 G.loadBible = async (id, onProgress) => {
   if (G.bibles[id]) return G.bibles[id];
-  let data = await G.idb.get('bible:v1:' + id);
+  let data = await G.idb.get(G.bibleKey(id));
   if (!data) {
     const t = G.TR[id];
     const txt = await G.fetchText(t.urls, t.est, onProgress);
     data = t.type === 'usfx' ? G.parseUSFX(txt) : G.parseBibleJSON(txt);
     const ok = data.filter((bk) => bk.length > 0).length;
     if (ok < 60) throw new Error('Texto incompleto (' + ok + ' livros)');
-    await G.idb.set('bible:v1:' + id, data);
+    if (t.orto) { /* ortografia atualizada (Almeida 1911) */
+      const map = await (await fetch(t.orto)).json();
+      const W = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[’'][A-Za-zÀ-ÖØ-öø-ÿ]+)?/g;
+      data.forEach((bk) => bk.forEach((ch) => ch.forEach((v, i) => { ch[i] = v.replace(W, (w) => map[w] || w).replace(/\b([Ee])is-que\b/g, '$1is que'); })));
+    }
+    await G.idb.set(G.bibleKey(id), data);
+    if (t.ver) G.idb.del && G.idb.del('bible:v1:' + id);
   }
   G.bibles[id] = data;
   return data;
@@ -287,7 +336,7 @@ G.noteCount = (b) => (G.NOTES[b] || []).length;
 /* ---------- dados do usuário ---------- */
 G.user = Object.assign({ hl: {}, notes: {}, fav: {}, plan: null }, G.store.get('user', {}));
 G.saveUser = () => G.store.set('user', G.user);
-G.settings = Object.assign({ theme: 'auto', size: 19, flow: false, tr: 'almeida', parallel: false, audioRate: 1, font: 'serif' }, G.store.get('settings', {}));
+G.settings = Object.assign({ theme: 'auto', size: 19, flow: false, tr: 'livre', tr2: '', parallel: false, audioRate: 1, font: 'serif' }, G.store.get('settings', {}));
 G.saveSettings = () => G.store.set('settings', G.settings);
 G.vkey = (b, c, v) => b + '.' + c + '.' + v;
 

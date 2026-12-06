@@ -2,7 +2,7 @@
 'use strict';
 (function () {
   const { $, $$, esc } = G;
-  const other = (tr) => (tr === 'almeida' ? 'livre' : 'almeida');
+  const other = (tr) => G.other(tr);
 
   /* ================= abas ================= */
   G.tab = 'inicio';
@@ -57,25 +57,27 @@
   /* ================= tradução ================= */
   G.openTrMenu = () => {
     const el = $('#qsheet'); const s = G.settings;
+    const mb = (t) => (t.est / 1048576 * 0.4).toFixed(1).replace('.', ',');
     let h = '<div class="grab"></div><div class="sheet-head"><h3>Tradução</h3><button class="icon-btn" data-close>✕</button></div><div class="sheet-body">';
     Object.values(G.TR).forEach((t) => {
-      h += '<button class="opt' + (s.tr === t.id && !s.parallel ? ' on' : '') + '" data-tr="' + t.id + '"><b>' + esc(t.name) + ' <span class="tr-tag">' + t.short + '</span></b><span>' + esc(t.full) + '</span>' + (G.bibles[t.id] ? '' : '<em class="muted small">Toque para baixar (cerca de 1 MB comprimido)</em>') + '</button>';
+      h += '<button class="opt' + (s.tr === t.id ? ' on' : '') + '" data-tr="' + t.id + '"><b>' + esc(t.name) + ' <span class="tr-tag">' + t.short + '</span></b><span>' + esc(t.desc) + '</span>' + (G.bibles[t.id] ? '' : '<em class="muted small">Toque para baixar (cerca de ' + mb(t) + ' MB)</em>') + '</button>';
     });
-    h += '<button class="opt' + (s.parallel ? ' on' : '') + '" data-tr="par"><b>Paralelo</b><span>As duas traduções, versículo por versículo</span></button>';
-    h += '<p class="muted small">Por que não ARA, ARC ou NVI? Essas traduções têm direitos autorais e não podem ser distribuídas gratuitamente. As duas versões aqui são livres.</p></div>';
+    h += '<h4 style="margin:18px 0 6px">Leitura em paralelo</h4><p class="muted small" style="margin:0 0 8px">Mostra uma segunda tradução abaixo de cada versículo.</p><div class="chips"><button class="chip' + (!s.parallel ? ' on' : '') + '" data-par="">Desligada</button>';
+    Object.values(G.TR).forEach((t) => { if (t.id !== s.tr) h += '<button class="chip' + (s.parallel && G.other(s.tr) === t.id ? ' on' : '') + '" data-par="' + t.id + '">' + t.short + '</button>'; });
+    h += '</div><p class="muted small" style="margin-top:16px">Por que não ARA, NAA, NVI, NVT ou ACF? Essas traduções têm direitos autorais e não podem ser distribuídas gratuitamente. Todas as versões aqui são livres ou de domínio público.</p></div>';
     el.innerHTML = h;
     el.onclick = async (e) => {
       const t = e.target.closest('button'); if (!t) return;
       if (t.hasAttribute('data-close')) return G.popLayer();
-      const id = t.dataset.tr; if (!id) return;
-      if (id === 'par') {
-        const o = other(s.tr);
-        if (!G.bibles[o] && !(await G.ensureBible(o))) return;
-        s.parallel = !s.parallel;
-      } else {
-        if (!G.bibles[id] && !(await G.ensureBible(id))) return;
-        s.tr = id; s.parallel = false;
+      if (t.dataset.par !== undefined) {
+        const id = t.dataset.par;
+        if (!id) s.parallel = false;
+        else { if (!G.bibles[id] && !(await G.ensureBible(id))) return; s.tr2 = id; s.parallel = true; }
+        G.saveSettings(); G.renderChapter({ keepScroll: true }); return G.openTrMenu();
       }
+      const id = t.dataset.tr; if (!id) return;
+      if (!G.bibles[id] && !(await G.ensureBible(id))) return;
+      s.tr = id; if (s.tr2 === id) s.parallel = false;
       G.saveSettings(); G.popLayer(); G.renderChapter({ keepScroll: true });
     };
     if (!el.classList.contains('open')) G.openSheetEl(el);
@@ -160,49 +162,6 @@
     day.forEach(([b, c]) => { if (cur && cur.b === b && cur.c2 === c - 1) cur.c2 = c; else { cur = { b, c1: c, c2: c }; parts.push(cur); } });
     return parts.map((p) => G.BOOKS[p.b].name + ' ' + p.c1 + (p.c2 !== p.c1 ? '–' + p.c2 : '')).join(' · ');
   };
-  G.renderPlans = () => {
-    const el = $('#view-planos'); const up = G.user.plan;
-    let h = '<div class="page-head"><h1>Planos de leitura</h1><p class="muted">Escolha um plano e marque cada dia lido.</p></div>';
-    if (up) {
-      const plan = window.PLANS.find((p) => p.id === up.id);
-      if (plan) {
-        const days = G.planDays(plan); const done = up.done || {}; const nd = Object.keys(done).length;
-        let today = Math.max(0, Math.min(days.length - 1, G.daysBetween(up.start, G.todayISO())));
-        let next = today; for (let i = 0; i < days.length; i++) if (!done[i]) { next = i; break; }
-        const pct = Math.round((nd / days.length) * 100);
-        h += '<section class="card plan-active"><div class="eyebrow">Plano ativo</div><h2>' + esc(plan.name) + '</h2>';
-        h += '<div class="progress"><i style="width:' + pct + '%"></i></div><p class="muted small">' + nd + ' de ' + days.length + ' dias · ' + pct + '%' + (next < today ? ' · ' + (today - next) + ' dia(s) para colocar em dia' : '') + '</p>';
-        h += '<div class="today"><div><div class="eyebrow">' + (done[next] ? 'Concluído' : 'Dia ' + (next + 1)) + '</div><b>' + esc(G.dayLabel(days[next])) + '</b></div><div class="row"><button class="btn" data-read="' + next + '">Ler</button><button class="btn ghost" data-done="' + next + '">' + (done[next] ? 'Desmarcar' : 'Marcar como lido') + '</button></div></div>';
-        h += '<details class="days"><summary>Ver todos os dias</summary><ol class="day-list">';
-        days.forEach((d, i) => { h += '<li class="' + (done[i] ? 'done' : '') + (i === today ? ' today' : '') + '"><button class="chk" data-done="' + i + '" aria-label="Marcar dia ' + (i + 1) + '">' + (done[i] ? '✓' : '') + '</button><button class="dl" data-read="' + i + '"><span>Dia ' + (i + 1) + '</span>' + esc(G.dayLabel(d)) + '</button></li>'; });
-        h += '</ol></details><div class="row end"><button class="btn ghost sm" data-stop>Encerrar plano</button></div></section>';
-      }
-    }
-    h += '<h3 class="sec-title">' + (up ? 'Outros planos' : 'Escolha um plano') + '</h3><div class="plan-list">';
-    window.PLANS.forEach((p) => {
-      if (up && up.id === p.id) return;
-      h += '<article class="card plan"><div><h3>' + esc(p.name) + '</h3><p class="muted small">' + esc(p.sub) + '</p><p class="small">' + esc(p.desc) + '</p></div><button class="btn ghost" data-start="' + p.id + '">Começar</button></article>';
-    });
-    h += '</div>';
-    el.innerHTML = h;
-  };
-  document.addEventListener('DOMContentLoaded', () => {
-    $('#view-planos').addEventListener('click', async (e) => {
-      const t = e.target.closest('button'); if (!t) return; const up = G.user.plan;
-      if (t.dataset.start) {
-        if (up && !(await G.confirm('Trocar de plano? O progresso do plano atual será apagado.', 'Trocar'))) return;
-        G.user.plan = { id: t.dataset.start, start: G.todayISO(), done: {} }; G.saveUser(); G.renderPlans(); window.scrollTo(0, 0);
-        G.planChanged();
-      } else if (t.dataset.done != null && up) {
-        const i = t.dataset.done; if (up.done[i]) delete up.done[i]; else { up.done[i] = 1; G.planDayDone(+i); } G.saveUser(); G.renderPlans();
-      } else if (t.dataset.read != null && up) {
-        const plan = window.PLANS.find((p) => p.id === up.id); const d = G.planDays(plan)[+t.dataset.read];
-        G._planDay = { i: +t.dataset.read, chs: d }; G.go(d[0][0], d[0][1]);
-      } else if (t.hasAttribute('data-stop')) {
-        if (await G.confirm('Encerrar o plano atual? O progresso será apagado.', 'Encerrar')) { G.user.plan = null; G.saveUser(); G.renderPlans(); G.planChanged(); }
-      }
-    });
-  });
   G.planChanged = () => { if (G.cloud) { G.cloud.updatePush(); if (G.cloud.user) G.cloud.syncProfile(); } };
   G.planDayDone = (i) => {
     const ps = G.planSummary && G.planSummary(); if (!ps) return;
@@ -210,24 +169,10 @@
     if (ps.done >= ps.total && !G.user.plan.finished) { G.user.plan.finished = 1; G.user.plansDone = (G.user.plansDone || 0) + 1; G.logEvent('plan', { x: 'fim', name: ps.name }); G.toast('Plano concluído! Glória a Deus.', 3500); }
     G.planChanged();
   };
-  /* barra de progresso do dia do plano, no fim do capítulo */
-  G.onChapterRendered = () => {
-    const pd = G._planDay; const up = G.user.plan; if (!pd || !up) return;
-    const idx = pd.chs.findIndex(([b, c]) => b === G.pos.b && c === G.pos.c); if (idx < 0) return;
-    const nav = $('#reader .ch-nav'); const last = idx === pd.chs.length - 1;
-    const box = document.createElement('div'); box.className = 'plan-strip';
-    box.innerHTML = '<span>Plano · Dia ' + (pd.i + 1) + ' · ' + (idx + 1) + ' de ' + pd.chs.length + '</span>' + (last ? '<button class="btn sm" data-pdone>Concluir o dia ✓</button>' : '<button class="btn sm" data-pnext>Próximo da leitura ›</button>');
-    nav.parentNode.insertBefore(box, nav);
-    box.onclick = (e) => {
-      if (e.target.closest('[data-pnext]')) { const n = pd.chs[idx + 1]; G.go(n[0], n[1]); }
-      if (e.target.closest('[data-pdone]')) { up.done[pd.i] = 1; G.planDayDone(pd.i); G.saveUser(); G._planDay = null; G.toast('Dia ' + (pd.i + 1) + ' concluído. Deus te abençoe!'); box.remove(); }
-    };
-  };
-
   /* ================= estudos ================= */
   G.renderStudies = () => {
     const el = $('#view-estudos');
-    let h = '<div class="page-head"><h1>Estudos</h1><p class="muted">Notas de estudo nos versículos-chave, com o original hebraico e grego, contexto histórico, simbologia e as visões presbiteriana e batista onde elas divergem.</p></div>';
+    let h = '<div class="page-head"><h1>Estudos</h1><p class="muted">Notas de estudo nos versículos-chave, com o original hebraico e grego, contexto histórico, simbologia e as posições das principais tradições onde elas divergem.</p></div>';
     h += '<div class="card soft small"><b>Como usar:</b> no texto, um ponto dourado <i class="dot-note"></i> indica que o versículo tem nota. Toque em qualquer versículo para abrir o painel de estudo.</div>';
     h += '<h3 class="sec-title">Notas por livro</h3>';
     Object.keys(G.NOTES).map(Number).sort((a, b) => a - b).forEach((b) => {
@@ -410,10 +355,10 @@
   const showWelcome = () => {
     const el = $('#welcome'); let pick = G.settings.tr;
     const draw = (state, pct, err) => {
-      let h = '<div class="wl-inner"><img src="icons/icon-192.png" alt="" class="wl-logo" width="84" height="84"><div class="wl-brand">' + G.wordmarkSVG() + '</div><p class="wl-tag">BÍBLIA DE ESTUDO</p><p class="wl-sub">Bíblia de estudo reformada, gratuita.<br>Notas no original hebraico e grego, mapas, planos de leitura e muito mais.</p>';
+      let h = '<div class="wl-inner"><img src="icons/icon-192.png" alt="" class="wl-logo" width="84" height="84"><div class="wl-brand"><span class="wm-pre">Bíblia</span>' + G.wordmarkSVG() + '</div><p class="wl-tag">BÍBLIA DE ESTUDO GRATUITA</p><p class="wl-sub">Bíblia de estudo reformada, gratuita.<br>Notas no original hebraico e grego, mapas, planos de leitura e muito mais.</p>';
       if (state === 'pick') {
         h += '<div class="wl-tr">';
-        Object.values(G.TR).forEach((t) => { h += '<button class="opt' + (pick === t.id ? ' on' : '') + '" data-pick="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.id === 'almeida' ? 'Linguagem clássica, próxima da ARC' : 'Português mais atual, revisada em 2018') + '</span></button>'; });
+        Object.values(G.TR).forEach((t) => { h += '<button class="opt' + (pick === t.id ? ' on' : '') + '" data-pick="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span></button>'; });
         h += '</div><button class="btn big" data-go>Baixar e começar</button><p class="muted small">O texto é baixado uma única vez e depois tudo funciona sem internet.</p>';
       } else if (state === 'dl') {
         h += '<div class="progress big"><i style="width:' + Math.round(pct * 100) + '%"></i></div><p class="muted small">Baixando a Bíblia… ' + Math.round(pct * 100) + '%</p>';
@@ -447,7 +392,7 @@
   document.addEventListener('DOMContentLoaded', async () => {
     G.applySettings(); G.touchDay();
     if (G.cloud.available() && (G.cloud.hasSession() || G.cloud.pushOn())) G.cloud.init().then(() => { G.refreshViews(); G.cloud.updatePush(); }).catch(() => {});
-    const bw = $('#brand-wm'); if (bw) bw.innerHTML = G.wordmarkSVG();
+    const bw = $('#brand-wm'); if (bw) bw.innerHTML = '<span class="wm-pre">Bíblia</span>' + G.wordmarkSVG();
     $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { if (b.dataset.tab === 'ler' && G.tab === 'ler') window.scrollTo({ top: 0, behavior: 'smooth' }); G.showTab(b.dataset.tab); if (b.dataset.tab === 'ler') G.renderChapter({ keepScroll: true }); } });
     $('#tb-book').addEventListener('click', G.openPicker);
     $('#tb-tr').addEventListener('click', G.openTrMenu);

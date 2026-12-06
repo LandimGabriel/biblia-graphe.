@@ -144,6 +144,7 @@
     h += '</div><p class="credit">Mapas ilustrativos com coordenadas aproximadas. Localizações marcadas como debatidas seguem a proposta tradicional.</p>';
     el.innerHTML = h;
   };
+  G._MS = MS;
   document.addEventListener('DOMContentLoaded', () => {
     const el = $('#view-mapas');
     el.addEventListener('click', (e) => {
