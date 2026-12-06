@@ -921,5 +921,55 @@ window.GRAVURAS = [
     "ano": "1860",
     "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_202.png",
     "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/at-7-apedrejamento-estevao-dore.jpg",
+    "livro": "at",
+    "ref": "At 7.54-60",
+    "titulo": "O apedrejamento de Estêvão",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:The_Death_of_Stephen_(89485178).jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/at-8-filipe-eunuco-schnorr.jpg",
+    "livro": "at",
+    "ref": "At 8.26-39",
+    "titulo": "Filipe e o eunuco etíope",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_229.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/at-12-pedro-libertado-schnorr.jpg",
+    "livro": "at",
+    "ref": "At 12.6-11",
+    "titulo": "Pedro libertado da prisão",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_231.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/at-17-paulo-areopago-schnorr.jpg",
+    "livro": "at",
+    "ref": "At 17.22-31",
+    "titulo": "Paulo no Areópago",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_233.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/hb-intro-fe-abraao-schnorr.jpg",
+    "livro": "hb",
+    "ref": "intro",
+    "titulo": "Abraão oferece Isaque (Hb 11.17)",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_028.png",
+    "licenca": "Domínio público"
   }
 ];
