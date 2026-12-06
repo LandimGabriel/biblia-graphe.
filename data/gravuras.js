@@ -811,5 +811,115 @@ window.GRAVURAS = [
     "ano": "1866",
     "fonte": "https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_The_Holy_Bible_-_Plate_CXLI,_The_Judas_Kiss.jpg",
     "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mc-5-filha-jairo-schnorr.jpg",
+    "livro": "mc",
+    "ref": "Mc 5.35-43",
+    "titulo": "Jesus ressuscita a filha de Jairo",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_184.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mc-6-multiplicacao-paes-schnorr.jpg",
+    "livro": "mc",
+    "ref": "Mc 6.35-44",
+    "titulo": "A multiplicação dos pães",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_193.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mc-10-abencoa-criancas-schnorr.jpg",
+    "livro": "mc",
+    "ref": "Mc 10.13-16",
+    "titulo": "Jesus abençoa as crianças",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_203.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/lc-2-jesus-doutores-schnorr.jpg",
+    "livro": "lc",
+    "ref": "Lc 2.41-52",
+    "titulo": "Jesus entre os doutores no templo",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_173.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/lc-16-lazaro-rico-dore.jpg",
+    "livro": "lc",
+    "ref": "Lc 16.19-31",
+    "titulo": "Lázaro à porta do rico",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Lazarus_and_the_Rich_Man_(89482442).jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/lc-23-crucificacao-schnorr.jpg",
+    "livro": "lc",
+    "ref": "Lc 23.33-43",
+    "titulo": "A crucificação",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_216.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jo-2-bodas-cana-schnorr.jpg",
+    "livro": "jo",
+    "ref": "Jo 2.1-11",
+    "titulo": "As bodas de Caná",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_179.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jo-4-samaritana-schnorr.jpg",
+    "livro": "jo",
+    "ref": "Jo 4.5-26",
+    "titulo": "Jesus e a samaritana",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_182.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jo-8-mulher-adultera-schnorr.jpg",
+    "livro": "jo",
+    "ref": "Jo 8.1-11",
+    "titulo": "A mulher apanhada em adultério",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_201.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jo-11-ressurreicao-lazaro-schnorr.jpg",
+    "livro": "jo",
+    "ref": "Jo 11.38-44",
+    "titulo": "Lázaro sai do sepulcro",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_202.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jo-11-ressurreicao-lazaro-schnorr.jpg",
+    "livro": "jo",
+    "ref": "intro",
+    "titulo": "A ressurreição de Lázaro",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_202.png",
+    "licenca": "Domínio público"
   }
 ];
