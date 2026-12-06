@@ -261,3 +261,8 @@ grant update (data) on public.user_data to authenticated;
 grant execute on function public.set_username(text), public.search_users(text), public.send_friend_request(uuid), public.respond_friend_request(uuid, boolean),
   public.cancel_friend_request(uuid), public.list_friend_requests(), public.block_user(uuid), public.unblock_user(uuid), public.list_blocked(), public.aceitar_convite(text) to authenticated;
 grant execute on function public.save_push_sub(text, text, text, text, int, boolean, boolean, text, date, int, boolean) to anon, authenticated;
+
+-- ---------- permissões (aplicado em seguida, como graphe_v14_permissoes) ----------
+revoke execute on function public.set_username(text), public.search_users(text), public.send_friend_request(uuid), public.respond_friend_request(uuid, boolean),
+  public.cancel_friend_request(uuid), public.list_friend_requests(), public.block_user(uuid), public.unblock_user(uuid), public.list_blocked(), public.aceitar_convite(text) from public, anon;
+revoke execute on function public.notify_push(), public.touch_updated_at() from public, anon, authenticated;
