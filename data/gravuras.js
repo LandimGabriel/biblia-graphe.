@@ -181,5 +181,45 @@ window.GRAVURAS = [
     "ano": "séc. XVII",
     "fonte": "https://commons.wikimedia.org/wiki/File:Job_op_de_mesthoop,_RP-P-OB-68.081.jpg",
     "licenca": "Domínio público (CC0)"
+  },
+  {
+    "arquivo": "img/gravuras/mt-intro-sermao-monte-dore.jpg",
+    "livro": "mt",
+    "ref": "intro",
+    "titulo": "O Sermão do Monte",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Dore_Bible_Sermon_on_the_Mount.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mc-15-crucificacao-dore.jpg",
+    "livro": "mc",
+    "ref": "Mc 15.33-39",
+    "titulo": "A crucificação",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Crucifixion_of_Jesus.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/lc-intro-nascimento-jesus-dore.jpg",
+    "livro": "lc",
+    "ref": "intro",
+    "titulo": "O nascimento de Jesus",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:The_Birth_of_Jesus.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jo-13-lava-pes-van-meckenem.jpg",
+    "livro": "jo",
+    "ref": "Jo 13.1-17",
+    "titulo": "Jesus lava os pés dos discípulos",
+    "artista": "Israhel van Meckenem",
+    "ano": "c. 1480",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Israhel_van_Meckenem_-_The_Passion-_Christ_Washing_the_Feet_of_His_Disciples_-_1925.113_-_Cleveland_Museum_of_Art.jpg",
+    "licenca": "Domínio público"
   }
 ];
