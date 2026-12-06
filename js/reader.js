@@ -31,7 +31,7 @@
     const starts = G.noteStarts(b, c);
     const era = G.eraFor(b, c);
     let h = '<header class="ch-head">';
-    h += '<div class="ch-book">' + esc(B.name) + '</div><div class="ch-num">' + c + '</div>';
+    h += '<div class="ch-book">' + esc(B.name) + '</div><button class="ch-num" data-act="chaps" aria-label="Escolher outro capítulo de ' + esc(B.name) + '">' + c + '</button>';
     if (era) h += '<div class="era"><span class="era-dot"></span>' + esc(era) + '</div>';
     h += '<div class="ch-tools">';
     if (B.intro) h += '<button class="chip" data-act="intro">Sobre o livro</button>';
@@ -88,6 +88,7 @@
       const go = e.target.closest('[data-go]');
       if (go) { const [b, c] = go.dataset.go.split('.').map(Number); G.go(b, c); return; }
       if (e.target.closest('[data-act="intro"]')) { G.openIntro(G.pos.b); return; }
+      if (e.target.closest('[data-act="chaps"]')) { G.openPicker({ book: G.pos.b }); return; }
       const v = e.target.closest('.v');
       if (v) { const sel = window.getSelection && String(window.getSelection()); if (sel && sel.length > 2) return; G.openVerse(G.pos.b, G.pos.c, +v.dataset.v); }
     });
@@ -104,8 +105,8 @@
   });
 
   /* ---------- seletor: livro → capítulo → versículo ---------- */
-  G.openPicker = () => {
-    const el = $('#picker'); let mode = G.pos.b >= 39 ? 'NT' : 'AT'; let sel = null, chap = null;
+  G.openPicker = (opts = {}) => {
+    const el = $('#picker'); let sel = opts.book != null ? opts.book : null, chap = null; let mode = (sel != null ? sel : G.pos.b) >= 39 ? 'NT' : 'AT';
     const draw = () => {
       let h = '<div class="sheet-head"><div class="seg">';
       h += '<button class="' + (mode === 'AT' ? 'on' : '') + '" data-m="AT">Antigo Testamento</button>';
@@ -117,7 +118,7 @@
           if (B.t !== mode) return;
           if (B.cat !== cat) { if (cat) h += '</div>'; cat = B.cat; h += '<h5 class="cat">' + esc(cat) + '</h5><div class="book-grid">'; }
           const n = G.noteCount(i);
-          h += '<button class="book' + (i === G.pos.b ? ' cur' : '') + '" data-b="' + i + '"><span>' + esc(B.name) + '</span>' + (n ? '<i class="dot-note"></i>' : '') + '</button>';
+          h += '<button class="book' + (i === G.pos.b ? ' cur' : '') + '" data-b="' + i + '"><span>' + esc(B.name) + '</span><span class="marks">' + (n ? '<i class="dot-note"></i>' : '') + (G.gravurasBook && G.gravurasBook(i).length ? G.IMG_ICO : '') + '</span></button>';
         });
         h += '</div>';
       } else if (chap == null) {
@@ -128,7 +129,7 @@
         h += '</div><div class="chap-grid">';
         for (let c = 1; c <= B.ch; c++) {
           const hasN = (G.noteIndex[sel + '.' + c] || []).length;
-          h += '<button class="chap' + (sel === G.pos.b && c === G.pos.c ? ' cur' : '') + (G.user.read && G.user.read[sel + '.' + c] ? ' read' : '') + '" data-c="' + c + '">' + c + (hasN ? '<i class="dot-note"></i>' : '') + '</button>';
+          h += '<button class="chap' + (sel === G.pos.b && c === G.pos.c ? ' cur' : '') + (G.user.read && G.user.read[sel + '.' + c] ? ' read' : '') + '" data-c="' + c + '">' + c + (hasN ? '<i class="dot-note"></i>' : '') + (G.gravurasChapter && G.gravurasChapter(sel, c).length ? G.IMG_ICO : '') + '</button>';
         }
         h += '</div>';
       } else {
@@ -139,7 +140,7 @@
         if (!n) h += '<p class="muted small">Baixe o texto para escolher o versículo.</p>';
         for (let v = 1; v <= n; v++) {
           if (!G.verseText(G.settings.tr, sel, chap, v)) continue;
-          h += '<button class="chap" data-v="' + v + '">' + v + (starts.has(v) ? '<i class="dot-note"></i>' : '') + '</button>';
+          h += '<button class="chap" data-v="' + v + '">' + v + (starts.has(v) ? '<i class="dot-note"></i>' : '') + (G.gravurasVerse && G.gravurasVerse(sel, chap, v).some((g) => g._v1 === v) ? G.IMG_ICO : '') + '</button>';
         }
         h += '</div>';
       }
@@ -205,7 +206,8 @@
     h += '<button class="act' + (G.user.fav[k] ? ' on' : '') + '" data-act="fav"><span>♥</span>Favoritar</button>';
     h += '<button class="act" data-act="note"><span>✎</span>Anotar</button>';
     h += '<button class="act" data-act="share"><span>↗</span>Imagem</button>';
-    h += '<button class="act" data-act="sharetext"><span>⤴</span>Enviar</button>';
+    h += '<button class="act" data-act="sharetext"><span>⤴</span>Compartilhar</button>';
+    h += '<button class="act" data-act="friend"><span>✉</span>Amigo</button>';
     h += '<button class="act" data-act="copy"><span>⧉</span>Copiar</button>';
     h += '<button class="act" data-act="listen"><span>▶</span>Ouvir</button>';
     h += '</div></div>';
@@ -213,7 +215,7 @@
     h += '<div class="mynote' + (G.user.notes[k] ? ' has' : '') + '" id="mynote"><label>Minha anotação</label><textarea placeholder="Escreva o que Deus está te ensinando neste versículo…" rows="3">' + esc(G.user.notes[k] || '') + '</textarea></div>';
     /* notas de estudo */
     if (notes.length) notes.forEach((n) => { h += G.noteHTML(n); });
-    else h += '<div class="no-note"><p>Este versículo ainda não tem nota de estudo.</p><p class="muted small">As notas da primeira versão cobrem os versículos-chave de Gênesis, Salmos, João e Romanos. Abaixo, as referências cruzadas e o mapa (quando houver lugar citado).</p></div>';
+    else h += '<div class="no-note"><p>Este versículo ainda não tem nota de estudo.</p><p class="muted small">As notas cobrem os versículos-chave dos livros marcados com ponto dourado, e novos livros chegam a cada versão. Abaixo, as referências cruzadas e o mapa (quando houver lugar citado).</p></div>';
     h += '<section class="vs-sec" id="vs-map" hidden></section>';
     h += '<section class="vs-sec" id="vs-xref"><h4>Referências cruzadas</h4><div class="xref-list muted small">Carregando…</div></section>';
     h += '<div class="ref-pop" id="refpop" hidden></div>';
@@ -316,6 +318,7 @@
         (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => G.toast('Versículo copiado')).catch(() => G.toast('Não foi possível copiar'));
       } else if (act === 'share') G.openShare(b, c, v);
       else if (act === 'sharetext') G.shareText(b, c, v);
+      else if (act === 'friend') G.sendToFriend && G.sendToFriend({ b, c, vs: [v] });
       else if (act === 'listen') { G.popLayer(); if (b !== G.pos.b || c !== G.pos.c) G.go(b, c); setTimeout(() => G.audioPlay(v), 80); }
     });
     el.addEventListener('input', G.debounce((e) => {

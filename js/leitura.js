@@ -167,9 +167,10 @@
     const temas = []; (G.notesFor(b, c, v) || []).forEach((n) => { const T = window.TRADICOES; if (!T) return; const tm = n.tema || T.notas[b + ':' + n.r]; if (tm && T.temas[tm] && !temas.includes(tm)) temas.push(tm); });
     temas.forEach((tm) => {
       const T = window.TRADICOES; const t = T.temas[tm];
-      extra += '<section class="vs-sec trad"><h4>Como cada tradição entende: ' + esc(t.nome) + '</h4><p class="muted small">' + esc(t.intro) + '</p><div class="views">';
-      T.ordem.forEach((id) => { const pos = t.pos[id]; if (!pos) return; const tr = T.tradicoes[id]; extra += '<details class="interp"><summary>' + esc(tr.nome) + ' <span class="muted small">· ' + esc(tr.doc) + '</span></summary><div class="prose">' + G.rich(pos) + '</div></details>'; });
-      extra += '</div></section>';
+      extra += '<section class="vs-sec trad"><h4>Como cada tradição entende: ' + esc(t.nome) + '</h4><p class="muted small">' + esc(t.intro) + '</p>';
+      if (G.tradHTML) extra += G.tradHTML(tm) + '<button class="link small" data-tradfull="' + tm + '">Ver o tema completo em Tradições ›</button>';
+      else { extra += '<div class="views">'; T.ordem.forEach((id) => { const pos = t.pos[id]; if (!pos) return; const tr = T.tradicoes[id]; extra += '<details class="interp"><summary>' + esc(tr.nome) + '</summary><div class="prose">' + G.rich(pos) + '</div></details>'; }); extra += '</div>'; }
+      extra += '</section>';
     });
     /* comparar traduções */
     const cur = G.settings.tr; const rows = []; const missing = [];

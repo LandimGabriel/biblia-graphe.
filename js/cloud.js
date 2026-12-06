@@ -23,7 +23,7 @@
       cloud.user = data && data.session ? data.session.user : null;
       cloud.client.auth.onAuthStateChange((ev, session) => {
         const was = cloud.user && cloud.user.id; cloud.user = session ? session.user : null;
-        if (ev === 'SIGNED_OUT') { cloud.profile = null; cloud.friends = []; cloud.enc = []; }
+        if (ev === 'SIGNED_OUT') { cloud.profile = null; cloud.friends = []; cloud.enc = []; cloud.requests = []; cloud.unread = {}; cloud.last = {}; cloud.stopLive && cloud.stopLive(); if (G.switchUser('')) G.afterUserSwitch && G.afterUserSwitch(); }
         if (ev === 'PASSWORD_RECOVERY') G.openAccount && G.openAccount('nova-senha');
         if ((cloud.user && cloud.user.id) !== was) cloud.refresh().finally(() => G.onCloudChange && G.onCloudChange());
       });
@@ -61,7 +61,7 @@
     if (error) throw new Error(msg(error));
     cloud.user = data.user; await cloud.refresh(); return {};
   };
-  cloud.signOut = async () => { if (!cloud.client) return; await cloud.client.auth.signOut(); cloud.user = null; cloud.profile = null; cloud.friends = []; };
+  cloud.signOut = async () => { if (!cloud.client) return; await cloud.sync().catch(() => {}); await cloud.client.auth.signOut(); cloud.user = null; cloud.profile = null; cloud.friends = []; if (G.switchUser('')) G.afterUserSwitch && G.afterUserSwitch(); };
   cloud.resetPassword = async (email) => {
     await cloud.init();
     const { error } = await cloud.client.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
@@ -74,18 +74,22 @@
   cloud.refresh = async () => {
     if (!cloud.client || !cloud.user) return;
     const uid = cloud.user.id;
+    if (G.switchUser(uid)) G.afterUserSwitch && G.afterUserSwitch();
     const p = await cloud.client.from('profiles').select('*').eq('id', uid).maybeSingle();
     cloud.profile = p.data || null;
-    if (cloud.profile && !cloud.profile.avatar && G.user.avatar) cloud.setAvatar(G.user.avatar).catch(() => {});
+    /* a foto fica guardada por conta; a da nuvem vale mais que a do aparelho */
+    if (cloud.profile && cloud.profile.avatar) { if (G.user.avatar !== cloud.profile.avatar) { G.user.avatar = cloud.profile.avatar; G.saveUser(true); } }
+    else if (cloud.profile && G.user.avatar && G.userUid === uid) cloud.setAvatar(G.user.avatar).catch(() => {});
     const fr = await cloud.client.from('friendships').select('friend_id').eq('user_id', uid).eq('active', true);
     const ids = (fr.data || []).map((x) => x.friend_id);
     if (ids.length) {
-      const fp = await cloud.client.from('profiles').select('id,name,avatar,streak,best_streak,days_year,last_active,plan_name,plan_done,plan_total').in('id', ids);
+      const fp = await cloud.client.from('profiles').select('id,name,username,avatar,streak,best_streak,days_year,last_active,plan_name,plan_done,plan_total').in('id', ids);
       cloud.friends = (fp.data || []).sort((a, b) => (b.streak || 0) - (a.streak || 0));
     } else cloud.friends = [];
-    const since = new Date(Date.now() - 30 * 86400000).toISOString();
-    const en = await cloud.client.from('encouragements').select('id,from_id,kind,seen,created_at').eq('to_id', uid).gte('created_at', since).order('created_at', { ascending: false }).limit(30);
-    cloud.enc = en.data || [];
+    cloud.enc = [];
+    await Promise.all([cloud.loadRequests().catch(() => {}), cloud.loadInbox().catch(() => {})]);
+    cloud.startLive && cloud.startLive();
+    cloud.sync().catch(() => {});
     if (cloud.pendingInvite) { const code = cloud.pendingInvite; cloud.pendingInvite = null; cloud.acceptInvite(code).then((r) => G.toast(r.ok ? 'Agora você e ' + (r.nome || 'seu amigo') + ' são amigos na Graphé' : r.erro, 3500)).catch(() => {}); }
     cloud.syncProfile();
   };
@@ -143,6 +147,7 @@
       p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_tz: tz, p_hour: p.hour == null ? 7 : p.hour,
       p_want_verse: p.verse !== false, p_want_plan: p.plan !== false,
       p_plan_name: plan ? plan.name : null, p_plan_start: plan ? plan.start : null, p_plan_days: plan ? plan.total : null,
+      p_want_msgs: p.msgs !== false,
     });
     if (error) throw new Error(msg(error));
   };

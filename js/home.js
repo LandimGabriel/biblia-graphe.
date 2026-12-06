@@ -124,7 +124,7 @@
         const S = 160; const cv = document.createElement('canvas'); cv.width = S; cv.height = S; const ctx = cv.getContext('2d');
         const m = Math.min(img.width, img.height); ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
         URL.revokeObjectURL(url); const data = cv.toDataURL('image/jpeg', 0.82);
-        U.avatar = data; G.saveUser();
+        U.avatar = data; if (!G.userUid) U.avatarV = 1; G.saveUser();
         try { if (G.cloud && G.cloud.user) await G.cloud.setAvatar(data); G.toast('Foto atualizada'); } catch (e) { G.toast('Foto salva neste aparelho. Não foi possível enviar agora.', 3000); }
         G.refreshViews();
       };
@@ -138,12 +138,8 @@
     const el = $('#view-inicio'); const s = G.stats(); const nm = firstName();
     let h = '<header class="home-head"><div><h1>' + greet() + (nm ? ', ' + esc(nm) : '') + '</h1><p class="muted">' + esc(dateLine()) + '</p></div>';
     h += '<button class="avatar-btn" data-go-tab="eu" aria-label="Você">' + G.avatarHTML(nm || 'G', G.myAvatar()) + '</button></header>';
-    /* encorajamentos recebidos */
-    const unseen = (G.cloud && G.cloud.enc || []).filter((e) => !e.seen);
-    if (unseen.length) {
-      h += '<section class="enc-card">'; unseen.slice(0, 3).forEach((e) => { h += '<p><b>' + esc(G.cloud.friendName(e.from_id)) + '</b> ' + esc(ENC[e.kind] || 'te encorajou') + '</p>'; });
-      h += '<button class="btn sm ghost" data-enc-seen>Amém, obrigado</button></section>';
-    }
+    /* mensagens e pedidos de amizade novos */
+    if (G.cloud && G.cloud.user && G.inboxSummary) { const ib = G.inboxSummary(); if (ib) h += ib; }
     /* versículo do dia */
     const r = G.votd(); const vt = r ? rangeText(r) : '';
     h += '<section class="votd"><div class="eyebrow">Versículo do dia</div>';
@@ -172,7 +168,7 @@
       const fr = G.cloud.friends;
       h += '<section class="card"><div class="row between"><div class="eyebrow">Amigos</div><button class="link" data-friends>' + (fr.length ? 'Ver todos' : 'Convidar') + '</button></div>';
       if (!fr.length) h += '<p class="small muted">Convide amigos para acompanhar a sequência e o plano uns dos outros.</p>';
-      fr.slice(0, 4).forEach((f) => { h += '<div class="friend-mini">' + G.avatarHTML(f.name, f.avatar, 'sm') + '<b>' + esc(f.name || 'Amigo') + '</b><span class="muted small">' + (f.streak || 0) + ' dias</span></div>'; });
+      fr.slice(0, 4).forEach((f) => { const un = (G.cloud.unread || {})[f.id] || 0; h += '<button class="friend-mini" data-chat="' + f.id + '">' + G.avatarHTML(f.name, f.avatar, 'sm') + '<b>' + esc(f.name || 'Amigo') + '</b><span class="muted small">' + (un ? '<i class="badge">' + un + '</i>' : (f.streak || 0) + ' dias') + '</span></button>'; });
       h += '</section>';
     } else if (G.cloud && G.cloud.available()) {
       h += '<section class="card row-card" data-account><div><div class="eyebrow">Estude com amigos</div><b class="serif">Entre ou crie sua conta</b><p class="muted small">Seus grifos ficam no aparelho; a conta liga você aos amigos.</p></div><span class="chev">›</span></section>';
@@ -187,7 +183,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     $('#view-inicio').addEventListener('click', async (e) => {
-      const t = e.target.closest('[data-go-tab],[data-votd],[data-plan-read],[data-study],[data-friends],[data-account],[data-push-on],[data-push-no],[data-enc-seen]'); if (!t) return;
+      const t = e.target.closest('[data-go-tab],[data-votd],[data-plan-read],[data-study],[data-chat],[data-friends],[data-account],[data-push-on],[data-push-no]'); if (!t) return;
+      if (t.dataset.chat) return G.openChat(t.dataset.chat);
       if (t.dataset.goTab) { G.showTab(t.dataset.goTab); if (t.dataset.goTab === 'ler') G.renderChapter({ keepScroll: true }); }
       else if (t.dataset.votd) {
         const r = G.votd(); if (!r) return;
@@ -198,7 +195,6 @@
       else if (t.hasAttribute('data-account')) G.openAccount();
       else if (t.hasAttribute('data-push-on')) G.openNotifSettings(true);
       else if (t.hasAttribute('data-push-no')) { U.pushDismissed = 1; G.saveUser(); G.renderHome(); }
-      else if (t.hasAttribute('data-enc-seen')) { await G.cloud.markSeen(G.cloud.enc.filter((x) => !x.seen).map((x) => x.id)); G.renderHome(); }
     });
   });
 
@@ -282,13 +278,14 @@
       let h = '<div class="grab"></div><div class="sheet-head"><h3>Notificações</h3><button class="icon-btn" data-close>✕</button></div><div class="sheet-body">';
       h += '<label class="switch-row"><span><b>Versículo do dia</b><span class="muted small">Um versículo por dia, igual para todos os amigos</span></span><input type="checkbox" name="verse"' + (p.verse ? ' checked' : '') + '></label>';
       h += '<label class="switch-row"><span><b>Lembrete do plano</b><span class="muted small">O dia da sua leitura, quando houver plano ativo</span></span><input type="checkbox" name="plan"' + (p.plan ? ' checked' : '') + '></label>';
+      h += '<label class="switch-row"><span><b>Mensagens dos amigos</b><span class="muted small">Aviso na hora de mensagens, versículos e pedidos de amizade</span></span><input type="checkbox" name="msgs"' + (p.msgs !== false ? ' checked' : '') + '></label>';
       h += '<label class="field">Horário<select name="hour" class="inp">'; for (let i = 5; i <= 22; i++) h += '<option value="' + i + '"' + (i === p.hour ? ' selected' : '') + '>' + i + 'h</option>'; h += '</select></label>';
       if (err) h += '<p class="err small">' + esc(err) + '</p>';
       h += c.pushOn() ? '<div class="row gap"><button class="btn" data-save>Salvar</button><button class="btn ghost" data-off>Desativar</button></div>' : '<button class="btn big" data-on' + (busy ? ' disabled' : '') + '>' + (busy ? 'Ativando…' : 'Ativar notificações') + '</button>';
       if (c.isIOS() && !c.isStandalone()) h += '<p class="muted small top">No iPhone (iOS 16.4 ou mais novo), as notificações só funcionam com o app instalado: Compartilhar → "Adicionar à Tela de Início".</p>';
       h += '</div>'; el.innerHTML = h;
     };
-    const read = () => { const f = el; p.verse = $('[name=verse]', f).checked; p.plan = $('[name=plan]', f).checked; p.hour = +$('[name=hour]', f).value; };
+    const read = () => { const f = el; p.verse = $('[name=verse]', f).checked; p.plan = $('[name=plan]', f).checked; p.msgs = $('[name=msgs]', f).checked; p.hour = +$('[name=hour]', f).value; };
     draw();
     el.onclick = async (e) => {
       const t = e.target.closest('button'); if (!t) return;
@@ -332,8 +329,8 @@
     h += '<div class="tabs-line">' + [['atividade', 'Atividade'], ['salvos', 'Salvos'], ['perfil', 'Perfil']].map(([k, l]) => '<button class="' + (tab === k ? 'on' : '') + '" data-tab2="' + k + '">' + l + '</button>').join('') + '</div>';
     if (tab === 'atividade') {
       h += '<div class="stat-row"><section class="stat"><div class="eyebrow">Sequência</div><div class="stat-n">' + s.streak + '<span class="flame"><svg viewBox="0 0 24 24" width="24" height="24"><path d="' + ICONS.flame + '" fill="currentColor"/></svg></span></div><p class="muted small">Recorde: ' + s.best + '</p></section><section class="stat"><div class="eyebrow">Dias neste ano</div><div class="stat-n">' + s.daysYear + '</div><p class="muted small">' + s.chapters + (s.chapters === 1 ? ' capítulo lido' : ' capítulos lidos') + '</p></section></div>';
-      if (c.user) h += '<section class="card"><div class="row between" data-friends><div><div class="eyebrow">Amigos</div><b class="serif">' + c.friends.length + (c.friends.length === 1 ? ' amigo' : ' amigos') + '</b><p class="muted small">' + (U.stats.enc || 0) + ' encorajamentos enviados</p></div><span class="chev">›</span></div><button class="btn sm" data-friends style="margin-top:10px">＋ Adicionar amigo</button></section>';
-      else h += '<section class="card"><div class="eyebrow">Amigos</div><p class="small">Entre na sua conta para adicionar amigos e se encorajarem na leitura.</p><button class="btn sm" data-account>Entrar ou criar conta</button></section>';
+      if (c.user) h += '<section class="card"><div class="row between" data-friends><div><div class="eyebrow">Amigos</div><b class="serif">' + c.friends.length + (c.friends.length === 1 ? ' amigo' : ' amigos') + '</b><p class="muted small">' + (c.profile && c.profile.username ? '@' + esc(c.profile.username) + ' · ' : '') + 'conversas e versículos</p></div><span class="chev">›</span></div><button class="btn sm" data-friends style="margin-top:10px">＋ Adicionar amigo</button></section>';
+      else h += '<section class="card"><div class="eyebrow">Amigos</div><p class="small">Entre na sua conta para adicionar amigos, conversar e mandar versículos.</p><button class="btn sm" data-account>Entrar ou criar conta</button></section>';
       h += '<section class="card"><div class="row between"><div class="eyebrow">Medalhas</div><span class="muted small">' + G.MEDALS.filter((m) => U.medals[m.id]).length + ' de ' + G.MEDALS.length + '</span></div><div class="medal-grid">';
       G.MEDALS.forEach((m) => { const got = !!U.medals[m.id]; h += '<div class="medal-cell' + (got ? '' : ' off') + '" title="' + esc(m.d) + '">' + G.medalSVG(m, !got, 52) + '<span>' + esc(m.name) + '</span></div>'; });
       h += '</div></section>';
@@ -361,7 +358,7 @@
     } else {
       h += '<div class="list">';
       h += '<button class="list-row" data-photo><span class="grow">Foto de perfil</span><span class="muted small">' + (G.myAvatar() ? 'Trocar' : 'Adicionar') + '</span><span class="chev">›</span></button>';
-      if (c.user) h += '<button class="list-row" data-friends><span class="grow">Amigos · adicionar e convidar</span><span class="muted small">' + c.friends.length + '</span><span class="chev">›</span></button><button class="list-row" data-rename><span class="grow">Nome</span><span class="muted small">' + esc(name) + '</span><span class="chev">›</span></button>';
+      if (c.user) h += '<button class="list-row" data-friends><span class="grow">Amigos · adicionar e convidar</span><span class="muted small">' + c.friends.length + '</span><span class="chev">›</span></button><button class="list-row" data-rename><span class="grow">Nome</span><span class="muted small">' + esc(name) + '</span><span class="chev">›</span></button><button class="list-row" data-username><span class="grow">Nome de usuário</span><span class="muted small">' + (c.profile && c.profile.username ? '@' + esc(c.profile.username) : 'Escolher') + '</span><span class="chev">›</span></button><button class="list-row" data-syncinfo><span class="grow">Salvo na nuvem</span><span class="muted small">' + (c.syncState && c.syncState.at ? 'Grifos, anotações e leitura' : 'Sincronizando…') + '</span><span class="chev">›</span></button>';
       else if (c.available()) h += '<button class="list-row" data-account><span class="grow">Entrar ou criar conta</span><span class="chev">›</span></button>';
       h += '<button class="list-row" data-notif><span class="grow">Notificações</span><span class="muted small">' + (c.pushOn() ? 'Ativadas · ' + G.settings.push.hour + 'h' : 'Desativadas') + '</span><span class="chev">›</span></button>';
       h += '<button class="list-row" data-quick><span class="grow">Leitura</span><span class="muted small">Letra, tema, fonte</span><span class="chev">›</span></button>';
@@ -372,7 +369,7 @@
       else h += '<p class="small"><b>Para instalar:</b> no iPhone, toque em Compartilhar e em “Adicionar à Tela de Início”. No Android, menu ⋮ do navegador → “Instalar app”. No PC, ícone de instalar na barra de endereço.</p>';
       h += '<button class="btn ghost sm" data-shareapp>Enviar o app para um amigo</button></div>';
       h += '<h3 class="sec-title">Backup</h3><div class="card"><p class="small">Grifos, anotações, favoritos e planos ficam neste aparelho. Exporte um backup para não perder nada ao trocar de celular.</p><div class="row gap"><button class="btn ghost" data-export>Exportar backup</button><label class="btn ghost">Importar<input type="file" accept="application/json,.json" id="imp" hidden></label></div></div>';
-      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.3</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
+      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.4</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
       if (c.user) h += '<button class="btn ghost" data-logout>Sair da conta</button>';
     }
     el.innerHTML = h;
@@ -391,7 +388,7 @@
     h += '<p><b>Desenvolvimento.</b> Criada e desenvolvida por <b>Gabriel Landim</b>.</p>';
     h += '<p><b>Suporte e sugestões.</b> Encontrou um erro ou tem uma ideia? Escreva para <a href="mailto:bibliagraphe@gmail.com">bibliagraphe@gmail.com</a>.</p>';
     h += '<h4>Créditos</h4><p class="small">' + Object.values(G.TR).map((t) => esc(t.credit)).join('<br>') + '<br>Referências cruzadas: OpenBible.info (CC BY). Gravuras: domínio público, com créditos em cada imagem. Fontes: Bitter, Inter e Cardo (SIL OFL).</p>';
-    h += '<p class="muted small">Versão 1.3 · Gratuita, sem anúncios.</p></div>';
+    h += '<p class="muted small">Versão 1.4 · Gratuita, sem anúncios.</p></div>';
     el.innerHTML = h; el.scrollTop = 0;
     el.onclick = (e) => { if (e.target.closest('[data-close]')) G.popLayer(); };
     if (!el.classList.contains('open')) G.openSheetEl(el);
@@ -411,6 +408,8 @@
       else if (t.dataset.goTab) G.showTab(t.dataset.goTab);
       else if (t.hasAttribute('data-account')) G.openAccount();
       else if (t.hasAttribute('data-friends')) G.openFriends();
+      else if (t.hasAttribute('data-username')) G.openUsername();
+      else if (t.hasAttribute('data-syncinfo')) { G.toast('Sincronizando…'); await G.cloud.sync(); G.toast(G.cloud.syncState.err ? 'Sem conexão agora. Seus dados continuam no aparelho e sobem depois.' : 'Tudo salvo na nuvem', 3000); G.renderMe(); }
       else if (t.hasAttribute('data-notif')) G.openNotifSettings();
       else if (t.hasAttribute('data-quick')) G.openQuick();
       else if (t.hasAttribute('data-trmenu')) G.openTrMenu();

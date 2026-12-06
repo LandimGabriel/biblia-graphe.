@@ -24,6 +24,8 @@
   G.gravurasIntro = (b) => GR.filter((g) => g._b === b && g._intro);
   G.gravurasChapter = (b, c) => GR.filter((g) => g._b === b && g._c === c);
   G.gravurasVerse = (b, c, v) => GR.filter((g) => g._b === b && g._c === c && g._v1 && v >= g._v1 && v <= g._v2);
+  G.gravurasBook = (b) => GR.filter((g) => g._b === b);
+  G.gravurasAll = () => GR;
 
   const openLightbox = (src) => {
     const g = GR.find((x) => x.arquivo === src); if (!g) return;
@@ -33,6 +35,7 @@
     const close = () => el.remove(); G.pushLayer(close);
     el.addEventListener('click', (e) => { if (!e.target.closest('a')) G.popLayer(); });
   };
+  G.openLightbox = (src) => openLightbox(src);
   document.addEventListener('click', (e) => { const im = e.target.closest('img[data-engr]'); if (im) { e.stopPropagation(); openLightbox(im.dataset.engr); } }, true);
 
   /* ---------- texto do capítulo: sublinhar palavras-chave e inserir gravura ---------- */

@@ -334,10 +334,47 @@ G.noteStarts = (b, c) => { const s = new Set(); (G.noteIndex[b + '.' + c] || [])
 G.noteCount = (b) => (G.NOTES[b] || []).length;
 
 /* ---------- dados do usuário ---------- */
-G.user = Object.assign({ hl: {}, notes: {}, fav: {}, plan: null }, G.store.get('user', {}));
-G.saveUser = () => G.store.set('user', G.user);
+/* Cada conta tem seus próprios dados no aparelho ('user@<id>'); sem conta, 'user'.
+   Assim duas pessoas que usam o mesmo celular não misturam foto, grifos e progresso. */
+G.authUid = () => { try { const s = JSON.parse(localStorage.getItem('graphe-auth') || 'null'); return (s && s.user && s.user.id) || ''; } catch (e) { return ''; } };
+const USER_BASE = () => ({ hl: {}, notes: {}, fav: {}, plan: null, days: [], stats: {}, medals: {}, log: [], read: {}, seenNotes: {}, imgs: [], plansDone: 0 });
+const userKey = (uid) => (uid ? 'user@' + uid : 'user');
+const loadUserData = (uid) => {
+  let d = G.store.get(userKey(uid), null); if (d) return d;
+  if (!uid) return {};
+  const accs = G.store.get('accounts', []);
+  if (accs.length) return {};
+  /* primeira conta neste aparelho: herda o que já foi feito sem conta */
+  d = G.store.get('user', {}); const v = Object.assign({}, d); delete v.avatar; G.store.set('user', v);
+  return d;
+};
+G.userUid = G.authUid();
+G.user = Object.assign(USER_BASE(), loadUserData(G.userUid));
+if (G.user.avatar && !G.user.avatarV && !G.userUid) delete G.user.avatar;
+const rememberAccount = (uid) => { if (!uid) return; const a = G.store.get('accounts', []); if (!a.includes(uid)) { a.push(uid); G.store.set('accounts', a); } };
+G.saveUser = (quiet) => { G.store.set(userKey(G.userUid), G.user); rememberAccount(G.userUid); if (quiet !== true && G.onUserSaved) G.onUserSaved(); };
+G.switchUser = (uid) => {
+  uid = uid || ''; if (uid === G.userUid) return false;
+  G.store.set(userKey(G.userUid), G.user);
+  const d = loadUserData(uid);
+  Object.keys(G.user).forEach((k) => delete G.user[k]);
+  Object.assign(G.user, USER_BASE(), d); G.userUid = uid;
+  G.store.set(userKey(uid), G.user); rememberAccount(uid);
+  return true;
+};
+if (G.userUid) rememberAccount(G.userUid);
 G.settings = Object.assign({ theme: 'auto', size: 19, flow: false, tr: 'livre', tr2: '', parallel: false, audioRate: 1, font: 'serif' }, G.store.get('settings', {}));
 G.saveSettings = () => G.store.set('settings', G.settings);
+/* fontes de leitura: [id, nome, família CSS, descrição] */
+G.FONTS = [
+  ['serif', 'Bitter', "Bitter, Georgia, serif", 'serifada, padrão'],
+  ['literata', 'Literata', "Literata, Georgia, serif", 'feita para livros digitais'],
+  ['lora', 'Lora', "Lora, Georgia, serif", 'elegante e suave'],
+  ['merriweather', 'Merriweather', "Merriweather, Georgia, serif", 'firme em telas pequenas'],
+  ['garamond', 'EB Garamond', "'EB Garamond', Garamond, serif", 'clássica, de Bíblia impressa'],
+  ['sans', 'Inter', "Inter, system-ui, sans-serif", 'sem serifa, moderna'],
+  ['atkinson', 'Atkinson Hyperlegible', "'Atkinson Hyperlegible', system-ui, sans-serif", 'para quem enxerga pouco'],
+];
 G.vkey = (b, c, v) => b + '.' + c + '.' + v;
 
 /* ---------- interface utilitária ---------- */

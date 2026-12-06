@@ -25,8 +25,8 @@
     const s = G.settings; const root = document.documentElement;
     let theme = s.theme;
     if (theme === 'auto') theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    root.dataset.theme = theme; root.dataset.font = s.font === 'sans' ? 'sans' : 'serif';
-    const meta = $('meta[name="theme-color"]'); if (meta) meta.content = theme === 'dark' ? '#101215' : '#FBFAF7';
+    root.dataset.theme = theme; root.dataset.font = G.FONTS.some((f) => f[0] === s.font) ? s.font : 'serif';
+    const meta = $('meta[name="theme-color"]'); if (meta) meta.content = { dark: '#101215', pb: '#FFFFFF', preto: '#000000' }[theme] || '#FBFAF7';
     root.style.setProperty('--fs', s.size + 'px');
   };
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => G.settings.theme === 'auto' && G.applySettings()); } catch (e) {}
@@ -36,8 +36,8 @@
     const el = $('#qsheet'); const s = G.settings;
     el.innerHTML = '<div class="grab"></div><div class="sheet-head"><h3>Leitura</h3><button class="icon-btn" data-close>✕</button></div><div class="sheet-body">' +
       '<label class="field">Tamanho da letra <span class="muted" id="q-size-l">' + s.size + ' px</span><input type="range" min="15" max="28" step="1" value="' + s.size + '" id="q-size"></label>' +
-      '<div class="field">Tema<div class="seg">' + [['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']].map(([k, l]) => '<button data-theme="' + k + '" class="' + (s.theme === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>' +
-      '<div class="field">Fonte do texto<div class="seg"><button data-font="serif" class="' + (s.font !== 'sans' ? 'on' : '') + '" style="font-family:Bitter,serif">Serifada (Bitter)</button><button data-font="sans" class="' + (s.font === 'sans' ? 'on' : '') + '" style="font-family:Inter,sans-serif">Sem serifa (Inter)</button></div><span class="muted small">Duas fontes desenhadas para leitura em tela.</span></div>' +
+      '<div class="field">Tema<div class="theme-grid">' + [['auto', 'Automático', 'linear-gradient(135deg,#FBFAF7 50%,#101215 50%)'], ['light', 'Claro', '#FBFAF7'], ['dark', 'Escuro', '#101215'], ['pb', 'Preto e branco', 'linear-gradient(135deg,#FFF 50%,#000 50%)'], ['preto', 'Preto total', '#000']].map(([k, l, bg]) => '<button data-theme="' + k + '" class="th-opt' + (s.theme === k ? ' on' : '') + '"><i style="background:' + bg + '"></i>' + l + '</button>').join('') + '</div></div>' +
+      '<div class="field">Fonte do texto<div class="font-grid">' + G.FONTS.map(([k, l, fam, d]) => '<button data-font="' + k + '" class="font-opt' + ((s.font || 'serif') === k ? ' on' : '') + '"><b style="font-family:' + fam + '">No princípio era o Verbo</b><span>' + l + ' · ' + d + '</span></button>').join('') + '</div></div>' +
       '<div class="field">Formato<div class="seg"><button data-flow="0" class="' + (!s.flow ? 'on' : '') + '">Um versículo por linha</button><button data-flow="1" class="' + (s.flow ? 'on' : '') + '">Texto corrido</button></div></div>' +
       '</div>';
     el.onclick = (e) => {
@@ -198,105 +198,12 @@
     });
   });
 
-  /* ================= imagem para compartilhar ================= */
-  const BGS = [
-    { id: 'tinta', name: 'Tinta', g: ['#1E2A3B', '#34465F'], fg: '#F5F1E8', ac: '#C9A46A' },
-    { id: 'pergaminho', name: 'Pergaminho', g: ['#F6F1E7', '#EADFCB'], fg: '#1E2A3B', ac: '#9C7440', grain: 1 },
-    { id: 'oliva', name: 'Oliveira', g: ['#2E3A2C', '#55684A'], fg: '#F2EFE4', ac: '#D8C38E' },
-    { id: 'areia', name: 'Areia', g: ['#EBDDC5', '#D3BB96'], fg: '#2B241A', ac: '#7A5525' },
-    { id: 'noite', name: 'Noite', g: ['#0D1015', '#1D2534'], fg: '#EDE8DD', ac: '#C9A46A', stars: 1 },
-    { id: 'vinho', name: 'Vinho', g: ['#3A1E2A', '#6E3046'], fg: '#F6EDE6', ac: '#E2B98C' },
-    { id: 'mar', name: 'Galileia', g: ['#10314A', '#2F6C8F'], fg: '#F0F4F6', ac: '#E7C98F' },
-    { id: 'branco', name: 'Branco', g: ['#FFFFFF', '#F4F2EE'], fg: '#1B1F24', ac: '#A88250', frame: 1 },
-  ];
-  const SH = { b: 0, c: 0, v: 0, v2: 0, bg: 0, fmt: 'feed', font: 'serif' };
+  /* imagem para compartilhar: js/imagem.js */
   const appURL = () => location.origin + location.pathname.replace(/index\.html$/, '');
   const verseURL = (b, c, v) => appURL() + '?r=' + b + '.' + c + '.' + v;
-  const rangeText = () => { let t = []; for (let i = SH.v; i <= (SH.v2 || SH.v); i++) t.push(G.verseText(G.settings.tr, SH.b, SH.c, i)); return t.join(' '); };
-
-  const wrap = (ctx, text, maxW) => {
-    const words = text.split(/\s+/); const lines = []; let line = '';
-    words.forEach((w) => { const test = line ? line + ' ' + w : w; if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test; });
-    if (line) lines.push(line); return lines;
-  };
-  G.drawShare = async (canvas) => {
-    const W = 1080, H = SH.fmt === 'story' ? 1920 : 1350; canvas.width = W; canvas.height = H;
-    const ctx = canvas.getContext('2d'); const bg = BGS[SH.bg];
-    try { await Promise.all(['400 60px Bitter', 'italic 400 60px Bitter', '600 30px Inter', '400 30px Inter'].map((f) => document.fonts.load(f))); } catch (e) {}
-    const grd = ctx.createLinearGradient(0, 0, W * 0.4, H); grd.addColorStop(0, bg.g[0]); grd.addColorStop(1, bg.g[1]);
-    ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
-    if (bg.stars) { let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 140; i++) { const r = rnd() * 1.8 + 0.3; ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H * 0.9, r, 0, 7); ctx.fill(); } }
-    if (bg.grain) { let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 2600; i++) { ctx.fillStyle = 'rgba(120,90,50,' + (rnd() * 0.06) + ')'; ctx.fillRect(rnd() * W, rnd() * H, 2, 2); } }
-    if (bg.frame) { ctx.strokeStyle = bg.ac; ctx.globalAlpha = 0.5; ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96); ctx.globalAlpha = 1; }
-    const text = rangeText(); const ref = G.refLong(SH.b, SH.c, SH.v, SH.v2) + '  ·  ' + G.TR[G.settings.tr].short;
-    const padX = 120, maxW = W - padX * 2, maxH = H * (SH.fmt === 'story' ? 0.52 : 0.56);
-    const fam = SH.font === 'serif' ? 'Bitter, Georgia, serif' : 'Inter, system-ui, sans-serif';
-    let size = 86, lines, lh;
-    for (; size >= 30; size -= 2) { ctx.font = (SH.font === 'serif' ? 'italic 400 ' : '500 ') + size + 'px ' + fam; lh = size * 1.38; lines = wrap(ctx, '“' + text + '”', maxW); if (lines.length * lh <= maxH) break; }
-    const blockH = lines.length * lh; const top = (H - blockH) / 2 - 40;
-    ctx.fillStyle = bg.fg; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh + size));
-    /* referência */
-    const ry = top + blockH + 86;
-    ctx.fillStyle = bg.ac; ctx.fillRect(W / 2 - 36, ry - 50, 72, 3);
-    ctx.font = '600 34px Inter, system-ui, sans-serif'; ctx.fillStyle = bg.fg; ctx.globalAlpha = 0.92;
-    ctx.fillText(ref.toUpperCase(), W / 2, ry); ctx.globalAlpha = 1;
-    /* rodapé */
-    const fy = H - (SH.fmt === 'story' ? 170 : 96);
-    const WM = window.BRAND && window.BRAND.wordmark;
-    if (WM && window.Path2D) {
-      const wh = 46, sc = wh / WM.h * 1.15, ww = WM.w * sc;
-      ctx.save(); ctx.translate(W / 2 - ww / 2, fy - wh * 0.98); ctx.scale(sc, sc);
-      WM.paths.forEach((p) => { ctx.fillStyle = p.a ? bg.ac : bg.fg; ctx.globalAlpha = p.a ? 1 : 0.9; ctx.fill(new Path2D(p.d)); });
-      ctx.restore();
-    } else { ctx.font = '600 30px Inter, system-ui, sans-serif'; ctx.fillStyle = bg.fg; ctx.globalAlpha = 0.85; ctx.fillText('Bíblia Graphé', W / 2, fy); }
-    ctx.fillStyle = bg.fg; ctx.globalAlpha = 0.6; ctx.font = '400 24px Inter, system-ui, sans-serif';
-    ctx.fillText(location.host || 'bibliagraphe', W / 2, fy + 38); ctx.globalAlpha = 1;
-  };
-  G.openShare = (b, c, v, v2, preset) => {
-    Object.assign(SH, { b, c, v, v2: v2 || 0 }, preset ? { bg: preset.bg || 0, fmt: preset.fmt || 'feed', font: preset.font || 'serif' } : {});
-    const el = $('#share');
-    const draw = () => {
-      let h = '<div class="share-top"><button class="icon-btn" data-close aria-label="Fechar">✕</button><b>Imagem do versículo</b><span></span></div>';
-      h += '<div class="share-prev ' + SH.fmt + '"><canvas id="sh-canvas"></canvas></div>';
-      h += '<div class="share-ctl"><div class="seg small"><button data-fmt="feed" class="' + (SH.fmt === 'feed' ? 'on' : '') + '">Feed 4:5</button><button data-fmt="story" class="' + (SH.fmt === 'story' ? 'on' : '') + '">Stories 9:16</button></div>';
-      h += '<div class="seg small"><button data-font="serif" class="' + (SH.font === 'serif' ? 'on' : '') + '">Serifa</button><button data-font="sans" class="' + (SH.font === 'sans' ? 'on' : '') + '">Moderna</button></div>';
-      h += '<div class="bg-row">' + BGS.map((g, i) => '<button class="bg-sw' + (SH.bg === i ? ' on' : '') + '" data-bg="' + i + '" style="background:linear-gradient(160deg,' + g.g[0] + ',' + g.g[1] + ')" aria-label="' + g.name + '"></button>').join('') + '</div>';
-      const n = G.chapterLen(G.settings.tr, b, c);
-      h += '<div class="row center gap"><button class="btn ghost sm" data-less ' + (!SH.v2 ? 'disabled' : '') + '>− versículo</button><span class="muted small">' + esc(G.refLabel(b, c, v, SH.v2)) + '</span><button class="btn ghost sm" data-more ' + ((SH.v2 || v) - v >= 4 || (SH.v2 || v) >= n ? 'disabled' : '') + '>+ versículo</button></div>';
-      h += '<div class="row gap"><button class="btn grow" data-send>Compartilhar</button><button class="btn ghost" data-save>Baixar</button></div></div>';
-      el.innerHTML = h; G.drawShare($('#sh-canvas'));
-    };
-    draw();
-    el.onclick = async (e) => {
-      const t = e.target.closest('button'); if (!t || t.disabled) return;
-      if (t.hasAttribute('data-close')) return G.popLayer();
-      if (t.dataset.fmt) SH.fmt = t.dataset.fmt; else if (t.dataset.font) SH.font = t.dataset.font; else if (t.dataset.bg) SH.bg = +t.dataset.bg;
-      else if (t.hasAttribute('data-more')) SH.v2 = (SH.v2 || SH.v) + 1;
-      else if (t.hasAttribute('data-less')) SH.v2 = SH.v2 - 1 <= SH.v ? 0 : SH.v2 - 1;
-      else if (t.hasAttribute('data-send') || t.hasAttribute('data-save')) {
-        const cv = $('#sh-canvas'); const name = 'biblia-graphe-' + G.BOOKS[SH.b].id + '-' + SH.c + '-' + SH.v + (SH.v2 ? '-' + SH.v2 : '') + '.png';
-        const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
-        const file = new File([blob], name, { type: 'image/png' });
-        const txt = G.refLong(SH.b, SH.c, SH.v, SH.v2) + ' — leia na Bíblia Graphé: ' + verseURL(SH.b, SH.c, SH.v);
-        const U = G.user; U.stats.shares = (U.stats.shares || 0) + 1;
-        U.imgs = [{ b: SH.b, c: SH.c, v: SH.v, v2: SH.v2, bg: SH.bg, fmt: SH.fmt, font: SH.font, ts: Date.now() }].concat((U.imgs || []).filter((x) => !(x.b === SH.b && x.c === SH.c && x.v === SH.v && x.v2 === SH.v2))).slice(0, 60);
-        G.logEvent('share', { k: SH.b + '.' + SH.c + '.' + SH.v });
-        if (t.hasAttribute('data-send') && navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], text: txt }); } catch (err) {}
-        } else {
-          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); G.toast('Imagem salva');
-        }
-        return;
-      } else return;
-      draw();
-    };
-    el.classList.add('open'); document.body.classList.add('locked');
-    G.pushLayer(() => { el.classList.remove('open'); if (!$$('.sheet.open').length) document.body.classList.remove('locked'); });
-  };
+  G.verseURL = verseURL;
   G.shareText = async (b, c, v, v2) => {
-    const body = G.rangeText ? G.rangeText({ b, c, v, v2 }) : G.verseText(G.settings.tr, b, c, v);
+    const vs = []; for (let i = v; i <= (v2 || v); i++) vs.push(i); const body = G.textList ? G.textList(b, c, vs) : G.verseText(G.settings.tr, b, c, v);
     const t = '"' + body + '"\n— ' + G.refLong(b, c, v, v2) + ' (' + G.TR[G.settings.tr].short + ')\n\nEstude este versículo na Bíblia Graphé: ' + verseURL(b, c, v);
     G.user.stats.shares = (G.user.stats.shares || 0) + 1; G.logEvent('share', { k: b + '.' + c + '.' + v });
     if (navigator.share) { try { await navigator.share({ title: G.refLong(b, c, v, v2), text: t }); return; } catch (e) { return; } }
@@ -380,8 +287,9 @@
   };
 
   const startReading = () => {
-    const qs = new URLSearchParams(location.search); const q = qs.get('r'); const tab = qs.get('tab'); const inv = qs.get('convite');
-    if (q || tab || inv) history.replaceState(null, '', location.pathname);
+    const qs = new URLSearchParams(location.search); const q = qs.get('r'); const tab = qs.get('tab'); const inv = qs.get('convite'); const chat = qs.get('chat'); const am = qs.get('amigos');
+    if (q || tab || inv || chat || am) history.replaceState(null, '', location.pathname);
+    if ((chat || am) && G.openSocialFromURL) setTimeout(() => G.openSocialFromURL(chat, am), 400);
     G.renderChapter(); G._booted = true;
     setTimeout(() => G.loadXrefs().catch(() => {}), 2500);
     if (inv && G.cloud.available()) { G.cloud.pendingInvite = inv; G.cloud.init().then(() => { if (G.cloud.user) G.cloud.refresh(); else { G.toast('Entre ou crie sua conta para aceitar o convite', 3500); G.openAccount('criar'); } }).catch(() => {}); }
@@ -416,6 +324,7 @@
         const d = ev.data || {}; if (d.type !== 'open-url' || !G._booted) return;
         const qs = new URL(d.url).searchParams; const q = qs.get('r'); const tab = qs.get('tab');
         while (G.layers.length) G.popLayer();
+        if ((qs.get('chat') || qs.get('amigos')) && G.openSocialFromURL) return G.openSocialFromURL(qs.get('chat'), qs.get('amigos'));
         if (q && /^\d+\.\d+(\.\d+)?$/.test(q)) { const [b, c, v] = q.split('.').map(Number); if (G.BOOKS[b]) return setTimeout(() => G.go(b, c, v, !!v), 120); }
         if (tab && document.getElementById('view-' + tab)) G.showTab(tab);
       });
