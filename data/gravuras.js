@@ -621,5 +621,105 @@ window.GRAVURAS = [
     "ano": "1860",
     "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_236.png",
     "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/nm-22-balaao-anjo-dore.jpg",
+    "livro": "nm",
+    "ref": "Nm 22.21-35",
+    "titulo": "Balaão e o anjo",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:043.An_Angel_Appears_to_Balaam.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/js-10-sol-parado-dore.jpg",
+    "livro": "js",
+    "ref": "Js 10.12-14",
+    "titulo": "Josué manda o sol parar",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:051.Joshua_Commands_the_Sun_to_Stand_Still.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jz-11-filha-jefte-dore.jpg",
+    "livro": "jz",
+    "ref": "Jz 11.34-35",
+    "titulo": "A filha de Jefté",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:058.Jephthah%27s_Daughter_Comes_to_Meet_Her_Father.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jz-16-sansao-dalila-dore.jpg",
+    "livro": "jz",
+    "ref": "Jz 16.4-21",
+    "titulo": "Sansão e Dalila",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:063.Samson_and_Delilah.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/1sm-18-saul-ataca-davi-dore.jpg",
+    "livro": "1sm",
+    "ref": "1Sm 18.10-11",
+    "titulo": "Saul tenta matar Davi",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:072.Saul_Attempts_to_Kill_David.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/1sm-28-medium-en-dor-dore.jpg",
+    "livro": "1sm",
+    "ref": "1Sm 28.7-14",
+    "titulo": "Saul e a médium de En-Dor",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:075.Saul_and_the_Witch_of_Endor.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/1rs-10-rainha-saba-dore.jpg",
+    "livro": "1rs",
+    "ref": "1Rs 10.1-13",
+    "titulo": "A rainha de Sabá visita Salomão",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:086.Solomon_Receives_the_Queen_of_Sheba.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/1rs-18-profetas-baal-dore.jpg",
+    "livro": "1rs",
+    "ref": "1Rs 18.36-40",
+    "titulo": "Elias e os profetas de Baal",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:090.The_Prophets_of_Baal_Are_Slaughtered.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/1rs-19-elias-anjo-dore.jpg",
+    "livro": "1rs",
+    "ref": "1Rs 19.4-8",
+    "titulo": "Elias alimentado pelo anjo",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:091.Elijah_Is_Nourished_by_an_Angel.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ed-intro-ciro-utensilios-dore.jpg",
+    "livro": "ed",
+    "ref": "intro",
+    "titulo": "Ciro devolve os utensílios do templo",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg",
+    "licenca": "Domínio público"
   }
 ];
