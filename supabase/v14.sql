@@ -3,7 +3,6 @@
 -- ---------- nome de usuário ----------
 alter table public.profiles add column if not exists username text;
 create unique index if not exists profiles_username_key on public.profiles (lower(username));
-alter table public.profiles drop constraint if exists profiles_username_formato;
 alter table public.profiles add constraint profiles_username_formato check (username is null or username ~ '^[a-z0-9_.]{3,20}$');
 
 -- ---------- bloqueios e pedidos de amizade ----------
@@ -28,10 +27,6 @@ create index if not exists friend_requests_to_idx on public.friend_requests(to_i
 create policy "pedidos: ver enviados e recebidos" on public.friend_requests for select to authenticated
   using (from_id = (select auth.uid()) or to_id = (select auth.uid()));
 
-create or replace function public.is_blocked(a uuid, b uuid)
-returns boolean language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.blocks x where (x.user_id = a and x.blocked_id = b) or (x.user_id = b and x.blocked_id = a));
-$$;
 
 create or replace function public.norm(t text)
 returns text language sql immutable set search_path = '' as $$
@@ -64,7 +59,7 @@ language sql stable security definer set search_path = '' as $$
          else 'nenhum' end
   from public.profiles p, me, t
   where me.uid is not null and p.id <> me.uid and char_length(t.s) >= 3
-    and not public.is_blocked(me.uid, p.id)
+    and not exists (select 1 from public.blocks x where (x.user_id = me.uid and x.blocked_id = p.id) or (x.user_id = p.id and x.blocked_id = me.uid))
     and (starts_with(lower(coalesce(p.username, '')), t.s) or p.invite_code = t.s or strpos(public.norm(p.name), t.s) > 0)
   order by (lower(coalesce(p.username, '')) = t.s) desc, starts_with(lower(coalesce(p.username, '')), t.s) desc, p.name
   limit 15;
@@ -78,7 +73,7 @@ begin
   if target = me then return json_build_object('ok', false, 'erro', 'Esse é você'); end if;
   select * into other from public.profiles where id = target;
   if not found then return json_build_object('ok', false, 'erro', 'Usuário não encontrado'); end if;
-  if public.is_blocked(me, target) then return json_build_object('ok', false, 'erro', 'Não foi possível enviar o pedido'); end if;
+  if exists (select 1 from public.blocks x where (x.user_id = me and x.blocked_id = target) or (x.user_id = target and x.blocked_id = me)) then return json_build_object('ok', false, 'erro', 'Não foi possível enviar o pedido'); end if;
   if exists (select 1 from public.friendships where user_id = me and friend_id = target and active) then
     return json_build_object('ok', true, 'status', 'amigos', 'nome', other.name);
   end if;
@@ -103,7 +98,7 @@ begin
   if me is null then raise exception 'login necessário'; end if;
   delete from public.friend_requests where from_id = other and to_id = me returning true into found_req;
   if not coalesce(found_req, false) then return json_build_object('ok', false, 'erro', 'Pedido não encontrado'); end if;
-  if accept and not public.is_blocked(me, other) then
+  if accept and not exists (select 1 from public.blocks x where (x.user_id = me and x.blocked_id = other) or (x.user_id = other and x.blocked_id = me)) then
     insert into public.friendships (user_id, friend_id, active) values (me, other, true), (other, me, true)
       on conflict (user_id, friend_id) do update set active = true;
   end if;
@@ -149,8 +144,8 @@ returns json language sql stable security definer set search_path = '' as $$
   from public.blocks b join public.profiles p on p.id = b.blocked_id where b.user_id = (select auth.uid());
 $$;
 
--- o convite por link/QR também respeita bloqueios
-create or replace function public.accept_invite(code text)
+-- o convite por link/QR (aceita código ou @usuário) e respeita bloqueios
+create or replace function public.aceitar_convite(code text)
 returns json language plpgsql security definer set search_path = '' as $$
 declare me uuid := (select auth.uid()); other public.profiles%rowtype;
 begin
@@ -158,7 +153,7 @@ begin
   select * into other from public.profiles where invite_code = lower(trim(code)) or lower(username) = lower(trim(regexp_replace(code, '^@', '')));
   if not found then return json_build_object('ok', false, 'erro', 'Convite não encontrado'); end if;
   if other.id = me then return json_build_object('ok', false, 'erro', 'Esse é o seu próprio convite'); end if;
-  if public.is_blocked(me, other.id) then return json_build_object('ok', false, 'erro', 'Não foi possível aceitar o convite'); end if;
+  if exists (select 1 from public.blocks x where (x.user_id = me and x.blocked_id = other.id) or (x.user_id = other.id and x.blocked_id = me)) then return json_build_object('ok', false, 'erro', 'Não foi possível aceitar o convite'); end if;
   insert into public.friendships (user_id, friend_id, active) values (me, other.id, true), (other.id, me, true)
     on conflict (user_id, friend_id) do update set active = true;
   delete from public.friend_requests where (from_id = me and to_id = other.id) or (from_id = other.id and to_id = me);
@@ -195,7 +190,7 @@ create policy "mensagens: apagar as próprias" on public.messages for delete to 
 -- encorajamentos antigos viram mensagens
 insert into public.messages (from_id, to_id, kind, body, seen, created_at)
 select e.from_id, e.to_id, 'texto',
-  case e.kind when 'orando' then '🙏 Estou orando por você' when 'firme' then '💪 Continue firme!' else '🎉 Parabéns pela sequência!' end,
+  case e.kind when 'orando' then 'Estou orando por você.' when 'firme' then 'Continue firme!' else 'Parabéns pela sequência!' end,
   e.seen, e.created_at
 from public.encouragements e
 where not exists (select 1 from public.messages m where m.from_id = e.from_id and m.to_id = e.to_id and m.created_at = e.created_at);
@@ -218,13 +213,11 @@ create policy "dados: criar os próprios" on public.user_data for insert to auth
 create policy "dados: alterar os próprios" on public.user_data for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 create or replace function public.touch_updated_at()
 returns trigger language plpgsql set search_path = '' as $$ begin new.updated_at := clock_timestamp(); return new; end; $$;
-drop trigger if exists user_data_touch on public.user_data;
 create trigger user_data_touch before update on public.user_data for each row execute function public.touch_updated_at();
 
 -- ---------- aviso de mensagens e pedidos (push) ----------
 alter table public.push_subscriptions add column if not exists want_msgs boolean not null default true;
-drop function if exists public.save_push_subscription(text, text, text, text, int, boolean, boolean, text, date, int);
-create or replace function public.save_push_subscription(
+create or replace function public.save_push_sub(
   p_endpoint text, p_p256dh text, p_auth text, p_tz text, p_hour int,
   p_want_verse boolean, p_want_plan boolean, p_plan_name text, p_plan_start date, p_plan_days int, p_want_msgs boolean default true)
 returns void language plpgsql security definer set search_path = '' as $$
@@ -255,9 +248,7 @@ exception when others then
   return new;
 end;
 $$;
-drop trigger if exists messages_push on public.messages;
 create trigger messages_push after insert on public.messages for each row execute function public.notify_push('msg');
-drop trigger if exists friend_requests_push on public.friend_requests;
 create trigger friend_requests_push after insert on public.friend_requests for each row execute function public.notify_push('pedido');
 
 -- ---------- permissões ----------
@@ -267,9 +258,6 @@ grant update (seen, reaction) on public.messages to authenticated;
 grant select on public.user_data to authenticated;
 grant insert (user_id, data) on public.user_data to authenticated;
 grant update (data) on public.user_data to authenticated;
-revoke execute on function public.is_blocked(uuid, uuid), public.notify_push(), public.touch_updated_at() from public, anon, authenticated;
-revoke execute on function public.set_username(text), public.search_users(text), public.send_friend_request(uuid), public.respond_friend_request(uuid, boolean),
-  public.cancel_friend_request(uuid), public.list_friend_requests(), public.block_user(uuid), public.unblock_user(uuid), public.list_blocked(), public.accept_invite(text) from public, anon;
 grant execute on function public.set_username(text), public.search_users(text), public.send_friend_request(uuid), public.respond_friend_request(uuid, boolean),
-  public.cancel_friend_request(uuid), public.list_friend_requests(), public.block_user(uuid), public.unblock_user(uuid), public.list_blocked(), public.accept_invite(text) to authenticated;
-grant execute on function public.save_push_subscription(text, text, text, text, int, boolean, boolean, text, date, int, boolean) to anon, authenticated;
+  public.cancel_friend_request(uuid), public.list_friend_requests(), public.block_user(uuid), public.unblock_user(uuid), public.list_blocked(), public.aceitar_convite(text) to authenticated;
+grant execute on function public.save_push_sub(text, text, text, text, int, boolean, boolean, text, date, int, boolean) to anon, authenticated;

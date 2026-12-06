@@ -114,7 +114,7 @@
   cloud.acceptInvite = async (code) => {
     await cloud.init();
     if (!cloud.user) { cloud.pendingInvite = code; return { ok: false, erro: 'Entre na sua conta para aceitar o convite' }; }
-    const { data, error } = await cloud.client.rpc('accept_invite', { code });
+    const { data, error } = await cloud.client.rpc('aceitar_convite', { code });
     if (error) throw new Error(msg(error));
     if (data && data.ok) await cloud.refresh();
     return data || { ok: false, erro: 'Convite inválido' };
@@ -143,7 +143,7 @@
     await cloud.init();
     const j = sub.toJSON(); const p = G.settings.push || {}; const plan = G.planSummary ? G.planSummary() : null;
     let tz = 'America/Sao_Paulo'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
-    const { error } = await cloud.client.rpc('save_push_subscription', {
+    const { error } = await cloud.client.rpc('save_push_sub', {
       p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_tz: tz, p_hour: p.hour == null ? 7 : p.hour,
       p_want_verse: p.verse !== false, p_want_plan: p.plan !== false,
       p_plan_name: plan ? plan.name : null, p_plan_start: plan ? plan.start : null, p_plan_days: plan ? plan.total : null,

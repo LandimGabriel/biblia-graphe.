@@ -28,8 +28,8 @@ Deno.serve(async (req) => {
     const { data: m } = await sb.from('messages').select('kind, body, ref').eq('id', body.id).maybeSingle();
     if (!m) return json({ ok: true, enviados: 0 });
     if (m.kind === 'texto') text = cut(m.body || '', 140);
-    else if (m.kind === 'versiculo') text = '📖 ' + refLabel(m.ref || {}) + (m.ref && m.ref.txt ? ': ' + cut(m.ref.txt, 110) : '');
-    else text = '🖼 Imagem de ' + refLabel(m.ref || {});
+    else if (m.kind === 'versiculo') text = 'Versículo ' + refLabel(m.ref || {}) + (m.ref && m.ref.txt ? ': ' + cut(m.ref.txt, 110) : '');
+    else text = 'Imagem de ' + refLabel(m.ref || {});
   }
   webpush.setVapidDetails(cfg.subject, cfg.public, cfg.private);
   const { data: subs } = await sb.from('push_subscriptions').select('id, endpoint, p256dh, auth').eq('user_id', to).eq('active', true).eq('want_msgs', true);
