@@ -1,5 +1,11 @@
 /* Bíblia Graphé — núcleo: utilidades, armazenamento, textos bíblicos, referências */
 'use strict';
+/* esconde o painel flutuante do Netlify (páginas de pré-visualização) */
+(function () {
+  const kill = () => document.querySelectorAll('iframe[src*="netlify.com"]').forEach((f) => { const p = f.parentElement; f.remove(); if (p && p !== document.body && !p.children.length) p.remove(); });
+  try { new MutationObserver(kill).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', kill);
+})();
 const G = (window.G = window.G || {});
 
 /* ---------- utilidades ---------- */

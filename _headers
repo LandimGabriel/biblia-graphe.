@@ -1,3 +1,5 @@
+/*
+  Content-Security-Policy: script-src 'self' https://cdn.jsdelivr.net 'unsafe-eval'; object-src 'none'; base-uri 'self'
 /sw.js
   Cache-Control: no-cache
 /index.html
