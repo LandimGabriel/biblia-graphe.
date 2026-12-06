@@ -173,6 +173,76 @@ window.GRAVURAS = [
     "licenca": "Domínio público"
   },
   {
+    "arquivo": "img/gravuras/rt-intro-rute-noemi-dore.jpg",
+    "livro": "rt",
+    "ref": "intro",
+    "titulo": "Rute e Noemi",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:068.Naomi_and_Her_Daughters-in-Law.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/1sm-17-davi-golias-dore.jpg",
+    "livro": "1sm",
+    "ref": "1Sm 17",
+    "titulo": "Davi e Golias",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:071A.David_Slays_Goliath.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/2sm-18-davi-chora-absalao-dore.jpg",
+    "livro": "2sm",
+    "ref": "2Sm 18.33",
+    "titulo": "Davi chora Absalão",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:081.David_Mourns_the_Death_of_Absalom.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/1rs-3-julgamento-salomao-dore.jpg",
+    "livro": "1rs",
+    "ref": "1Rs 3.16-28",
+    "titulo": "O julgamento de Salomão",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:084.The_Judgment_of_Solomon.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/2rs-2-elias-carro-fogo-dore.jpg",
+    "livro": "2rs",
+    "ref": "2Rs 2.11",
+    "titulo": "Elias arrebatado ao céu",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:095.Elijah_Ascends_to_Heaven_in_a_Chariot_of_Fire.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ne-intro-neemias-muros-dore.jpg",
+    "livro": "ne",
+    "ref": "intro",
+    "titulo": "Neemias vê as ruínas dos muros de Jerusalém",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:108.Nehemiah_Views_the_Ruins_of_Jerusalem%27s_Walls.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/et-intro-ester-acusa-hama-dore.jpg",
+    "livro": "et",
+    "ref": "intro",
+    "titulo": "Ester acusa Hamã",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:117.Esther_Accuses_Haman.jpg",
+    "licenca": "Domínio público"
+  },
+  {
     "arquivo": "img/gravuras/jo-b-intro-jo-monte-cinzas-neefs.jpg",
     "livro": "jo-b",
     "ref": "intro",
@@ -181,6 +251,66 @@ window.GRAVURAS = [
     "ano": "séc. XVII",
     "fonte": "https://commons.wikimedia.org/wiki/File:Job_op_de_mesthoop,_RP-P-OB-68.081.jpg",
     "licenca": "Domínio público (CC0)"
+  },
+  {
+    "arquivo": "img/gravuras/is-intro-profeta-isaias-dore.jpg",
+    "livro": "is",
+    "ref": "intro",
+    "titulo": "O profeta Isaías",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:120.The_Prophet_Isaiah.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jr-intro-profeta-jeremias-dore.jpg",
+    "livro": "jr",
+    "ref": "intro",
+    "titulo": "O profeta Jeremias",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:123.The_Prophet_Jeremiah.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ez-37-ossos-secos-dore.jpg",
+    "livro": "ez",
+    "ref": "Ez 37.1-14",
+    "titulo": "O vale dos ossos secos",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:127.Ezekiel%E2%80%99s_Vision_of_the_Valley_of_Dry_Bones.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/dn-6-daniel-cova-leoes-dore.jpg",
+    "livro": "dn",
+    "ref": "Dn 6.16-23",
+    "titulo": "Daniel na cova dos leões",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:131.Daniel_in_the_Lions%27_Den.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/dn-5-escrita-parede-dore.jpg",
+    "livro": "dn",
+    "ref": "Dn 5",
+    "titulo": "Daniel interpreta a escrita na parede",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:130.Daniel_Interprets_the_Writing_on_the_Wall.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jn-2-jonas-baleia-dore.jpg",
+    "livro": "jn",
+    "ref": "Jn 2.10",
+    "titulo": "Jonas lançado em terra",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:137.Jonah_Is_Spewed_Forth_by_the_Whale.jpg",
+    "licenca": "Domínio público"
   },
   {
     "arquivo": "img/gravuras/mt-intro-sermao-monte-dore.jpg",
@@ -320,6 +450,46 @@ window.GRAVURAS = [
     "artista": "Julius Schnorr von Carolsfeld",
     "ano": "1860",
     "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_230.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/at-19-paulo-efeso-dore.jpg",
+    "livro": "at",
+    "ref": "At 19",
+    "titulo": "Paulo em Éfeso",
+    "artista": "Gustave Doré",
+    "ano": "1874",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Paul_in_Ephesus_(89485605).jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/rm-intro-paulo-prisao-dore.jpg",
+    "livro": "rm",
+    "ref": "intro",
+    "titulo": "Paulo escreve na prisão",
+    "artista": "Gustave Doré",
+    "ano": "1886",
+    "fonte": "https://commons.wikimedia.org/wiki/File:St_Paul_in_prison.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ap-intro-joao-patmos-schnorr.jpg",
+    "livro": "ap",
+    "ref": "intro",
+    "titulo": "A visão de João em Patmos",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_236.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ap-6-cavalo-amarelo-dore.jpg",
+    "livro": "ap",
+    "ref": "Ap 6.8",
+    "titulo": "A morte no cavalo amarelo",
+    "artista": "Gustave Doré",
+    "ano": "1865",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Gustave_Dore_-_Death_on_the_Pale_Horse_resized.png",
     "licenca": "Domínio público"
   },
   {

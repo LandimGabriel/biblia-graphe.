@@ -1,5 +1,5 @@
 /* Bíblia Graphé — service worker: app offline e notificações */
-const VERSION = 'graphe-v1.2.4';
+const VERSION = 'graphe-v1.2.5';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/core.js', 'js/reader.js', 'js/maps.js', 'js/tools.js', 'js/cloud.js', 'js/home.js', 'js/words.js',
