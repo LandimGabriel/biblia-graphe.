@@ -73,6 +73,106 @@ window.GRAVURAS = [
     "licenca": "Domínio público"
   },
   {
+    "arquivo": "img/gravuras/gn-19-fuga-sodoma-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 19.24-28",
+    "titulo": "Ló foge de Sodoma e Gomorra",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:013.Lot_Flees_as_Sodom_and_Gomorrah_Burn.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-22-sacrificio-isaque-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 22.1-14",
+    "titulo": "A prova da fé de Abraão",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:016.The_Testing_of_Abraham%27s_Faith.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-28-sonho-jaco-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 28.10-22",
+    "titulo": "O sonho de Jacó",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:021.Jacob%27s_Dream.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-32-jaco-luta-anjo-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 32.24-32",
+    "titulo": "Jacó luta com o anjo",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:024.Jacob_Wrestles_with_the_Angel.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-45-jose-revela-irmaos-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 45.1-15",
+    "titulo": "José se revela aos irmãos",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:028.Joseph_Reveals_Himself_to_His_Brothers.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ex-intro-moises-desce-sinai-dore.jpg",
+    "livro": "ex",
+    "ref": "intro",
+    "titulo": "Moisés desce do Sinai com as tábuas",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:039.Moses_Comes_Down_from_Mount_Sinai.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ex-14-egipcios-mar-vermelho-dore.jpg",
+    "livro": "ex",
+    "ref": "Êx 14.21-31",
+    "titulo": "Os egípcios afogados no mar Vermelho",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:037.The_Egyptians_Drown_in_the_Sea.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/nm-21-serpente-bronze-dore.jpg",
+    "livro": "nm",
+    "ref": "Nm 21.4-9",
+    "titulo": "A serpente de bronze",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:042.The_Bronze_Serpent.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/js-6-muralhas-jerico-dore.jpg",
+    "livro": "js",
+    "ref": "Js 6",
+    "titulo": "A queda das muralhas de Jericó",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:046.The_Walls_of_Jericho_Fall_Down.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jz-16-morte-sansao-dore.jpg",
+    "livro": "jz",
+    "ref": "Jz 16.23-31",
+    "titulo": "A morte de Sansão",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:064.The_Death_of_Samson.jpg",
+    "licenca": "Domínio público"
+  },
+  {
     "arquivo": "img/gravuras/jo-b-intro-jo-monte-cinzas-neefs.jpg",
     "livro": "jo-b",
     "ref": "intro",
