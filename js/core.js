@@ -1,0 +1,333 @@
+/* Bíblia Graphé — núcleo: utilidades, armazenamento, textos bíblicos, referências */
+'use strict';
+const G = (window.G = window.G || {});
+
+/* ---------- utilidades ---------- */
+G.$ = (s, r = document) => r.querySelector(s);
+G.$$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+G.esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+G.stripDia = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
+G.norm = (s) => G.stripDia(s).toLowerCase();
+G.debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+G.todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+G.daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+
+/* texto simples com ênfase: *itálico*, **negrito**, parágrafos com linha em branco */
+G.rich = (s) => {
+  if (!s) return '';
+  return String(s).split(/\n\s*\n/).map((p) => '<p>' + G.esc(p)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>') + '</p>').join('');
+};
+
+G.inline = (s) => G.esc(s || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+/* ---------- armazenamento leve (dados do usuário) ---------- */
+G.store = {
+  get(k, d) { try { const v = localStorage.getItem('graphe:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('graphe:' + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+};
+
+/* ---------- IndexedDB (textos grandes) ---------- */
+G.idb = (() => {
+  let dbp = null;
+  const open = () => {
+    if (!dbp) {
+      dbp = new Promise((res, rej) => {
+        try {
+          const r = indexedDB.open('graphe', 1);
+          r.onupgradeneeded = () => r.result.createObjectStore('kv');
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        } catch (e) { rej(e); }
+      });
+    }
+    return dbp;
+  };
+  const tx = (mode, fn) => open().then((db) => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode); const st = t.objectStore('kv'); const q = fn(st);
+    t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  }));
+  return {
+    get: (k) => tx('readonly', (s) => s.get(k)).catch(() => undefined),
+    set: (k, v) => tx('readwrite', (s) => s.put(v, k)).catch(() => undefined),
+    del: (k) => tx('readwrite', (s) => s.delete(k)).catch(() => undefined),
+  };
+})();
+
+/* ---------- livros e referências ---------- */
+G.BOOKS = window.BOOKS || [];
+G.bookIndex = {}; G.bookExact = {};
+(function buildIndex() {
+  const add = (k, i) => {
+    const e = String(k).toLowerCase().replace(/[\s.]/g, ''); if (e && !(e in G.bookExact)) G.bookExact[e] = i;
+    const n = G.norm(k).replace(/[\s.]/g, ''); if (n && !(n in G.bookIndex)) G.bookIndex[n] = i;
+  };
+  G.BOOKS.forEach((b, i) => { add(b.abbr, i); add(b.name, i); (b.alt || []).forEach((a) => add(a, i)); });
+  G.BOOKS.forEach((b, i) => add(b.osis, i));
+  const jo = G.BOOKS.findIndex((b) => b.id === 'jo'); if (jo >= 0) G.bookIndex.jo = jo; /* "Jo" = João; "Jó" exato = Jó */
+})();
+G.findBook = (s) => {
+  const e = String(s).toLowerCase().replace(/[\s.]/g, ''); if (e in G.bookExact) return G.bookExact[e];
+  const n = G.norm(s).replace(/[\s.]/g, ''); return n in G.bookIndex ? G.bookIndex[n] : -1;
+};
+G.refLabel = (b, c, v, v2) => {
+  const B = G.BOOKS[b]; if (!B) return '';
+  let s = B.abbr + ' ' + (B.ch === 1 && v ? '' : c); if (v) s += (B.ch === 1 ? '' : '.') + v; if (v2 && v2 !== v) s += '-' + v2; return s;
+};
+G.refLong = (b, c, v, v2) => {
+  const B = G.BOOKS[b]; if (!B) return '';
+  let s = B.name + ' ' + c; if (v) s += '.' + v; if (v2 && v2 !== v) s += '-' + v2; return s;
+};
+/* "Jo 1.1-3; Hb 11.3; 5.1; Sl 110" -> [{b,c,v,v2,c2,label}] */
+G.parseRefs = (str) => {
+  const out = []; let lastB = -1;
+  String(str || '').split(/;/).forEach((part) => {
+    const p = part.trim(); if (!p) return;
+    const m = p.match(/^((?:[1-3]\s?)?[A-Za-zÀ-ÿ]+)?\s*(\d+)(?:[.:](\d+))?(?:\s*[-–]\s*(\d+)(?:[.:](\d+))?)?/);
+    if (!m) return;
+    let b = m[1] ? G.findBook(m[1]) : lastB;
+    if (b < 0) return; lastB = b;
+    let c = +m[2]; let v = m[3] ? +m[3] : 0; let v2 = 0, c2 = c;
+    if (m[4]) { if (m[5]) { c2 = +m[4]; v2 = +m[5]; } else if (v) { v2 = +m[4]; } else { c2 = +m[4]; } }
+    if (G.BOOKS[b] && G.BOOKS[b].ch === 1 && !m[3]) { v = c; v2 = m[4] && !m[5] ? +m[4] : 0; c = 1; c2 = 1; } /* Jd 24, Ob 10-15 */
+    if (!G.BOOKS[b] || c < 1 || c > G.BOOKS[b].ch) return;
+    out.push({ b, c, v, v2, c2, label: m[1] ? p : G.BOOKS[b].abbr + ' ' + p });
+  });
+  return out;
+};
+
+/* ---------- traduções ---------- */
+G.TR = {
+  almeida: {
+    id: 'almeida', short: 'ALM', name: 'Almeida',
+    full: 'João Ferreira de Almeida — edição de domínio público',
+    credit: 'Texto: João Ferreira de Almeida, edição de domínio público (fonte: projeto open-bibles).',
+    est: 3523074, type: 'usfx',
+    urls: [
+      'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@master/por-almeida.usfx.xml',
+      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-almeida.usfx.xml',
+    ],
+  },
+  livre: {
+    id: 'livre', short: 'BL', name: 'Bíblia Livre',
+    full: 'Bíblia Livre (Almeida 1819, revisão 2018)',
+    credit: 'Bíblia Livre (Almeida 1819, rev. 2018), licença Creative Commons BY (fonte: midvash/bible-data).',
+    est: 3936656, type: 'json',
+    urls: [
+      'https://cdn.jsdelivr.net/gh/midvash/bible-data@main/versions/pt/almeida-livre/almeida-livre.json',
+      'https://raw.githubusercontent.com/midvash/bible-data/main/versions/pt/almeida-livre/almeida-livre.json',
+    ],
+  },
+};
+G.bibles = {};
+
+G.fetchText = async (urls, est, onProgress) => {
+  let lastErr = null;
+  for (const url of urls) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (!r.body || !r.body.getReader) { const t = await r.text(); onProgress && onProgress(1); return t; }
+      const reader = r.body.getReader(); const chunks = []; let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read(); if (done) break;
+        chunks.push(value); got += value.length;
+        onProgress && onProgress(Math.min(got / est, 0.99));
+      }
+      const all = new Uint8Array(got); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+      onProgress && onProgress(1);
+      return new TextDecoder('utf-8').decode(all);
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('Falha no download');
+};
+
+const USFX_CODES = ['GEN','EXO','LEV','NUM','DEU','JOS','JDG','RUT','1SA','2SA','1KI','2KI','1CH','2CH','EZR','NEH','EST','JOB','PSA','PRO','ECC','SNG','ISA','JER','LAM','EZK','DAN','HOS','JOL','AMO','OBA','JON','MIC','NAM','HAB','ZEP','HAG','ZEC','MAL','MAT','MRK','LUK','JHN','ACT','ROM','1CO','2CO','GAL','EPH','PHP','COL','1TH','2TH','1TI','2TI','TIT','PHM','HEB','JAS','1PE','2PE','1JN','2JN','3JN','JUD','REV'];
+const USFX_ALT = { EZE: 'EZK', JOE: 'JOL', NAH: 'NAM', SOL: 'SNG', SON: 'SNG', JOH: 'JHN', MAR: 'MRK', PHI: 'PHP', JAM: 'JAS', PSM: 'PSA', PRV: 'PRO', ECL: 'ECC', ESG: 'EST' };
+const decodeEnt = (s) => s.replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos);/gi, (m, e) => {
+  const k = e.toLowerCase();
+  if (k === 'amp') return '&'; if (k === 'lt') return '<'; if (k === 'gt') return '>'; if (k === 'quot') return '"'; if (k === 'apos') return "'";
+  if (k[0] === '#') return String.fromCodePoint(k[1] === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10));
+  return m;
+});
+
+G.parseUSFX = (xml) => {
+  const books = Array.from({ length: 66 }, () => []);
+  xml = xml
+    .replace(/<f\b[^>]*>[\s\S]*?<\/f>/g, ' ')
+    .replace(/<x\b[^>]*>[\s\S]*?<\/x>/g, ' ')
+    .replace(/<h>[\s\S]*?<\/h>/g, ' ')
+    .replace(/<toc\b[^>]*>[\s\S]*?<\/toc>/g, ' ')
+    .replace(/<(s|d|rem|ide|id|cl)(\s[^>]*)?>[\s\S]*?<\/\1>/g, ' ');
+  const re = /<book\s+id="([^"]+)"[^>]*>|<c\s+id="([^"]+)"[^>]*\/?>|<v\s+id="([^"]+)"[^>]*\/?>|<ve\s*\/>|<\/book>|<[^>]+>|([^<]+)/g;
+  let m, bi = -1, order = -1, c = 0, v = 0, inV = false;
+  while ((m = re.exec(xml))) {
+    if (m[1] !== undefined) {
+      order++; const code = m[1].toUpperCase(); const k = USFX_ALT[code] || code;
+      const idx = USFX_CODES.indexOf(k); bi = idx >= 0 ? idx : (order < 66 ? order : -1); c = 0; v = 0; inV = false;
+    } else if (m[2] !== undefined) { c = parseInt(m[2], 10) || c; v = 0; inV = false; }
+    else if (m[3] !== undefined) { v = parseInt(m[3], 10) || v; inV = bi >= 0 && c > 0; }
+    else if (m[0] === '<ve/>' || /^<ve\s*\/>$/.test(m[0]) || m[0] === '</book>') { inV = false; }
+    else if (m[4] !== undefined && inV) {
+      const ch = (books[bi][c - 1] = books[bi][c - 1] || []);
+      ch[v - 1] = (ch[v - 1] || '') + m[4];
+    }
+  }
+  books.forEach((bk) => bk.forEach((ch, ci) => {
+    if (!ch) { bk[ci] = []; return; }
+    for (let i = 0; i < ch.length; i++) ch[i] = ch[i] ? decodeEnt(ch[i]).replace(/\s+/g, ' ').trim() : '';
+  }));
+  return books;
+};
+
+G.parseBibleJSON = (txt) => {
+  const j = JSON.parse(txt); const books = Array.from({ length: 66 }, () => []);
+  (j.books || []).forEach((bk, i) => {
+    const bi = (bk.bookId || i + 1) - 1; if (bi < 0 || bi > 65) return;
+    (bk.chapters || []).forEach((ch, ci) => {
+      const cn = (ch.chapter || ci + 1) - 1; const arr = [];
+      (ch.verses || []).forEach((vv, vi) => { const n = (vv.number || vv.verse || vi + 1) - 1; arr[n] = String(vv.text || '').replace(/\s+/g, ' ').trim(); });
+      for (let k = 0; k < arr.length; k++) if (arr[k] == null) arr[k] = '';
+      books[bi][cn] = arr;
+    });
+  });
+  return books;
+};
+
+G.hasBible = async (id) => !!(G.bibles[id] || (await G.idb.get('bible:v1:' + id)));
+
+G.loadBible = async (id, onProgress) => {
+  if (G.bibles[id]) return G.bibles[id];
+  let data = await G.idb.get('bible:v1:' + id);
+  if (!data) {
+    const t = G.TR[id];
+    const txt = await G.fetchText(t.urls, t.est, onProgress);
+    data = t.type === 'usfx' ? G.parseUSFX(txt) : G.parseBibleJSON(txt);
+    const ok = data.filter((bk) => bk.length > 0).length;
+    if (ok < 60) throw new Error('Texto incompleto (' + ok + ' livros)');
+    await G.idb.set('bible:v1:' + id, data);
+  }
+  G.bibles[id] = data;
+  return data;
+};
+
+G.verseText = (tr, b, c, v) => {
+  const bk = G.bibles[tr]; if (!bk || !bk[b] || !bk[b][c - 1]) return '';
+  return bk[b][c - 1][v - 1] || '';
+};
+G.chapterLen = (tr, b, c) => { const bk = G.bibles[tr]; return bk && bk[b] && bk[b][c - 1] ? bk[b][c - 1].length : 0; };
+
+/* ---------- referências cruzadas (OpenBible.info, CC BY) ---------- */
+G.XREF_URLS = [
+  'https://cdn.jsdelivr.net/gh/anagent/bible_databases@master/cross_references.txt',
+  'https://raw.githubusercontent.com/anagent/bible_databases/master/cross_references.txt',
+];
+G.xrefs = null;
+G.parseXrefs = (txt) => {
+  const osis = {}; G.BOOKS.forEach((b, i) => { osis[b.osis] = i; });
+  const pr = (s) => { const m = /^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)$/.exec(s); if (!m || !(m[1] in osis)) return null; return osis[m[1]] + '.' + m[2] + '.' + m[3]; };
+  const tmp = Object.create(null);
+  const lines = txt.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const L = lines[i]; if (!L || L.charCodeAt(0) === 70 /* F(rom) */) continue;
+    const p = L.split('\t'); if (p.length < 3) continue;
+    const votes = parseInt(p[2], 10); if (!(votes > 0)) continue;
+    const from = pr(p[0].trim()); if (!from) continue;
+    const toParts = p[1].trim().split('-'); const a = pr(toParts[0]); if (!a) continue;
+    let to = a; if (toParts[1]) { const z = pr(toParts[1]); if (z) to = a + '-' + z; }
+    (tmp[from] = tmp[from] || []).push([votes, to]);
+  }
+  const out = Object.create(null);
+  for (const k in tmp) out[k] = tmp[k].sort((x, y) => y[0] - x[0]).slice(0, 10).map((x) => x[1]).join(';');
+  return out;
+};
+G.loadXrefs = () => {
+  if (G.xrefs) return Promise.resolve(G.xrefs);
+  if (G._xp) return G._xp;
+  G._xp = (async () => {
+    let x = await G.idb.get('xref:v1');
+    if (!x) { const txt = await G.fetchText(G.XREF_URLS, 3723922); x = G.parseXrefs(txt); await G.idb.set('xref:v1', x); }
+    G.xrefs = x; return x;
+  })().catch((e) => { G._xp = null; throw e; });
+  return G._xp;
+};
+/* "b.c.v" ou "b.c.v-b.c.v" -> objeto */
+G.decodeKeyRef = (s) => {
+  const [a, z] = s.split('-'); const [b, c, v] = a.split('.').map(Number);
+  let c2 = c, v2 = 0; if (z) { const q = z.split('.').map(Number); if (q[0] === b) { c2 = q[1]; v2 = q[2]; } }
+  return { b, c, v, c2, v2: c2 === c ? v2 : 0 };
+};
+
+/* ---------- notas de estudo ---------- */
+G.NOTES = window.NOTES || {};
+G.noteIndex = {}; /* "b.c" -> [{note, c, v1, v2}] */
+(function indexNotes() {
+  Object.keys(G.NOTES).forEach((bk) => {
+    const b = +bk;
+    (G.NOTES[bk] || []).forEach((n, i) => {
+      const m = /^(\d+):(\d+)(?:-(\d+))?$/.exec(n.r || ''); if (!m) return;
+      const c = +m[1], v1 = +m[2], v2 = m[3] ? +m[3] : v1;
+      n._b = b; n._c = c; n._v1 = v1; n._v2 = v2; n._id = b + '.' + c + '.' + v1 + '.' + i;
+      (G.noteIndex[b + '.' + c] = G.noteIndex[b + '.' + c] || []).push(n);
+    });
+  });
+})();
+G.notesFor = (b, c, v) => (G.noteIndex[b + '.' + c] || []).filter((n) => v >= n._v1 && v <= n._v2);
+G.noteStarts = (b, c) => { const s = new Set(); (G.noteIndex[b + '.' + c] || []).forEach((n) => s.add(n._v1)); return s; };
+G.noteCount = (b) => (G.NOTES[b] || []).length;
+
+/* ---------- dados do usuário ---------- */
+G.user = Object.assign({ hl: {}, notes: {}, fav: {}, plan: null }, G.store.get('user', {}));
+G.saveUser = () => G.store.set('user', G.user);
+G.settings = Object.assign({ theme: 'auto', size: 19, flow: false, tr: 'almeida', parallel: false, audioRate: 1, font: 'serif' }, G.store.get('settings', {}));
+G.saveSettings = () => G.store.set('settings', G.settings);
+G.vkey = (b, c, v) => b + '.' + c + '.' + v;
+
+/* ---------- interface utilitária ---------- */
+G.toast = (msg, ms = 2200) => {
+  const t = G.$('#toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(G._tt); G._tt = setTimeout(() => t.classList.remove('show'), ms);
+};
+/* pilha de camadas sobrepostas, integrada ao botão voltar do Android */
+G.layers = [];
+G.pushLayer = (close) => {
+  G.layers.push(close);
+  try { history.pushState({ layer: G.layers.length }, ''); } catch (e) {}
+};
+G.popLayer = (fromHistory) => {
+  const close = G.layers.pop(); if (close) close();
+  if (!fromHistory) { G._skipPop = true; try { history.back(); } catch (e) { G._skipPop = false; } }
+};
+window.addEventListener('popstate', () => {
+  if (G._skipPop) { G._skipPop = false; return; }
+  if (G.layers.length) G.popLayer(true);
+});
+G.confirm = (msg, okLabel = 'Confirmar') => new Promise((res) => {
+  const el = document.createElement('div'); el.className = 'modal-wrap';
+  el.innerHTML = '<div class="modal small" role="dialog"><p>' + G.esc(msg) + '</p><div class="row end"><button class="btn ghost" data-a="no">Cancelar</button><button class="btn" data-a="ok">' + G.esc(okLabel) + '</button></div></div>';
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('open'));
+  el.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]'); if (!a && e.target !== el) return;
+    el.remove(); res(a && a.dataset.a === 'ok');
+  });
+});
+
+/* ---------- logotipo "Graphé" (curvas vetoriais; letras na cor do texto, acento dourado) ---------- */
+G.wordmarkSVG = (cls) => {
+  const W = window.BRAND && window.BRAND.wordmark; if (!W) return '<span>Graphé</span>';
+  return '<svg class="' + (cls || '') + '" viewBox="0 0 ' + W.w + ' ' + W.h + '" role="img" aria-label="Graphé">' +
+    W.paths.map((p) => '<path d="' + p.d + '" fill="' + (p.a ? 'var(--accent)' : 'currentColor') + '"/>').join('') + '</svg>';
+};
+
+G.promptText = (title, value = '', okLabel = 'Salvar') => new Promise((res) => {
+  const el = document.createElement('div'); el.className = 'modal-wrap';
+  el.innerHTML = '<form class="modal small" role="dialog"><p><b>' + G.esc(title) + '</b></p><input class="inp" maxlength="60" value="' + G.esc(value) + '"><div class="row end top"><button type="button" class="btn ghost" data-a="no">Cancelar</button><button class="btn" data-a="ok">' + G.esc(okLabel) + '</button></div></form>';
+  document.body.appendChild(el); requestAnimationFrame(() => { el.classList.add('open'); const i = el.querySelector('input'); i.focus(); i.select(); });
+  const done = (v) => { el.remove(); res(v); };
+  el.addEventListener('submit', (e) => { e.preventDefault(); done(el.querySelector('input').value.trim()); });
+  el.addEventListener('click', (e) => { if (e.target === el || (e.target.closest('[data-a]') && e.target.closest('[data-a]').dataset.a === 'no')) done(null); });
+});

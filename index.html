@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bíblia Graphé</title>
+<meta name="description" content="Bíblia de estudo reformada e gratuita: notas no original hebraico e grego, contexto histórico, mapas, planos de leitura e imagens de versículos para compartilhar.">
+<meta name="theme-color" content="#FBFAF7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Graphé">
+<meta property="og:title" content="Bíblia Graphé">
+<meta property="og:description" content="Bíblia de estudo reformada e gratuita, com o original hebraico e grego, mapas e planos de leitura.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/bitter.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-tab="inicio">
+<header id="top">
+  <button id="tb-book" class="tb-book" aria-label="Escolher livro e capítulo">João 3</button>
+  <button id="tb-tr" class="tb-tr" aria-label="Escolher tradução">ALM</button>
+  <span class="grow"></span>
+  <button id="tb-aa" class="icon-btn" aria-label="Ajustes de leitura"><span class="aa">Aa</span></button>
+  <button id="tb-audio" class="icon-btn" aria-label="Ouvir o capítulo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="tb-search" class="icon-btn" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div id="brand" aria-hidden="true"><img src="icons/icon-192.png" alt=""><span id="brand-wm"></span></div>
+  <div id="dlbar" hidden><span>Baixando…</span><b><i></i></b></div>
+</header>
+
+<main>
+  <section id="view-inicio" class="view page"></section>
+  <section id="view-ler" class="view" hidden><article id="reader"></article></section>
+  <section id="view-estudos" class="view page" hidden></section>
+  <section id="view-planos" class="view page" hidden></section>
+  <section id="view-mapas" class="view page" hidden></section>
+  <section id="view-eu" class="view page" hidden></section>
+</main>
+
+<div id="player" hidden></div>
+
+<nav id="tabs" aria-label="Navegação principal">
+  <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg><span>Início</span></button>
+  <button data-tab="ler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V19.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg><span>Bíblia</span></button>
+  <button data-tab="estudos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3v14H6z M15 3.5v3h3 M9 11h6M9 14.5h6M9 18h4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Estudos</span></button>
+  <button data-tab="planos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8.5 14.5l2 2 4-4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planos</span></button>
+  <button data-tab="eu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg><span>Você</span></button>
+</nav>
+
+<div id="scrim"></div>
+<div id="picker" class="sheet tall" role="dialog" aria-label="Livros"></div>
+<div id="vsheet" class="sheet" role="dialog" aria-label="Estudo do versículo"></div>
+<div id="isheet" class="sheet tall" role="dialog" aria-label="Introdução ao livro"></div>
+<div id="ssheet" class="sheet tall" role="dialog" aria-label="Busca"></div>
+<div id="qsheet" class="sheet" role="dialog" aria-label="Ajustes"></div>
+<div id="share" class="share" role="dialog" aria-label="Imagem do versículo"></div>
+<div id="welcome" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/config.js"></script>
+<script src="data/brand.js"></script>
+<script src="data/books.js"></script>
+<script src="data/notes-genesis.js"></script>
+<script src="data/notes-salmos.js"></script>
+<script src="data/notes-mateus.js"></script>
+<script src="data/notes-marcos.js"></script>
+<script src="data/notes-lucas.js"></script>
+<script src="data/notes-joao.js"></script>
+<script src="data/notes-atos.js"></script>
+<script src="data/notes-romanos.js"></script>
+<script src="data/geo.js"></script>
+<script src="data/plans.js"></script>
+<script src="data/votd.js"></script>
+<script src="data/palavras.js"></script>
+<script src="data/gravuras.js"></script>
+<script src="js/core.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/home.js"></script>
+<script src="js/words.js"></script>
+</body>
+</html>

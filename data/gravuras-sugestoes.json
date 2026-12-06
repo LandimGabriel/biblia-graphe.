@@ -1,0 +1,332 @@
+[
+ {
+  "livro": "gn",
+  "ref": "intro",
+  "titulo": "A criação da luz",
+  "busca": "Gustave Doré The Creation of Light"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 3.22-24",
+  "titulo": "Adão e Eva expulsos do Éden",
+  "busca": "Gustave Doré Adam and Eve are driven out of Eden"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 4.8",
+  "titulo": "Caim mata Abel",
+  "busca": "Gustave Doré Cain slays Abel"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 7",
+  "titulo": "O dilúvio",
+  "busca": "Gustave Doré The Deluge"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 8.6-12",
+  "titulo": "A pomba enviada da arca",
+  "busca": "Gustave Doré The Dove Sent Forth from the Ark"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 11.1-9",
+  "titulo": "A confusão das línguas (Babel)",
+  "busca": "Gustave Doré The Confusion of Tongues"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 12.1-9",
+  "titulo": "Abraão a caminho de Canaã",
+  "busca": "Gustave Doré Abraham Journeying into the Land of Canaan"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 19.24-28",
+  "titulo": "A destruição de Sodoma",
+  "busca": "Gustave Doré Destruction of Sodom"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 22.1-14",
+  "titulo": "A prova da fé de Abraão",
+  "busca": "Gustave Doré Abraham sacrifice of Isaac"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 28.10-22",
+  "titulo": "O sonho de Jacó",
+  "busca": "Gustave Doré Jacob's Dream"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 32.24-32",
+  "titulo": "Jacó luta com o anjo",
+  "busca": "Gustave Doré Jacob Wrestling with the Angel"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 45.1-15",
+  "titulo": "José se revela aos irmãos",
+  "busca": "Gustave Doré Joseph Makes Himself Known to His Brethren"
+ },
+ {
+  "livro": "ex",
+  "ref": "intro",
+  "titulo": "Moisés desce do Sinai com as tábuas",
+  "busca": "Gustave Doré Moses Coming Down from Mount Sinai"
+ },
+ {
+  "livro": "ex",
+  "ref": "Ex 14.21-31",
+  "titulo": "Os egípcios afogados no mar Vermelho",
+  "busca": "Gustave Doré The Egyptians Drowned in the Red Sea"
+ },
+ {
+  "livro": "nm",
+  "ref": "Nm 21.4-9",
+  "titulo": "A serpente de bronze",
+  "busca": "Gustave Doré The Brazen Serpent"
+ },
+ {
+  "livro": "dt",
+  "ref": "Dt 34",
+  "titulo": "A morte de Moisés",
+  "busca": "Gustave Doré Death of Moses"
+ },
+ {
+  "livro": "js",
+  "ref": "Js 6",
+  "titulo": "A queda das muralhas de Jericó",
+  "busca": "Gustave Doré The Walls of Jericho Falling Down"
+ },
+ {
+  "livro": "jz",
+  "ref": "Jz 16.23-31",
+  "titulo": "Sansão destrói o templo",
+  "busca": "Gustave Doré Samson Destroying the Temple"
+ },
+ {
+  "livro": "rt",
+  "ref": "intro",
+  "titulo": "Rute e Noemi",
+  "busca": "Gustave Doré Naomi and Her Daughters-in-Law"
+ },
+ {
+  "livro": "1sm",
+  "ref": "1Sm 17",
+  "titulo": "Davi e Golias",
+  "busca": "Gustave Doré David Slays Goliath"
+ },
+ {
+  "livro": "2sm",
+  "ref": "2Sm 18.33",
+  "titulo": "Davi chora Absalão",
+  "busca": "Gustave Doré David Mourning the Death of Absalom"
+ },
+ {
+  "livro": "1rs",
+  "ref": "1Rs 3.16-28",
+  "titulo": "O julgamento de Salomão",
+  "busca": "Gustave Doré The Judgment of Solomon"
+ },
+ {
+  "livro": "2rs",
+  "ref": "2Rs 2.11",
+  "titulo": "Elias arrebatado ao céu",
+  "busca": "Gustave Doré Elijah Taken up to Heaven in a Chariot of Fire"
+ },
+ {
+  "livro": "ne",
+  "ref": "intro",
+  "titulo": "Reconstrução dos muros de Jerusalém",
+  "busca": "Gustave Doré Rebuilding the Temple"
+ },
+ {
+  "livro": "et",
+  "ref": "intro",
+  "titulo": "Ester acusa Hamã",
+  "busca": "Gustave Doré Esther Accusing Haman"
+ },
+ {
+  "livro": "jo-b",
+  "ref": "intro",
+  "titulo": "Jó e seus amigos",
+  "busca": "Gustave Doré Job and His Friends"
+ },
+ {
+  "livro": "sl",
+  "ref": "intro",
+  "titulo": "Davi toca a harpa",
+  "busca": "engraving David playing the harp 19th century Bible illustration"
+ },
+ {
+  "livro": "is",
+  "ref": "intro",
+  "titulo": "O profeta Isaías",
+  "busca": "Gustave Doré Isaiah"
+ },
+ {
+  "livro": "jr",
+  "ref": "intro",
+  "titulo": "O lamento de Jeremias",
+  "busca": "Gustave Doré Jeremiah Lamenting the Destruction of Jerusalem"
+ },
+ {
+  "livro": "ez",
+  "ref": "Ez 37.1-14",
+  "titulo": "O vale dos ossos secos",
+  "busca": "Gustave Doré The Vision of the Valley of Dry Bones"
+ },
+ {
+  "livro": "dn",
+  "ref": "Dn 6.16-23",
+  "titulo": "Daniel na cova dos leões",
+  "busca": "Gustave Doré Daniel in the Lions' Den"
+ },
+ {
+  "livro": "dn",
+  "ref": "Dn 5",
+  "titulo": "O banquete de Belsazar",
+  "busca": "Gustave Doré Belshazzar's Feast"
+ },
+ {
+  "livro": "jn",
+  "ref": "Jn 2.10",
+  "titulo": "Jonas lançado em terra",
+  "busca": "Gustave Doré Jonah Cast Forth by the Whale"
+ },
+ {
+  "livro": "mt",
+  "ref": "intro",
+  "titulo": "O Sermão do Monte",
+  "busca": "Gustave Doré The Sermon on the Mount"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 2.13-15",
+  "titulo": "A fuga para o Egito",
+  "busca": "Gustave Doré The Flight into Egypt"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 14.22-33",
+  "titulo": "Jesus anda sobre o mar",
+  "busca": "Gustave Doré Jesus Walking on the Water"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 26.36-46",
+  "titulo": "A agonia no Getsêmani",
+  "busca": "Gustave Doré The Agony in the Garden"
+ },
+ {
+  "livro": "mc",
+  "ref": "intro",
+  "titulo": "Jesus acalma a tempestade",
+  "busca": "Gustave Doré Jesus Stilling the Tempest"
+ },
+ {
+  "livro": "mc",
+  "ref": "Mc 15.33-39",
+  "titulo": "A crucificação",
+  "busca": "Gustave Doré The Crucifixion"
+ },
+ {
+  "livro": "lc",
+  "ref": "intro",
+  "titulo": "A Natividade",
+  "busca": "Gustave Doré The Nativity"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 15.11-32",
+  "titulo": "O retorno do filho pródigo",
+  "busca": "Gustave Doré The Return of the Prodigal Son"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 10.25-37",
+  "titulo": "O bom samaritano",
+  "busca": "Gustave Doré The Good Samaritan"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 24.13-35",
+  "titulo": "Os discípulos de Emaús",
+  "busca": "Gustave Doré The Disciples at Emmaus"
+ },
+ {
+  "livro": "jo",
+  "ref": "intro",
+  "titulo": "A ressurreição de Lázaro",
+  "busca": "Gustave Doré The Resurrection of Lazarus"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 13.1-17",
+  "titulo": "Jesus lava os pés dos discípulos",
+  "busca": "engraving Jesus washing feet of disciples 19th century"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 20.1-18",
+  "titulo": "A ressurreição",
+  "busca": "Gustave Doré The Resurrection"
+ },
+ {
+  "livro": "at",
+  "ref": "intro",
+  "titulo": "A descida do Espírito Santo",
+  "busca": "Gustave Doré The Descent of the Spirit"
+ },
+ {
+  "livro": "at",
+  "ref": "At 9.1-9",
+  "titulo": "A conversão de Saulo",
+  "busca": "Gustave Doré The Conversion of Saul"
+ },
+ {
+  "livro": "at",
+  "ref": "At 27.39-44",
+  "titulo": "O naufrágio de Paulo",
+  "busca": "Gustave Doré Paul Shipwrecked"
+ },
+ {
+  "livro": "at",
+  "ref": "At 19",
+  "titulo": "Paulo em Éfeso",
+  "busca": "Gustave Doré Saint Paul at Ephesus"
+ },
+ {
+  "livro": "rm",
+  "ref": "intro",
+  "titulo": "Paulo escrevendo suas cartas",
+  "busca": "engraving Saint Paul writing epistles public domain"
+ },
+ {
+  "livro": "ap",
+  "ref": "intro",
+  "titulo": "São João em Patmos",
+  "busca": "Gustave Doré St. John on Patmos"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 6.8",
+  "titulo": "A morte no cavalo amarelo",
+  "busca": "Gustave Doré Death on the Pale Horse"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 21.1-4",
+  "titulo": "A nova Jerusalém",
+  "busca": "Gustave Doré The New Jerusalem"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 20.1-3",
+  "titulo": "O anjo prende o dragão",
+  "busca": "Gustave Doré The Angel Binding Satan"
+ }
+]

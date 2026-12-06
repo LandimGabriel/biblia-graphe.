@@ -1,0 +1,2 @@
+Pasta das gravuras da Bíblia Graphé (JPG, até 1400 px de largura).
+Cada arquivo precisa ter um item correspondente em data/gravuras.js. Veja GRAVURAS.md.
