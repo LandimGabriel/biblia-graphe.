@@ -511,5 +511,115 @@ window.GRAVURAS = [
     "ano": "1860",
     "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_240.png",
     "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-18-tres-visitantes-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 18.1-15",
+    "titulo": "Abraão recebe os três visitantes",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:012.Abraham_and_the_Three_Angels.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-21-agar-ismael-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 21.14-19",
+    "titulo": "Agar e Ismael no deserto",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:015.Hagar_and_Ishmael_in_the_Wilderness.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-24-rebeca-poco-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 24.15-27",
+    "titulo": "Rebeca junto ao poço",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:018.Eliezer_and_Rebekah_at_the_Well.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-37-jose-vendido-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 37.23-28",
+    "titulo": "José vendido pelos irmãos",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:026.Joseph_Is_Sold_by_His_Brothers.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/gn-41-jose-sonhos-farao-dore.jpg",
+    "livro": "gn",
+    "ref": "Gn 41.14-36",
+    "titulo": "José interpreta os sonhos de Faraó",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:027.Joseph_Interprets_Pharaoh%27s_Dream.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ex-2-moises-salvo-aguas-dore.jpg",
+    "livro": "ex",
+    "ref": "Êx 2.1-10",
+    "titulo": "Moisés salvo das águas",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:031.The_Finding_of_Moses.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ex-12-morte-primogenitos-dore.jpg",
+    "livro": "ex",
+    "ref": "Êx 12.29-32",
+    "titulo": "A morte dos primogênitos do Egito",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:035.The_Firstborn_of_the_Egyptians_Are_Slain.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ex-17-bracos-erguidos-schnorr.jpg",
+    "livro": "ex",
+    "ref": "Êx 17.8-13",
+    "titulo": "Moisés de braços erguidos",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_053.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ex-32-tabuas-quebradas-dore.jpg",
+    "livro": "ex",
+    "ref": "Êx 32.15-20",
+    "titulo": "Moisés quebra as tábuas da Lei",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:041A.Moses_Breaks_the_Tables_of_the_Law.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/nm-13-espias-dore.jpg",
+    "livro": "nm",
+    "ref": "Nm 13.23-27",
+    "titulo": "Os espias voltam de Canaã",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:041B.The_Spies_Return_from_the_Promised_Land.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ap-intro-joao-patmos-schnorr.jpg",
+    "livro": "ap",
+    "ref": "Ap 1.12-16",
+    "titulo": "A visão de João",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_236.png",
+    "licenca": "Domínio público"
   }
 ];
