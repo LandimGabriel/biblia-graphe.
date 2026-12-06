@@ -76,10 +76,11 @@
     const uid = cloud.user.id;
     const p = await cloud.client.from('profiles').select('*').eq('id', uid).maybeSingle();
     cloud.profile = p.data || null;
+    if (cloud.profile && !cloud.profile.avatar && G.user.avatar) cloud.setAvatar(G.user.avatar).catch(() => {});
     const fr = await cloud.client.from('friendships').select('friend_id').eq('user_id', uid).eq('active', true);
     const ids = (fr.data || []).map((x) => x.friend_id);
     if (ids.length) {
-      const fp = await cloud.client.from('profiles').select('id,name,streak,best_streak,days_year,last_active,plan_name,plan_done,plan_total').in('id', ids);
+      const fp = await cloud.client.from('profiles').select('id,name,avatar,streak,best_streak,days_year,last_active,plan_name,plan_done,plan_total').in('id', ids);
       cloud.friends = (fp.data || []).sort((a, b) => (b.streak || 0) - (a.streak || 0));
     } else cloud.friends = [];
     const since = new Date(Date.now() - 30 * 86400000).toISOString();
@@ -97,6 +98,11 @@
     const { data } = await cloud.client.from('profiles').update(row).eq('id', cloud.user.id).select().maybeSingle();
     if (data) cloud.profile = data;
   }, 1500);
+  cloud.setAvatar = async (avatar) => {
+    await cloud.init(); if (!cloud.user) return;
+    const { data, error } = await cloud.client.from('profiles').update({ avatar }).eq('id', cloud.user.id).select().maybeSingle();
+    if (error) throw new Error(msg(error)); if (data) cloud.profile = data;
+  };
   cloud.setName = async (name) => {
     const { data, error } = await cloud.client.from('profiles').update({ name }).eq('id', cloud.user.id).select().maybeSingle();
     if (error) throw new Error(msg(error)); cloud.profile = data;

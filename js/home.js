@@ -110,10 +110,34 @@
   const firstName = () => { const n = (G.cloud && G.cloud.profile && G.cloud.profile.name) || U.name || ''; return n.split(' ')[0]; };
   const ENC = { orando: 'está orando por você', firme: 'mandou: continue firme!', parabens: 'te deu parabéns pela sequência' };
 
+  /* foto de perfil */
+  G.myAvatar = () => (G.cloud && G.cloud.profile && G.cloud.profile.avatar) || U.avatar || '';
+  G.avatarHTML = (name, src, cls) => '<span class="avatar' + (cls ? ' ' + cls : '') + '">' + (src ? '<img src="' + esc(src) + '" alt="">' : esc((name || '?').charAt(0).toUpperCase())) + '</span>';
+  G.pickPhoto = () => {
+    let inp = document.getElementById('photo-in');
+    if (!inp) { inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'photo-in'; inp.hidden = true; document.body.appendChild(inp); }
+    inp.value = '';
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      const img = new Image(); const url = URL.createObjectURL(f);
+      img.onload = async () => {
+        const S = 160; const cv = document.createElement('canvas'); cv.width = S; cv.height = S; const ctx = cv.getContext('2d');
+        const m = Math.min(img.width, img.height); ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+        URL.revokeObjectURL(url); const data = cv.toDataURL('image/jpeg', 0.82);
+        U.avatar = data; G.saveUser();
+        try { if (G.cloud && G.cloud.user) await G.cloud.setAvatar(data); G.toast('Foto atualizada'); } catch (e) { G.toast('Foto salva neste aparelho. Não foi possível enviar agora.', 3000); }
+        G.refreshViews();
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); G.toast('Não foi possível abrir essa imagem.'); };
+      img.src = url;
+    };
+    inp.click();
+  };
+
   G.renderHome = () => {
     const el = $('#view-inicio'); const s = G.stats(); const nm = firstName();
     let h = '<header class="home-head"><div><h1>' + greet() + (nm ? ', ' + esc(nm) : '') + '</h1><p class="muted">' + esc(dateLine()) + '</p></div>';
-    h += '<button class="avatar" data-go-tab="eu" aria-label="Você">' + esc((nm || 'G').charAt(0).toUpperCase()) + '</button></header>';
+    h += '<button class="avatar-btn" data-go-tab="eu" aria-label="Você">' + G.avatarHTML(nm || 'G', G.myAvatar()) + '</button></header>';
     /* encorajamentos recebidos */
     const unseen = (G.cloud && G.cloud.enc || []).filter((e) => !e.seen);
     if (unseen.length) {
@@ -148,7 +172,7 @@
       const fr = G.cloud.friends;
       h += '<section class="card"><div class="row between"><div class="eyebrow">Amigos</div><button class="link" data-friends>' + (fr.length ? 'Ver todos' : 'Convidar') + '</button></div>';
       if (!fr.length) h += '<p class="small muted">Convide amigos para acompanhar a sequência e o plano uns dos outros.</p>';
-      fr.slice(0, 4).forEach((f) => { h += '<div class="friend-mini"><span class="avatar sm">' + esc((f.name || '?').charAt(0).toUpperCase()) + '</span><b>' + esc(f.name || 'Amigo') + '</b><span class="muted small">' + (f.streak || 0) + ' dias</span></div>'; });
+      fr.slice(0, 4).forEach((f) => { h += '<div class="friend-mini">' + G.avatarHTML(f.name, f.avatar, 'sm') + '<b>' + esc(f.name || 'Amigo') + '</b><span class="muted small">' + (f.streak || 0) + ' dias</span></div>'; });
       h += '</section>';
     } else if (G.cloud && G.cloud.available()) {
       h += '<section class="card row-card" data-account><div><div class="eyebrow">Estude com amigos</div><b class="serif">Entre ou crie sua conta</b><p class="muted small">Seus grifos ficam no aparelho; a conta liga você aos amigos.</p></div><span class="chev">›</span></section>';
@@ -223,7 +247,7 @@
       if (!c.friends.length) h += '<p class="muted pad center">Você ainda não tem amigos na Graphé.</p>';
       c.friends.forEach((f) => {
         const plan = f.plan_name ? esc(f.plan_name) + ' · ' + (f.plan_done || 0) + '/' + (f.plan_total || 0) : 'Sem plano no momento';
-        h += '<article class="friend"><span class="avatar">' + esc((f.name || '?').charAt(0).toUpperCase()) + '</span><div class="grow"><b>' + esc(f.name || 'Amigo') + '</b><p class="small muted">' + (f.streak || 0) + ' dias seguidos · recorde ' + (f.best_streak || 0) + '</p><p class="small muted">' + plan + '</p>';
+        h += '<article class="friend">' + G.avatarHTML(f.name, f.avatar) + '<div class="grow"><b>' + esc(f.name || 'Amigo') + '</b><p class="small muted">' + (f.streak || 0) + ' dias seguidos · recorde ' + (f.best_streak || 0) + '</p><p class="small muted">' + plan + '</p>';
         h += '<div class="enc-row"><button class="chip" data-enc="orando" data-to="' + f.id + '">Estou orando por você</button><button class="chip" data-enc="firme" data-to="' + f.id + '">Continue firme</button>' + ((f.streak || 0) >= 3 ? '<button class="chip" data-enc="parabens" data-to="' + f.id + '">Parabéns pela sequência</button>' : '') + '</div></div>';
         h += '<button class="icon-btn sm" data-unfriend="' + f.id + '" aria-label="Remover amigo">⋯</button></article>';
       });
@@ -304,11 +328,12 @@
     const name = (c.profile && c.profile.name) || U.name || 'Visitante';
     let h = '<header class="me-head"><div><h1>' + esc(name) + '</h1>';
     h += c.user ? '<p class="muted small">' + esc(c.user.email || '') + '</p>' : '<button class="link" data-account>Entrar ou criar conta ›</button>';
-    h += '</div><span class="avatar lg">' + esc(name.charAt(0).toUpperCase()) + '</span></header>';
+    h += '</div><button class="avatar-btn" data-photo aria-label="Trocar foto de perfil">' + G.avatarHTML(name, G.myAvatar(), 'lg') + '<i class="avatar-cam" aria-hidden="true">＋</i></button></header>';
     h += '<div class="tabs-line">' + [['atividade', 'Atividade'], ['salvos', 'Salvos'], ['perfil', 'Perfil']].map(([k, l]) => '<button class="' + (tab === k ? 'on' : '') + '" data-tab2="' + k + '">' + l + '</button>').join('') + '</div>';
     if (tab === 'atividade') {
       h += '<div class="stat-row"><section class="stat"><div class="eyebrow">Sequência</div><div class="stat-n">' + s.streak + '<span class="flame"><svg viewBox="0 0 24 24" width="24" height="24"><path d="' + ICONS.flame + '" fill="currentColor"/></svg></span></div><p class="muted small">Recorde: ' + s.best + '</p></section><section class="stat"><div class="eyebrow">Dias neste ano</div><div class="stat-n">' + s.daysYear + '</div><p class="muted small">' + s.chapters + (s.chapters === 1 ? ' capítulo lido' : ' capítulos lidos') + '</p></section></div>';
-      if (c.user) h += '<section class="card row-card" data-friends><div><div class="eyebrow">Amigos</div><b class="serif">' + c.friends.length + (c.friends.length === 1 ? ' amigo' : ' amigos') + '</b><p class="muted small">' + (U.stats.enc || 0) + ' encorajamentos enviados</p></div><span class="chev">›</span></section>';
+      if (c.user) h += '<section class="card"><div class="row between" data-friends><div><div class="eyebrow">Amigos</div><b class="serif">' + c.friends.length + (c.friends.length === 1 ? ' amigo' : ' amigos') + '</b><p class="muted small">' + (U.stats.enc || 0) + ' encorajamentos enviados</p></div><span class="chev">›</span></div><button class="btn sm" data-friends style="margin-top:10px">＋ Adicionar amigo</button></section>';
+      else h += '<section class="card"><div class="eyebrow">Amigos</div><p class="small">Entre na sua conta para adicionar amigos e se encorajarem na leitura.</p><button class="btn sm" data-account>Entrar ou criar conta</button></section>';
       h += '<section class="card"><div class="row between"><div class="eyebrow">Medalhas</div><span class="muted small">' + G.MEDALS.filter((m) => U.medals[m.id]).length + ' de ' + G.MEDALS.length + '</span></div><div class="medal-grid">';
       G.MEDALS.forEach((m) => { const got = !!U.medals[m.id]; h += '<div class="medal-cell' + (got ? '' : ' off') + '" title="' + esc(m.d) + '">' + G.medalSVG(m, !got, 52) + '<span>' + esc(m.name) + '</span></div>'; });
       h += '</div></section>';
@@ -335,7 +360,8 @@
       }
     } else {
       h += '<div class="list">';
-      if (c.user) h += '<button class="list-row" data-friends><span class="grow">Amigos</span><span class="muted small">' + c.friends.length + '</span><span class="chev">›</span></button><button class="list-row" data-rename><span class="grow">Nome</span><span class="muted small">' + esc(name) + '</span><span class="chev">›</span></button>';
+      h += '<button class="list-row" data-photo><span class="grow">Foto de perfil</span><span class="muted small">' + (G.myAvatar() ? 'Trocar' : 'Adicionar') + '</span><span class="chev">›</span></button>';
+      if (c.user) h += '<button class="list-row" data-friends><span class="grow">Amigos · adicionar e convidar</span><span class="muted small">' + c.friends.length + '</span><span class="chev">›</span></button><button class="list-row" data-rename><span class="grow">Nome</span><span class="muted small">' + esc(name) + '</span><span class="chev">›</span></button>';
       else if (c.available()) h += '<button class="list-row" data-account><span class="grow">Entrar ou criar conta</span><span class="chev">›</span></button>';
       h += '<button class="list-row" data-notif><span class="grow">Notificações</span><span class="muted small">' + (c.pushOn() ? 'Ativadas · ' + G.settings.push.hour + 'h' : 'Desativadas') + '</span><span class="chev">›</span></button>';
       h += '<button class="list-row" data-quick><span class="grow">Leitura</span><span class="muted small">Letra, tema, fonte</span><span class="chev">›</span></button>';
@@ -374,12 +400,13 @@
   document.addEventListener('DOMContentLoaded', () => {
     const el = $('#view-eu');
     el.addEventListener('click', async (e) => {
-      const t = e.target.closest('button, label, [data-open], [data-go-tab]'); if (!t) return;
+      const t = e.target.closest('button, label, [data-open], [data-go-tab], [data-friends], [data-account]'); if (!t) return;
       if (t.dataset.tab2) { tab = t.dataset.tab2; sub = null; G.renderMe(); }
       else if (t.dataset.filter) { filter = t.dataset.filter; G.renderMe(); }
       else if (t.dataset.sub !== undefined && t.hasAttribute('data-sub')) { sub = t.dataset.sub || null; G.renderMe(); window.scrollTo(0, 0); }
       else if (t.dataset.open) { const [b, c, v] = t.dataset.open.split('.').map(Number); G.go(b, c, v, true); }
       else if (t.hasAttribute('data-about')) G.openAbout();
+      else if (t.hasAttribute('data-photo')) G.pickPhoto();
       else if (t.dataset.img) { const im = U.imgs[+t.dataset.img]; if (im) G.openShare(im.b, im.c, im.v, im.v2, im); }
       else if (t.dataset.goTab) G.showTab(t.dataset.goTab);
       else if (t.hasAttribute('data-account')) G.openAccount();

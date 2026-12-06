@@ -178,3 +178,13 @@ grant execute on function public.disable_push_subscription(text) to anon, authen
 --       (select decrypted_secret from vault.decrypted_secrets where name = 'graphe_cron_secret')),
 --     body := '{}'::jsonb, timeout_milliseconds := 55000);
 -- $job$);
+
+-- 1.3.1: foto de perfil e permissões de tabela (o projeto não concede permissões por padrão)
+alter table public.profiles add column if not exists avatar text;
+alter table public.profiles add constraint profiles_avatar_tamanho check (avatar is null or length(avatar) < 60000) not valid;
+grant usage on schema public to authenticated;
+grant select on public.profiles to authenticated;
+grant update (name, avatar, streak, best_streak, days_year, last_active, plan_name, plan_done, plan_total, updated_at) on public.profiles to authenticated;
+grant select on public.friendships to authenticated;
+grant select, insert on public.encouragements to authenticated;
+grant update (seen) on public.encouragements to authenticated;
