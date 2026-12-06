@@ -365,6 +365,30 @@ G.switchUser = (uid) => {
 if (G.userUid) rememberAccount(G.userUid);
 G.settings = Object.assign({ theme: 'auto', size: 19, flow: false, tr: 'livre', tr2: '', parallel: false, audioRate: 1, font: 'serif' }, G.store.get('settings', {}));
 G.saveSettings = () => G.store.set('settings', G.settings);
+/* ícones de linha, no mesmo traço da barra de navegação */
+G.ICO = {
+  heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+  copy: 'M9 9h10.5v11.5H9zM15 9V4.5H4.5V16H9',
+  share: 'M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13',
+  image: 'M4 5h16v14H4zM4 16l5-5 4.5 4.5L16 13l4 4M15.5 10a1.5 1.5 0 1 0 0-.01',
+  send: 'M20.5 3.5L3.5 10.5l7 2.8 2.8 7.2 7.2-17zM10.5 13.3l10-9.8',
+  pen: 'M4 20l4-1 10-10-3-3L5 16l-1 4zM14 7l3 3',
+  book: 'M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V19.5',
+  speaker: 'M4 9.5v5h3.5L12 18V6L7.5 9.5H4zM15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4',
+  chat: 'M4.5 5h15v10.5H10l-4.5 3.5v-3.5h-1z',
+  userPlus: 'M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3.5 20c0-3.4 2.7-6 6-6 1.5 0 2.9.5 3.9 1.4M18 13v6M15 16h6',
+  flame: 'M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.6.7-2.8 1.6-3.7.2 1.4.9 2.2 1.9 2.4C11 8 11 5.5 12 3z',
+  camera: 'M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 19.5h2M19.5 14v2',
+  none: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM6 18L18 6',
+  check: 'M4 12.5l5 5L20 6.5',
+  plus: 'M12 5v14M5 12h14',
+  more: 'M6 12h.01M12 12h.01M18 12h.01',
+  study: 'M3 9l9-5 9 5-9 5-9-5zM7 11.5V16c3 2 7 2 10 0v-4.5',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+};
+G.ico = (name, cls) => '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (G.ICO[name] || '') + '"/></svg>';
+
 /* fontes de leitura: [id, nome, família CSS, descrição] */
 G.FONTS = [
   ['serif', 'Bitter', "Bitter, Georgia, serif", 'serifada, padrão'],

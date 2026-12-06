@@ -119,11 +119,11 @@
     const T = TR(); const t = T && T.temas[tm]; if (!t) return '';
     let h = '<div class="views">';
     const prot = (T.ordem || []).concat(['protestantes']).filter((id) => t.pos[id]);
-    prot.forEach((id) => { const tr = T.tradicoes[id]; h += '<details class="interp"' + (full && id === 'protestantes' ? ' open' : '') + '><summary>' + esc(tr.nome) + ' <span class="muted small">· ' + esc(tr.doc) + '</span></summary><div class="prose">' + G.rich(t.pos[id]) + '</div></details>'; });
+    prot.forEach((id) => { const tr = T.tradicoes[id]; h += '<details class="interp"' + (full && id === 'protestantes' ? ' open' : '') + '><summary><span class="sum-t"><b>' + esc(tr.nome) + '</b><span class="sum-d">' + esc(tr.doc) + '</span></span></summary><div class="prose">' + G.rich(t.pos[id]) + '</div></details>'; });
     const fora = (T.ordemFora || []).filter((id) => t.pos[id]);
     if (fora.length) {
       h += '<p class="fora-lbl">Fora do protestantismo</p>';
-      fora.forEach((id) => { const tr = T.tradicoes[id]; h += '<details class="interp fora"><summary>' + esc(tr.nome) + ' <span class="muted small">· ' + esc(tr.doc) + '</span></summary><div class="prose">' + G.rich(t.pos[id]) + '</div></details>'; });
+      fora.forEach((id) => { const tr = T.tradicoes[id]; h += '<details class="interp fora"><summary><span class="sum-t"><b>' + esc(tr.nome) + '</b><span class="sum-d">' + esc(tr.doc) + '</span></span></summary><div class="prose">' + G.rich(t.pos[id]) + '</div></details>'; });
     }
     h += '</div>';
     if (t.contra && t.contra.length) {

@@ -24,6 +24,7 @@
   G.applySettings = () => {
     const s = G.settings; const root = document.documentElement;
     let theme = s.theme;
+    if (theme === 'preto') theme = s.theme = 'dark';
     if (theme === 'auto') theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     root.dataset.theme = theme; root.dataset.font = G.FONTS.some((f) => f[0] === s.font) ? s.font : 'serif';
     const meta = $('meta[name="theme-color"]'); if (meta) meta.content = { dark: '#101215', pb: '#FFFFFF', preto: '#000000' }[theme] || '#FBFAF7';
@@ -36,7 +37,7 @@
     const el = $('#qsheet'); const s = G.settings;
     el.innerHTML = '<div class="grab"></div><div class="sheet-head"><h3>Leitura</h3><button class="icon-btn" data-close>✕</button></div><div class="sheet-body">' +
       '<label class="field">Tamanho da letra <span class="muted" id="q-size-l">' + s.size + ' px</span><input type="range" min="15" max="28" step="1" value="' + s.size + '" id="q-size"></label>' +
-      '<div class="field">Tema<div class="theme-grid">' + [['auto', 'Automático', 'linear-gradient(135deg,#FBFAF7 50%,#101215 50%)'], ['light', 'Claro', '#FBFAF7'], ['dark', 'Escuro', '#101215'], ['pb', 'Preto e branco', 'linear-gradient(135deg,#FFF 50%,#000 50%)'], ['preto', 'Preto total', '#000']].map(([k, l, bg]) => '<button data-theme="' + k + '" class="th-opt' + (s.theme === k ? ' on' : '') + '"><i style="background:' + bg + '"></i>' + l + '</button>').join('') + '</div></div>' +
+      '<div class="field">Tema<div class="theme-grid">' + [['auto', 'Automático', 'linear-gradient(135deg,#FBFAF7 50%,#101215 50%)'], ['light', 'Claro', '#FBFAF7'], ['dark', 'Escuro', '#101215'], ['pb', 'Preto e branco', 'linear-gradient(135deg,#FFF 50%,#000 50%)']].map(([k, l, bg]) => '<button data-theme="' + k + '" class="th-opt' + (s.theme === k ? ' on' : '') + '"><i style="background:' + bg + '"></i>' + l + '</button>').join('') + '</div></div>' +
       '<div class="field">Fonte do texto<div class="font-grid">' + G.FONTS.map(([k, l, fam, d]) => '<button data-font="' + k + '" class="font-opt' + ((s.font || 'serif') === k ? ' on' : '') + '"><b style="font-family:' + fam + '">No princípio era o Verbo</b><span>' + l + ' · ' + d + '</span></button>').join('') + '</div></div>' +
       '<div class="field">Formato<div class="seg"><button data-flow="0" class="' + (!s.flow ? 'on' : '') + '">Um versículo por linha</button><button data-flow="1" class="' + (s.flow ? 'on' : '') + '">Texto corrido</button></div></div>' +
       '</div>';
@@ -62,7 +63,7 @@
     Object.values(G.TR).forEach((t) => {
       h += '<button class="opt' + (s.tr === t.id ? ' on' : '') + '" data-tr="' + t.id + '"><b>' + esc(t.name) + ' <span class="tr-tag">' + t.short + '</span></b><span>' + esc(t.desc) + '</span>' + (G.bibles[t.id] ? '' : '<em class="muted small">Toque para baixar (cerca de ' + mb(t) + ' MB)</em>') + '</button>';
     });
-    h += '<h4 style="margin:18px 0 6px">Leitura em paralelo</h4><p class="muted small" style="margin:0 0 8px">Mostra uma segunda tradução abaixo de cada versículo.</p><div class="chips"><button class="chip' + (!s.parallel ? ' on' : '') + '" data-par="">Desligada</button>';
+    h += '<h4 style="margin:18px 0 6px">Leitura em paralelo</h4><p class="muted small" style="margin:0 0 8px">Mostra uma segunda tradução abaixo de cada versículo.</p><div class="chips par-row"><button class="chip' + (!s.parallel ? ' on' : '') + '" data-par="">Desligada</button>';
     Object.values(G.TR).forEach((t) => { if (t.id !== s.tr) h += '<button class="chip' + (s.parallel && G.other(s.tr) === t.id ? ' on' : '') + '" data-par="' + t.id + '">' + t.short + '</button>'; });
     h += '</div><p class="muted small" style="margin-top:16px">Por que não ARA, NAA, NVI, NVT ou ACF? Essas traduções têm direitos autorais e não podem ser distribuídas gratuitamente. Todas as versões aqui são livres ou de domínio público.</p></div>';
     el.innerHTML = h;
@@ -244,7 +245,7 @@
     const el = $('#player'); const A = G.audio;
     if (!A.playing) { el.hidden = true; document.body.classList.remove('playing'); return; }
     el.hidden = false; document.body.classList.add('playing');
-    el.innerHTML = '<button class="icon-btn" data-pa="toggle" aria-label="' + (A.paused ? 'Continuar' : 'Pausar') + '">' + (A.paused ? '▶' : '❚❚') + '</button><div class="pl-t"><b>Ouvindo ' + esc(G.refLabel(G.pos.b, G.pos.c, A.v)) + '</b><span>Voz do seu aparelho</span></div><button class="chip" data-pa="rate">' + (G.settings.audioRate || 1).toString().replace('.', ',') + '×</button><button class="icon-btn" data-pa="stop" aria-label="Parar">■</button>';
+    el.innerHTML = '<button class="icon-btn" data-pa="toggle" aria-label="' + (A.paused ? 'Continuar' : 'Pausar') + '">' + (A.paused ? '<svg class="ico" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>' : '<svg class="ico" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>') + '</button><div class="pl-t"><b>Ouvindo ' + esc(G.refLabel(G.pos.b, G.pos.c, A.v)) + '</b><span>Voz do seu aparelho</span></div><button class="chip" data-pa="rate">' + (G.settings.audioRate || 1).toString().replace('.', ',') + '×</button><button class="icon-btn" data-pa="stop" aria-label="Parar"><svg class="ico" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg></button>';
   };
   document.addEventListener('DOMContentLoaded', () => {
     $('#player').addEventListener('click', (e) => {

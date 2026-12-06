@@ -3,7 +3,7 @@
 (function () {
   const { $, $$, esc } = G; const cloud = G.cloud;
   cloud.requests = []; cloud.unread = {}; cloud.last = {}; cloud.blocked = [];
-  const REACT = { orando: '🙏', amo: '❤️', amem: 'Amém', gloria: '🙌' };
+  const REACT = { amo: G.ico('heart', 'xs fill'), amem: 'Amém', orando: 'Orando', gloria: 'Glória a Deus' };
   const me = () => cloud.user && cloud.user.id;
   const err = (e) => (cloud.errorText ? cloud.errorText(e) : String(e && e.message || e));
   const rpc = async (fn, args) => { const { data, error } = await cloud.client.rpc(fn, args || {}); if (error) throw new Error(err(error)); return data; };
@@ -76,8 +76,8 @@
     const inc = cloud.incoming(); const ids = Object.keys(cloud.unread).filter((k) => cloud.unread[k]);
     if (!inc.length && !ids.length) return '';
     let h = '<section class="enc-card">';
-    if (ids.length) { const names = ids.slice(0, 3).map((id) => esc(cloud.friendName(id).split(' ')[0])).join(', '); const n = cloud.unreadTotal(); h += '<p>💬 <b>' + n + (n > 1 ? ' mensagens novas' : ' mensagem nova') + '</b> de ' + names + '</p>'; }
-    if (inc.length) h += '<p>👋 <b>' + inc.length + (inc.length > 1 ? ' pedidos de amizade' : ' pedido de amizade') + '</b></p>';
+    if (ids.length) { const names = ids.slice(0, 3).map((id) => esc(cloud.friendName(id).split(' ')[0])).join(', '); const n = cloud.unreadTotal(); h += '<p>' + G.ico('chat', 'sm') + ' <b>' + n + (n > 1 ? ' mensagens novas' : ' mensagem nova') + '</b> de ' + names + '</p>'; }
+    if (inc.length) h += '<p>' + G.ico('userPlus', 'sm') + ' <b>' + inc.length + (inc.length > 1 ? ' pedidos de amizade' : ' pedido de amizade') + '</b></p>';
     h += '<button class="btn sm ghost" ' + (ids.length === 1 && !inc.length ? 'data-chat="' + ids[0] + '"' : 'data-friends') + '>Abrir</button></section>';
     return h;
   };
@@ -85,7 +85,7 @@
   /* ---------- utilidades ---------- */
   G.loadScript = (src) => new Promise((res, rej) => { if (document.querySelector('script[data-src="' + src + '"]')) return res(); const s = document.createElement('script'); s.src = src; s.dataset.src = src; s.onload = () => res(); s.onerror = () => rej(new Error('Não foi possível carregar')); document.head.appendChild(s); });
   const ago = (iso) => { const d = new Date(iso); const diff = (Date.now() - d) / 60000; if (diff < 1) return 'agora'; if (diff < 60) return Math.floor(diff) + ' min'; if (diff < 1440 && d.getDate() === new Date().getDate()) return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); if (diff < 2880) return 'ontem'; return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }); };
-  const preview = (m) => { if (!m) return ''; const mine = m.from_id === me(); const p = mine ? 'Você: ' : ''; if (m.kind === 'texto') return p + (m.body || ''); const r = m.ref || {}; const lab = r.b != null && G.BOOKS[r.b] ? G.refList(r.b, r.c, r.vs || [r.v || 1], true) : 'versículo'; return p + (m.kind === 'imagem' ? '🖼 Imagem de ' : '📖 ') + lab; };
+  const preview = (m) => { if (!m) return ''; const mine = m.from_id === me(); const p = mine ? 'Você: ' : ''; if (m.kind === 'texto') return p + (m.body || ''); const r = m.ref || {}; const lab = r.b != null && G.BOOKS[r.b] ? G.refList(r.b, r.c, r.vs || [r.v || 1], true) : 'versículo'; return p + (m.kind === 'imagem' ? 'Imagem · ' : 'Versículo · ') + lab; };
   const friend = (id) => (cloud.friends || []).find((f) => f.id === id);
   const needLogin = () => { if (!cloud.user) { G.openAccount(); return true; } return false; };
 
@@ -96,20 +96,20 @@
     if (needLogin()) return;
     const el = $('#isheet'); el.classList.remove('chat-mode');
     const draw = () => {
-      let h = '<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Comunhão</div><h2>Amigos</h2></div><div class="row"><button class="btn sm" data-add>＋ Adicionar</button><button class="icon-btn" data-close>✕</button></div></div><div class="sheet-body">';
+      let h = '<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Comunhão</div><h2>Amigos</h2></div><div class="row"><button class="btn sm" data-add>' + G.ico('userPlus', 'sm') + ' Adicionar</button><button class="icon-btn" data-close>✕</button></div></div><div class="sheet-body">';
       if (cloud.profile && !cloud.profile.username) h += '<button class="card soft row-card wide-btn" data-username><div><b>Escolha seu nome de usuário</b><p class="muted small">Assim seus amigos te acham pela busca, como @' + esc(suggestUser()) + '.</p></div><span class="chev">›</span></button>';
       const inc = cloud.incoming();
       if (inc.length) {
         h += '<h3 class="sec-title">Pedidos de amizade</h3>';
-        inc.forEach((r) => { h += '<article class="friend">' + G.avatarHTML(r.name, r.avatar) + '<div class="grow"><b>' + esc(r.name || 'Alguém') + '</b>' + (r.username ? '<p class="small muted">@' + esc(r.username) + '</p>' : '') + '</div><button class="btn sm" data-accept="' + r.id + '">Aceitar</button><button class="btn sm ghost" data-decline="' + r.id + '">Recusar</button></article>'; });
+        inc.forEach((r) => { h += '<article class="friend req">' + G.avatarHTML(r.name, r.avatar) + '<div class="grow"><b>' + esc(r.name || 'Alguém') + '</b>' + (r.username ? '<p class="small muted">@' + esc(r.username) + '</p>' : '') + '<div class="req-acts"><button class="btn sm" data-accept="' + r.id + '">Aceitar</button><button class="btn sm ghost" data-decline="' + r.id + '">Recusar</button></div></div></article>'; });
       }
       const fr = (cloud.friends || []).slice().sort((a, b) => { const la = cloud.last[a.id], lb = cloud.last[b.id]; return (lb ? Date.parse(lb.created_at) : 0) - (la ? Date.parse(la.created_at) : 0) || String(a.name).localeCompare(b.name); });
       h += '<h3 class="sec-title">Conversas</h3>';
-      if (!fr.length) h += '<div class="empty-friends"><p>Você ainda não tem amigos na Graphé.</p><p class="muted small">Toque em <b>＋ Adicionar</b> para buscar pelo nome ou @usuário, ou mostre seu QR Code para quem estiver perto.</p></div>';
+      if (!fr.length) h += '<div class="empty-friends"><p>Você ainda não tem amigos na Graphé.</p><p class="muted small">Toque em <b>Adicionar</b> para buscar pelo nome ou @usuário, ou mostre seu QR Code para quem estiver perto.</p></div>';
       fr.forEach((f) => {
         const lm = cloud.last[f.id]; const un = cloud.unread[f.id] || 0;
         const sub = lm ? esc(preview(lm)) : (f.streak || 0) + ' dias seguidos' + (f.plan_name ? ' · ' + esc(f.plan_name) + ' ' + (f.plan_done || 0) + '/' + (f.plan_total || 0) : '');
-        h += '<button class="conv' + (un ? ' unread' : '') + '" data-chat="' + f.id + '">' + G.avatarHTML(f.name, f.avatar) + '<span class="grow"><b>' + esc(f.name || 'Amigo') + '</b><span class="small muted ell">' + sub + '</span></span><span class="conv-meta">' + (lm ? '<span class="small muted">' + ago(lm.created_at) + '</span>' : '') + (un ? '<i class="badge">' + un + '</i>' : '<span class="small muted">🔥 ' + (f.streak || 0) + '</span>') + '</span></button>';
+        h += '<button class="conv' + (un ? ' unread' : '') + '" data-chat="' + f.id + '">' + G.avatarHTML(f.name, f.avatar) + '<span class="grow"><b>' + esc(f.name || 'Amigo') + '</b><span class="small muted ell">' + sub + '</span></span><span class="conv-meta">' + (lm ? '<span class="small muted">' + ago(lm.created_at) + '</span>' : '') + (un ? '<i class="badge">' + un + '</i>' : '<span class="small muted streak">' + G.ico('flame', 'sm fill') + (f.streak || 0) + '</span>') + '</span></button>';
       });
       const out = (cloud.requests || []).filter((r) => r.dir === 'enviado');
       if (out.length) { h += '<h3 class="sec-title">Pedidos enviados</h3>'; out.forEach((r) => { h += '<article class="friend sm">' + G.avatarHTML(r.name, r.avatar, 'sm') + '<div class="grow"><b>' + esc(r.name || '') + '</b><p class="small muted">Aguardando resposta</p></div><button class="btn sm ghost" data-cancel="' + r.id + '">Cancelar</button></article>'; }); }
@@ -178,7 +178,7 @@
       let h = '<div class="grab"></div><div class="sheet-head"><h3>Adicionar amigo</h3><button class="icon-btn" data-close>✕</button></div><div class="sheet-body">';
       h += '<label class="search-box"><input class="inp" id="af-q" placeholder="Nome, @usuário ou código" autocomplete="off" autocapitalize="off" value="' + esc(q) + '"></label><div id="af-res">' + list() + '</div>';
       h += '<div class="qr-card"><div class="qr-box" id="af-qr"></div><div class="grow"><b>Meu QR Code</b><p class="muted small">Seu amigo aponta a câmera do celular e vocês viram amigos na hora.</p>' + (p.username ? '<p class="qr-user">@' + esc(p.username) + '</p>' : '<button class="link small" data-username>Escolher @usuário</button>') + '</div></div>';
-      h += '<div class="row gap top"><button class="btn grow" data-scan>📷 Ler QR Code</button><button class="btn ghost grow" data-invite>Enviar convite</button></div>';
+      h += '<div class="row gap top"><button class="btn grow" data-scan>' + G.ico('camera', 'sm') + ' Ler QR Code</button><button class="btn ghost grow" data-invite>' + G.ico('share', 'sm') + ' Enviar convite</button></div>';
       h += '</div>'; el.innerHTML = h; drawQR($('#af-qr'));
     };
     const search = G.debounce(async () => {
@@ -272,13 +272,13 @@
         else inner = '<div class="msg-verse"><div class="eyebrow">' + esc(lab) + (r.tr && G.TR[r.tr] ? ' · ' + esc(G.TR[r.tr].short) : '') + '</div><p class="serif">' + esc(r.txt || '') + '</p>' + (ok ? '<button class="link small" data-openref="' + r.b + '.' + r.c + '.' + vs[0] + '">Abrir no texto ›</button>' : '') + '</div>';
         if (m.body) inner += '<p>' + esc(m.body) + '</p>';
       }
-      const react = m.reaction ? '<span class="msg-react">' + esc(REACT[m.reaction] || '') + '</span>' : '';
+      const react = m.reaction && REACT[m.reaction] ? '<span class="msg-react">' + REACT[m.reaction] + '</span>' : '';
       return '<div class="msg ' + (mine ? 'me' : 'them') + '" data-mid="' + m.id + '"><div class="msg-b">' + inner + '<span class="msg-t">' + new Date(m.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + (mine && m.seen ? ' ✓✓' : '') + '</span></div>' + react + '</div>';
     };
     const dayLabel = (iso) => { const d = new Date(iso); const t = new Date(); const y = new Date(Date.now() - 86400000); if (d.toDateString() === t.toDateString()) return 'Hoje'; if (d.toDateString() === y.toDateString()) return 'Ontem'; return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }); };
     const listHTML = () => {
       if (loading) return '<p class="muted small center pad">Carregando…</p>';
-      if (!msgs.length) return '<div class="chat-empty"><p>Comece a conversa com ' + esc((f.name || '').split(' ')[0]) + '.</p><p class="muted small">Mande um versículo pelo botão 📖 ou, no texto, toque e segure nos versículos e escolha <b>Amigo</b>.</p></div>';
+      if (!msgs.length) return '<div class="chat-empty"><p>Comece a conversa com ' + esc((f.name || '').split(' ')[0]) + '.</p><p class="muted small">Mande um versículo pelo botão do livro ou, no texto, toque e segure nos versículos e escolha <b>Amigo</b>.</p></div>';
       let h = more ? '<button class="link small center-block" data-older>Mensagens anteriores</button>' : ''; let day = '';
       msgs.forEach((m) => { const dl = dayLabel(m.created_at); if (dl !== day) { day = dl; h += '<div class="chat-day">' + dl + '</div>'; } h += bubble(m); });
       return h;
@@ -287,10 +287,10 @@
     const scrollEnd = () => { const b = $('.chat-body', el); if (b) b.scrollTop = b.scrollHeight; };
     const drawList = (keep) => { const b = $('.chat-body', el); if (!b) return; const prevH = b.scrollHeight, prevT = b.scrollTop; b.innerHTML = listHTML(); paintImgs(); if (keep) b.scrollTop = b.scrollHeight - prevH + prevT; else scrollEnd(); };
     const draw = () => {
-      let h = '<div class="chat-head"><button class="icon-btn" data-back aria-label="Voltar">‹</button>' + G.avatarHTML(f.name, f.avatar, 'sm') + '<div class="grow"><b>' + esc(f.name || 'Amigo') + '</b><span class="small muted">' + (f.username ? '@' + esc(f.username) + ' · ' : '') + '🔥 ' + (f.streak || 0) + ' dias' + (f.plan_name ? ' · ' + esc(f.plan_name) : '') + '</span></div><button class="icon-btn" data-menu aria-label="Opções">⋯</button></div>';
+      let h = '<div class="chat-head"><button class="icon-btn" data-back aria-label="Voltar">‹</button>' + G.avatarHTML(f.name, f.avatar, 'sm') + '<div class="grow"><b>' + esc(f.name || 'Amigo') + '</b><span class="small muted">' + (f.username ? '@' + esc(f.username) + ' · ' : '') + G.ico('flame', 'sm fill') + (f.streak || 0) + ' dias' + (f.plan_name ? ' · ' + esc(f.plan_name) : '') + '</span></div><button class="icon-btn" data-menu aria-label="Opções">' + G.ico('more') + '</button></div>';
       h += '<div class="chat-body">' + listHTML() + '</div>';
-      h += '<form class="chat-input" data-cform><button type="button" class="icon-btn" data-verse aria-label="Mandar versículo">📖</button><textarea name="t" rows="1" maxlength="2000" placeholder="Mensagem"></textarea><button class="send" aria-label="Enviar">➤</button></form>';
-      h += '<div class="react-pop" hidden>' + Object.entries(REACT).map(([k, v]) => '<button data-react="' + k + '">' + v + '</button>').join('') + '<button data-react="" class="muted">✕</button></div>';
+      h += '<form class="chat-input" data-cform><button type="button" class="icon-btn" data-verse aria-label="Mandar versículo">' + G.ico('book') + '</button><textarea name="t" rows="1" maxlength="2000" placeholder="Mensagem"></textarea><button class="send" aria-label="Enviar">' + G.ico('send', 'sm') + '</button></form>';
+      h += '<div class="react-pop" hidden>' + Object.entries(REACT).map(([k, v]) => '<button data-react="' + k + '">' + v + (k === 'amo' ? ' Amei' : '') + '</button>').join('') + '<button data-react="" class="muted" aria-label="Tirar reação">✕</button></div>';
       el.innerHTML = h; paintImgs(); scrollEnd();
     };
     openChatId = fid;

@@ -37,15 +37,15 @@
     const vs = list(); const { b, c } = G.pos; const ks = vs.map((v) => G.vkey(b, c, v));
     const allFav = ks.every((k) => G.user.fav[k]);
     let h = '<div class="sb-head"><button class="icon-btn sm" data-sb="close" aria-label="Cancelar seleção">✕</button><b>' + esc(G.refList(b, c, vs)) + '</b><span class="muted small">' + vs.length + (vs.length > 1 ? ' versículos' : ' versículo') + '</span></div>';
-    h += '<div class="sb-hl">' + G.HL.map((col) => '<button class="hl-dot hl-' + col + '" data-sbhl="' + col + '" aria-label="Grifar ' + col + '"></button>').join('') + '<button class="hl-dot clear" data-sbhl="" aria-label="Tirar grifo">⌀</button></div>';
+    h += '<div class="sb-hl">' + G.HL.map((col) => '<button class="hl-dot hl-' + col + '" data-sbhl="' + col + '" aria-label="Grifar ' + col + '"></button>').join('') + '<button class="hl-dot clear" data-sbhl="" aria-label="Tirar grifo">' + G.ico('none', 'sm') + '</button></div>';
     h += '<div class="sb-acts">';
-    h += '<button data-sb="fav" class="' + (allFav ? 'on' : '') + '"><span>♥</span>' + (allFav ? 'Salvo' : 'Salvar') + '</button>';
-    h += '<button data-sb="copy"><span>⧉</span>Copiar</button>';
-    h += '<button data-sb="share"><span>⤴</span>Compartilhar</button>';
-    h += '<button data-sb="img"><span>▣</span>Imagem</button>';
-    h += '<button data-sb="friend"><span>✉</span>Amigo</button>';
-    h += '<button data-sb="note"><span>✎</span>Anotar</button>';
-    h += '<button data-sb="study"><span>◈</span>Estudo</button>';
+    h += '<button data-sb="fav" class="' + (allFav ? 'on' : '') + '">' + G.ico('heart') + (allFav ? 'Salvo' : 'Salvar') + '</button>';
+    h += '<button data-sb="note">' + G.ico('pen') + 'Anotar</button>';
+    h += '<button data-sb="img">' + G.ico('image') + 'Imagem</button>';
+    h += '<button data-sb="share">' + G.ico('share') + 'Compartilhar</button>';
+    h += '<button data-sb="friend">' + G.ico('send') + 'Amigo</button>';
+    h += '<button data-sb="copy">' + G.ico('copy') + 'Copiar</button>';
+    h += '<button data-sb="study">' + G.ico('book') + 'Estudo</button>';
     h += '</div>';
     el.innerHTML = h; el.classList.add('open');
   };
@@ -115,7 +115,7 @@
   if (baseShow) G.showTab = (t) => { if (S.on && t !== 'ler') G.selClear(); return baseShow(t); };
 
   /* ---------- gravuras: ícone no versículo e contador no capítulo ---------- */
-  const IMG_ICO = '<i class="ico-img" title="Este trecho tem gravura" aria-hidden="true"></i>';
+  const IMG_ICO = '<svg class="ico ico-img" viewBox="0 0 24 24" aria-hidden="true"><path d="' + G.ICO.image + '"/></svg>';
   G.IMG_ICO = IMG_ICO;
   const baseRender2 = G.renderChapter;
   G.renderChapter = (opts) => {

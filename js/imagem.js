@@ -285,7 +285,7 @@
         let h = '<div class="share-top"><button class="icon-btn" data-close aria-label="Fechar">✕</button><b>Imagem do versículo</b><span></span></div>';
         h += '<div class="share-prev ' + SH.fmt + '"><canvas id="sh-canvas"></canvas></div>';
         h += '<div class="share-ctl">' + ctl();
-        h += '<div class="row gap sh-go"><button class="btn grow" data-send>Compartilhar</button><button class="btn ghost" data-friendimg>✉ Amigo</button><button class="btn ghost" data-save>Baixar</button></div></div>';
+        h += '<div class="row gap sh-go"><button class="btn grow" data-send>Compartilhar</button><button class="btn ghost" data-friendimg>' + G.ico('send', 'sm') + ' Amigo</button><button class="btn ghost" data-save>Baixar</button></div></div>';
         el.innerHTML = h;
       }
       G.renderShare($('#sh-canvas'), SH);

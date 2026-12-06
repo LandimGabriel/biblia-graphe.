@@ -49,8 +49,8 @@
       h += '<sup class="vn">' + v + '</sup>';
       if (starts.has(v)) h += '<i class="dot-note" title="Nota de estudo"></i>';
       h += '<span class="vt">' + esc(txt) + '</span>';
-      if (G.user.notes[k]) h += '<i class="ico-mynote" title="Sua anotação">✎</i>';
-      if (G.user.fav[k]) h += '<i class="ico-fav" title="Favorito">♥</i>';
+      if (G.user.notes[k]) h += '<i class="ico-mynote" title="Sua anotação">' + G.ico('pen', 'xs') + '</i>';
+      if (G.user.fav[k]) h += '<i class="ico-fav" title="Salvo">' + G.ico('heart', 'xs fill') + '</i>';
       if (par) { const t2 = G.verseText(other(tr), b, c, v); if (t2) h += '<span class="v2"><b>' + G.TR[other(tr)].short + '</b> ' + esc(t2) + '</span>'; }
       h += '</span>';
     });
@@ -201,15 +201,15 @@
     /* ações */
     h += '<div class="vs-actions"><div class="hl-row">';
     HL.forEach((c2) => { h += '<button class="hl-dot hl-' + c2 + (G.user.hl[k] === c2 ? ' on' : '') + '" data-hl="' + c2 + '" aria-label="Grifar ' + c2 + '"></button>'; });
-    h += '<button class="hl-dot clear" data-hl="" aria-label="Remover grifo">⌀</button></div>';
+    h += '<button class="hl-dot clear" data-hl="" aria-label="Remover grifo">' + G.ico('none', 'sm') + '</button></div>';
     h += '<div class="act-row">';
-    h += '<button class="act' + (G.user.fav[k] ? ' on' : '') + '" data-act="fav"><span>♥</span>Favoritar</button>';
-    h += '<button class="act" data-act="note"><span>✎</span>Anotar</button>';
-    h += '<button class="act" data-act="share"><span>↗</span>Imagem</button>';
-    h += '<button class="act" data-act="sharetext"><span>⤴</span>Compartilhar</button>';
-    h += '<button class="act" data-act="friend"><span>✉</span>Amigo</button>';
-    h += '<button class="act" data-act="copy"><span>⧉</span>Copiar</button>';
-    h += '<button class="act" data-act="listen"><span>▶</span>Ouvir</button>';
+    h += '<button class="act' + (G.user.fav[k] ? ' on' : '') + '" data-act="fav">' + G.ico('heart') + 'Salvar</button>';
+    h += '<button class="act" data-act="note">' + G.ico('pen') + 'Anotar</button>';
+    h += '<button class="act" data-act="share">' + G.ico('image') + 'Imagem</button>';
+    h += '<button class="act" data-act="sharetext">' + G.ico('share') + 'Compartilhar</button>';
+    h += '<button class="act" data-act="friend">' + G.ico('send') + 'Amigo</button>';
+    h += '<button class="act" data-act="copy">' + G.ico('copy') + 'Copiar</button>';
+    h += '<button class="act" data-act="listen">' + G.ico('speaker') + 'Ouvir</button>';
     h += '</div></div>';
     /* anotação pessoal */
     h += '<div class="mynote' + (G.user.notes[k] ? ' has' : '') + '" id="mynote"><label>Minha anotação</label><textarea placeholder="Escreva o que Deus está te ensinando neste versículo…" rows="3">' + esc(G.user.notes[k] || '') + '</textarea></div>';
@@ -336,8 +336,8 @@
     HL.forEach((x) => ve.classList.remove('hl-' + x)); if (G.user.hl[k]) ve.classList.add('hl-' + G.user.hl[k]);
     $$('.ico-mynote,.ico-fav', ve).forEach((x) => x.remove());
     const vt = $('.vt', ve);
-    if (G.user.fav[k]) vt.insertAdjacentHTML('afterend', '<i class="ico-fav">♥</i>');
-    if (G.user.notes[k]) vt.insertAdjacentHTML('afterend', '<i class="ico-mynote">✎</i>');
+    if (G.user.fav[k]) vt.insertAdjacentHTML('afterend', '<i class="ico-fav">' + G.ico('heart', 'xs fill') + '</i>');
+    if (G.user.notes[k]) vt.insertAdjacentHTML('afterend', '<i class="ico-mynote">' + G.ico('pen', 'xs') + '</i>');
   };
 
   /* ---------- introdução do livro ---------- */
