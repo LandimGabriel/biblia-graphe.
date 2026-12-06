@@ -108,12 +108,12 @@ G.parseRefs = (str) => {
 G.TR = {
   almeida: {
     id: 'almeida', short: 'ALM', name: 'Almeida',
-    full: 'João Ferreira de Almeida — edição de domínio público',
-    credit: 'Texto: João Ferreira de Almeida, edição de domínio público (fonte: projeto open-bibles).',
-    est: 3523074, type: 'usfx',
+    full: 'Almeida Revista e Corrigida, edição de 1911 (domínio público)',
+    credit: 'Texto: João Ferreira de Almeida, Revista e Corrigida, edição de 1911, domínio público (fonte: projeto open-bibles).',
+    est: 7120909, type: 'usfx',
     urls: [
-      'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@master/por-almeida.usfx.xml',
-      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-almeida.usfx.xml',
+      'https://raw.githubusercontent.com/seven1m/open-bibles/3c3298f0e12b14f279c3080851e07745d8403d0a/por-arc1911.usfx.xml',
+      'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-arc1911.usfx.xml',
     ],
   },
   livre: {

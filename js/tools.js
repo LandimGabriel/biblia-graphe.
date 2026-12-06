@@ -414,7 +414,7 @@
       if (state === 'pick') {
         h += '<div class="wl-tr">';
         Object.values(G.TR).forEach((t) => { h += '<button class="opt' + (pick === t.id ? ' on' : '') + '" data-pick="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.id === 'almeida' ? 'Linguagem clássica, próxima da ARC' : 'Português mais atual, revisada em 2018') + '</span></button>'; });
-        h += '</div><button class="btn big" data-go>Baixar e começar</button><p class="muted small">O texto é baixado uma única vez (cerca de 1 MB) e depois tudo funciona sem internet.</p>';
+        h += '</div><button class="btn big" data-go>Baixar e começar</button><p class="muted small">O texto é baixado uma única vez e depois tudo funciona sem internet.</p>';
       } else if (state === 'dl') {
         h += '<div class="progress big"><i style="width:' + Math.round(pct * 100) + '%"></i></div><p class="muted small">Baixando a Bíblia… ' + Math.round(pct * 100) + '%</p>';
       } else if (state === 'err') {
