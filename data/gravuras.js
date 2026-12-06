@@ -721,5 +721,95 @@ window.GRAVURAS = [
     "ano": "1866",
     "fonte": "https://commons.wikimedia.org/wiki/File:104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg",
     "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/dn-3-fornalha-dore.jpg",
+    "livro": "dn",
+    "ref": "Dn 3.19-27",
+    "titulo": "Os três jovens na fornalha",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:129.Shadrach,_Meshach_and_Abednego_in_the_Furnace.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jn-3-jonas-ninive-dore.jpg",
+    "livro": "jn",
+    "ref": "Jn 3.1-5",
+    "titulo": "Jonas prega em Nínive",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:138.Jonah_Preaches_to_the_Ninevites.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/lm-intro-lamento-jerusalem-dore.jpg",
+    "livro": "lm",
+    "ref": "intro",
+    "titulo": "O povo chora a destruição de Jerusalém",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:124.People_Mourn_over_the_Destruction_of_Jerusalem.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-2-magos-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 2.1-12",
+    "titulo": "A adoração dos magos",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_169.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-3-batismo-jesus-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 3.13-17",
+    "titulo": "O batismo de Jesus",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_175.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-4-tentacao-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 4.1-11",
+    "titulo": "A tentação no deserto",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_176.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-21-entrada-jerusalem-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 21.1-11",
+    "titulo": "A entrada em Jerusalém",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_205.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-26-ultima-ceia-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 26.26-29",
+    "titulo": "A última ceia",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_207.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-26-beijo-judas-dore.jpg",
+    "livro": "mt",
+    "ref": "Mt 26.47-50",
+    "titulo": "O beijo de Judas",
+    "artista": "Gustave Doré",
+    "ano": "1866",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_The_Holy_Bible_-_Plate_CXLI,_The_Judas_Kiss.jpg",
+    "licenca": "Domínio público"
   }
 ];
