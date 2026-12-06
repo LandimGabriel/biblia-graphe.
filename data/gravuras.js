@@ -193,6 +193,46 @@ window.GRAVURAS = [
     "licenca": "Domínio público"
   },
   {
+    "arquivo": "img/gravuras/mt-2-fuga-egito-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 2.13-15",
+    "titulo": "A fuga para o Egito",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_171.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-14-jesus-anda-mar-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 14.22-33",
+    "titulo": "Jesus salva Pedro sobre as águas",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_194.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mt-26-getsemani-schnorr.jpg",
+    "livro": "mt",
+    "ref": "Mt 26.36-46",
+    "titulo": "A agonia no Getsêmani",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_214.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/mc-intro-acalma-tempestade-schnorr.jpg",
+    "livro": "mc",
+    "ref": "intro",
+    "titulo": "Jesus acalma a tempestade",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_190.png",
+    "licenca": "Domínio público"
+  },
+  {
     "arquivo": "img/gravuras/mc-15-crucificacao-dore.jpg",
     "livro": "mc",
     "ref": "Mc 15.33-39",
@@ -213,6 +253,36 @@ window.GRAVURAS = [
     "licenca": "Domínio público"
   },
   {
+    "arquivo": "img/gravuras/lc-10-bom-samaritano-schnorr.jpg",
+    "livro": "lc",
+    "ref": "Lc 10.25-37",
+    "titulo": "O bom samaritano",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_197.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/lc-15-filho-prodigo-schnorr.jpg",
+    "livro": "lc",
+    "ref": "Lc 15.11-32",
+    "titulo": "O retorno do filho pródigo",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_198.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/lc-24-emaus-schnorr.jpg",
+    "livro": "lc",
+    "ref": "Lc 24.13-35",
+    "titulo": "Os discípulos de Emaús",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_222.png",
+    "licenca": "Domínio público"
+  },
+  {
     "arquivo": "img/gravuras/jo-13-lava-pes-van-meckenem.jpg",
     "livro": "jo",
     "ref": "Jo 13.1-17",
@@ -220,6 +290,56 @@ window.GRAVURAS = [
     "artista": "Israhel van Meckenem",
     "ano": "c. 1480",
     "fonte": "https://commons.wikimedia.org/wiki/File:Israhel_van_Meckenem_-_The_Passion-_Christ_Washing_the_Feet_of_His_Disciples_-_1925.113_-_Cleveland_Museum_of_Art.jpg",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/jo-20-maria-madalena-schnorr.jpg",
+    "livro": "jo",
+    "ref": "Jo 20.1-18",
+    "titulo": "Jesus aparece a Maria Madalena",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_221.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/at-intro-pentecostes-schnorr.jpg",
+    "livro": "at",
+    "ref": "intro",
+    "titulo": "A descida do Espírito Santo",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_226.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/at-9-conversao-saulo-schnorr.jpg",
+    "livro": "at",
+    "ref": "At 9.1-9",
+    "titulo": "A conversão de Saulo",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_230.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ap-12-miguel-dragao-schnorr.jpg",
+    "livro": "ap",
+    "ref": "Ap 12.7-9",
+    "titulo": "Miguel e seus anjos vencem o dragão",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_239.png",
+    "licenca": "Domínio público"
+  },
+  {
+    "arquivo": "img/gravuras/ap-21-nova-jerusalem-schnorr.jpg",
+    "livro": "ap",
+    "ref": "Ap 21.1-4",
+    "titulo": "As bodas do Cordeiro e a nova Jerusalém",
+    "artista": "Julius Schnorr von Carolsfeld",
+    "ano": "1860",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Schnorr_von_Carolsfeld_Bibel_in_Bildern_1860_240.png",
     "licenca": "Domínio público"
   }
 ];
