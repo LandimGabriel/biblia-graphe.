@@ -1,356 +1,956 @@
 [
  {
   "livro": "gn",
-  "ref": "Gn 6.14-22",
+  "ref": "Gn 1.1-5",
+  "titulo": "A criação da luz",
+  "busca": "Doré Creation of Light"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 6.13-22",
   "titulo": "Noé constrói a arca",
-  "busca": "Schnorr von Carolsfeld Noah building the ark Bibel in Bildern"
+  "busca": "Doré building ark OR Carolsfeld Noah ark"
  },
  {
   "livro": "gn",
-  "ref": "Gn 18.1-15",
-  "titulo": "Abraão recebe os três visitantes",
-  "busca": "Gustave Doré Abraham and the Three Angels"
+  "ref": "Gn 25.29-34",
+  "titulo": "Esaú vende o direito de primogenitura",
+  "busca": "Carolsfeld Esau sells birthright"
  },
  {
   "livro": "gn",
-  "ref": "Gn 21.14-19",
-  "titulo": "Agar e Ismael no deserto",
-  "busca": "Gustave Doré Hagar in the Wilderness"
+  "ref": "Gn 27.18-29",
+  "titulo": "Isaque abençoa Jacó",
+  "busca": "Doré Isaac blesses Jacob"
  },
  {
   "livro": "gn",
-  "ref": "Gn 24.15-27",
-  "titulo": "Rebeca junto ao poço",
-  "busca": "Gustave Doré Eliezer and Rebekah"
+  "ref": "Gn 29.9-20",
+  "titulo": "Jacó e Raquel",
+  "busca": "Doré Jacob Rachel well"
  },
  {
   "livro": "gn",
-  "ref": "Gn 37.23-28",
-  "titulo": "José vendido pelos irmãos",
-  "busca": "Gustave Doré Joseph Sold into Egypt"
+  "ref": "Gn 39.7-12",
+  "titulo": "José e a mulher de Potifar",
+  "busca": "Carolsfeld Joseph Potiphar"
  },
  {
   "livro": "gn",
-  "ref": "Gn 41.14-36",
-  "titulo": "José interpreta os sonhos de Faraó",
-  "busca": "Gustave Doré Joseph Interpreting Pharaoh's Dream"
- },
- {
-  "livro": "ex",
-  "ref": "Êx 2.1-10",
-  "titulo": "Moisés salvo das águas",
-  "busca": "Gustave Doré Moses in the Bulrushes"
+  "ref": "Gn 48.8-20",
+  "titulo": "Jacó abençoa os filhos de José",
+  "busca": "Carolsfeld Jacob blesses Ephraim Manasseh"
  },
  {
   "livro": "ex",
   "ref": "Êx 3.1-6",
-  "titulo": "Moisés diante da sarça ardente",
-  "busca": "Schnorr von Carolsfeld Moses burning bush"
+  "titulo": "Moisés e a sarça ardente",
+  "busca": "Carolsfeld burning bush Moses (sem figura de Deus)"
  },
  {
   "livro": "ex",
-  "ref": "Êx 12.29-32",
-  "titulo": "A morte dos primogênitos do Egito",
-  "busca": "Gustave Doré Death of the Firstborn"
+  "ref": "Êx 7.8-13",
+  "titulo": "A vara de Arão diante de Faraó",
+  "busca": "Doré Aaron rod serpent Pharaoh"
  },
  {
   "livro": "ex",
-  "ref": "Êx 17.8-13",
-  "titulo": "Moisés de braços erguidos",
-  "busca": "Schnorr von Carolsfeld Moses Aaron Hur battle Amalek"
+  "ref": "Êx 10.21-23",
+  "titulo": "As trevas sobre o Egito",
+  "busca": "Doré darkness Egypt"
  },
  {
   "livro": "ex",
-  "ref": "Êx 32.15-20",
-  "titulo": "Moisés quebra as tábuas da Lei",
-  "busca": "Gustave Doré Moses Breaking the Tables of the Law"
+  "ref": "Êx 16.13-21",
+  "titulo": "O maná no deserto",
+  "busca": "Doré manna OR Carolsfeld manna"
+ },
+ {
+  "livro": "ex",
+  "ref": "Êx 19.16-20",
+  "titulo": "O povo ao pé do Sinai",
+  "busca": "Doré Mount Sinai OR Carolsfeld Sinai"
+ },
+ {
+  "livro": "ex",
+  "ref": "Êx 32.1-6",
+  "titulo": "O bezerro de ouro",
+  "busca": "Doré golden calf worship"
+ },
+ {
+  "livro": "ex",
+  "ref": "Êx 40.34-38",
+  "titulo": "A glória enche o tabernáculo",
+  "busca": "Carolsfeld tabernacle OR tabernacle engraving 19th century"
+ },
+ {
+  "livro": "lv",
+  "ref": "intro",
+  "titulo": "Arão, o sumo sacerdote",
+  "busca": "high priest Aaron engraving 19th century"
+ },
+ {
+  "livro": "lv",
+  "ref": "Lv 10.1-2",
+  "titulo": "A morte de Nadabe e Abiú",
+  "busca": "Doré Nadab Abihu"
+ },
+ {
+  "livro": "lv",
+  "ref": "Lv 16.20-22",
+  "titulo": "O bode expiatório",
+  "busca": "scapegoat engraving 19th century"
  },
  {
   "livro": "nm",
-  "ref": "Nm 13.23-27",
-  "titulo": "Os espias voltam de Canaã",
-  "busca": "Gustave Doré The Return of the Spies from the Land of Promise"
+  "ref": "intro",
+  "titulo": "O acampamento de Israel no deserto",
+  "busca": "Israelites camp wilderness engraving"
  },
  {
   "livro": "nm",
-  "ref": "Nm 22.21-35",
-  "titulo": "Balaão e o anjo",
-  "busca": "Gustave Doré Balaam and the Angel"
+  "ref": "Nm 16.31-33",
+  "titulo": "A terra engole Corá",
+  "busca": "Doré Korah earth swallows"
+ },
+ {
+  "livro": "nm",
+  "ref": "Nm 20.7-11",
+  "titulo": "Moisés fere a rocha",
+  "busca": "Doré Moses strikes rock"
+ },
+ {
+  "livro": "dt",
+  "ref": "intro",
+  "titulo": "Moisés vê a terra prometida",
+  "busca": "Doré Moses views promised land"
+ },
+ {
+  "livro": "dt",
+  "ref": "Dt 34.5-8",
+  "titulo": "A morte de Moisés",
+  "busca": "Doré death of Moses"
  },
  {
   "livro": "js",
-  "ref": "Js 10.12-14",
-  "titulo": "Josué manda o sol parar",
-  "busca": "Gustave Doré Joshua Commanding the Sun to Stand Still"
+  "ref": "intro",
+  "titulo": "Josué",
+  "busca": "Doré Joshua"
+ },
+ {
+  "livro": "js",
+  "ref": "Js 2.15-21",
+  "titulo": "Raabe ajuda os espias a fugir",
+  "busca": "Doré escape of spies Rahab"
+ },
+ {
+  "livro": "js",
+  "ref": "Js 3.14-17",
+  "titulo": "A arca atravessa o Jordão",
+  "busca": "Doré ark passes Jordan"
  },
  {
   "livro": "jz",
-  "ref": "Jz 11.34-35",
-  "titulo": "A filha de Jefté",
-  "busca": "Gustave Doré Jephthah's Daughter Coming to Meet Her Father"
+  "ref": "intro",
+  "titulo": "Débora julga Israel",
+  "busca": "Doré Deborah"
  },
  {
   "livro": "jz",
-  "ref": "Jz 16.4-21",
-  "titulo": "Sansão e Dalila",
-  "busca": "Gustave Doré Samson and Delilah"
+  "ref": "Jz 4.17-22",
+  "titulo": "Jael e Sísera",
+  "busca": "Doré Jael Sisera"
+ },
+ {
+  "livro": "jz",
+  "ref": "Jz 7.19-22",
+  "titulo": "Gideão vence os midianitas",
+  "busca": "Doré Gideon Midianites"
+ },
+ {
+  "livro": "jz",
+  "ref": "Jz 14.5-6",
+  "titulo": "Sansão mata o leão",
+  "busca": "Doré Samson lion"
+ },
+ {
+  "livro": "rt",
+  "ref": "Rt 2.1-12",
+  "titulo": "Rute no campo de Boaz",
+  "busca": "Doré Ruth Boaz"
  },
  {
   "livro": "1sm",
-  "ref": "1Sm 16.23",
-  "titulo": "Davi toca harpa para Saul",
-  "busca": "Schnorr von Carolsfeld David plays the harp before Saul"
+  "ref": "intro",
+  "titulo": "Ana apresenta Samuel no templo",
+  "busca": "Carolsfeld Hannah Samuel Eli"
+ },
+ {
+  "livro": "1sm",
+  "ref": "1Sm 3.1-10",
+  "titulo": "O Senhor chama o menino Samuel",
+  "busca": "Carolsfeld Samuel called"
+ },
+ {
+  "livro": "1sm",
+  "ref": "1Sm 16.11-13",
+  "titulo": "Davi é ungido por Samuel",
+  "busca": "Carolsfeld David anointed"
+ },
+ {
+  "livro": "1sm",
+  "ref": "1Sm 24.1-7",
+  "titulo": "Davi poupa a vida de Saul",
+  "busca": "Doré David spares Saul"
+ },
+ {
+  "livro": "2sm",
+  "ref": "intro",
+  "titulo": "Davi, rei de Israel",
+  "busca": "Doré David king OR Carolsfeld David"
+ },
+ {
+  "livro": "2sm",
+  "ref": "2Sm 6.12-15",
+  "titulo": "A arca sobe a Jerusalém",
+  "busca": "Doré ark brought to Jerusalem"
+ },
+ {
+  "livro": "2sm",
+  "ref": "2Sm 12.1-7",
+  "titulo": "Natã repreende Davi",
+  "busca": "Carolsfeld Nathan David"
+ },
+ {
+  "livro": "1rs",
+  "ref": "intro",
+  "titulo": "Salomão",
+  "busca": "Doré Solomon"
+ },
+ {
+  "livro": "1rs",
+  "ref": "1Rs 8.22-30",
+  "titulo": "Salomão dedica o templo",
+  "busca": "Carolsfeld dedication temple Solomon"
+ },
+ {
+  "livro": "1rs",
+  "ref": "1Rs 17.17-24",
+  "titulo": "Elias ressuscita o filho da viúva",
+  "busca": "Doré Elijah widow son"
+ },
+ {
+  "livro": "2rs",
+  "ref": "intro",
+  "titulo": "Eliseu",
+  "busca": "Doré Elisha"
+ },
+ {
+  "livro": "2rs",
+  "ref": "2Rs 4.32-37",
+  "titulo": "Eliseu e o filho da sunamita",
+  "busca": "Carolsfeld Elisha Shunammite"
+ },
+ {
+  "livro": "2rs",
+  "ref": "2Rs 5.9-14",
+  "titulo": "Naamã se lava no Jordão",
+  "busca": "Carolsfeld Naaman Jordan"
+ },
+ {
+  "livro": "2rs",
+  "ref": "2Rs 9.30-37",
+  "titulo": "A morte de Jezabel",
+  "busca": "Doré death of Jezebel"
+ },
+ {
+  "livro": "2rs",
+  "ref": "2Rs 25.8-12",
+  "titulo": "Jerusalém é destruída",
+  "busca": "Doré destruction Jerusalem Babylon"
+ },
+ {
+  "livro": "1cr",
+  "ref": "intro",
+  "titulo": "Davi entrega a Salomão o plano do templo",
+  "busca": "Carolsfeld David Solomon temple plans"
+ },
+ {
+  "livro": "2cr",
+  "ref": "intro",
+  "titulo": "O fogo desce sobre o altar",
+  "busca": "Carolsfeld fire from heaven temple OR Doré"
+ },
+ {
+  "livro": "ed",
+  "ref": "Ed 3.10-13",
+  "titulo": "O alicerce do templo é lançado",
+  "busca": "Carolsfeld rebuilding temple Zerubbabel"
+ },
+ {
+  "livro": "ne",
+  "ref": "Ne 4.15-18",
+  "titulo": "Reconstruindo com a espada na mão",
+  "busca": "Doré rebuilding walls Jerusalem"
+ },
+ {
+  "livro": "ne",
+  "ref": "Ne 8.1-8",
+  "titulo": "Esdras lê a Lei ao povo",
+  "busca": "Doré Ezra reads law"
+ },
+ {
+  "livro": "et",
+  "ref": "Et 5.1-3",
+  "titulo": "Ester diante do rei",
+  "busca": "Doré Esther Ahasuerus OR Carolsfeld Esther"
+ },
+ {
+  "livro": "jo-b",
+  "ref": "Jó 1.13-22",
+  "titulo": "Jó recebe as notícias da desgraça",
+  "busca": "Doré Job hears misfortune"
+ },
+ {
+  "livro": "jo-b",
+  "ref": "Jó 2.11-13",
+  "titulo": "Os amigos de Jó",
+  "busca": "Doré Job friends"
  },
  {
   "livro": "sl",
   "ref": "intro",
-  "titulo": "Davi, o salmista (pode usar o mesmo arquivo de 1Sm 16.23)",
-  "busca": "Schnorr von Carolsfeld David playing harp"
+  "titulo": "Davi toca harpa",
+  "busca": "Carolsfeld David harp OR Doré David playing harp"
  },
  {
-  "livro": "1sm",
-  "ref": "1Sm 18.10-11",
-  "titulo": "Saul tenta matar Davi",
-  "busca": "Gustave Doré Saul Attempts the Life of David"
+  "livro": "sl",
+  "ref": "Sl 23",
+  "titulo": "O bom pastor",
+  "busca": "good shepherd engraving 19th century"
  },
  {
-  "livro": "1sm",
-  "ref": "1Sm 28.7-14",
-  "titulo": "Saul e a médium de En-Dor",
-  "busca": "Gustave Doré The Witch of Endor"
+  "livro": "sl",
+  "ref": "Sl 137",
+  "titulo": "Junto aos rios da Babilônia",
+  "busca": "Doré OR Carolsfeld rivers of Babylon captives"
  },
  {
-  "livro": "1rs",
-  "ref": "1Rs 10.1-13",
-  "titulo": "A rainha de Sabá visita Salomão",
-  "busca": "Gustave Doré The Queen of Sheba Visits Solomon"
- },
- {
-  "livro": "1rs",
-  "ref": "1Rs 18.36-40",
-  "titulo": "Elias e os profetas de Baal",
-  "busca": "Gustave Doré Slaughter of the Prophets of Baal"
- },
- {
-  "livro": "1rs",
-  "ref": "1Rs 19.4-8",
-  "titulo": "Elias alimentado pelo anjo",
-  "busca": "Gustave Doré Elijah Nourished by an Angel"
- },
- {
-  "livro": "ed",
+  "livro": "pv",
   "ref": "intro",
-  "titulo": "Ciro devolve os utensílios do templo",
-  "busca": "Gustave Doré Cyrus Restoring the Vessels of the Temple"
+  "titulo": "Salomão ensina com sabedoria",
+  "busca": "Doré Solomon wisdom"
+ },
+ {
+  "livro": "ec",
+  "ref": "intro",
+  "titulo": "Salomão na velhice",
+  "busca": "Solomon old age engraving"
+ },
+ {
+  "livro": "ct",
+  "ref": "intro",
+  "titulo": "O amado e a amada",
+  "busca": "Song of Solomon engraving 19th century (sem nudez)"
+ },
+ {
+  "livro": "is",
+  "ref": "Is 6.1-8",
+  "titulo": "Isaías e os serafins",
+  "busca": "Isaiah seraphim engraving (sem figura de Deus Pai)"
+ },
+ {
+  "livro": "is",
+  "ref": "Is 53",
+  "titulo": "O servo sofredor",
+  "busca": "Doré Isaiah OR suffering servant engraving"
+ },
+ {
+  "livro": "jr",
+  "ref": "Jr 36.4-8",
+  "titulo": "Baruque escreve as palavras de Jeremias",
+  "busca": "Doré Baruch writes"
+ },
+ {
+  "livro": "jr",
+  "ref": "Jr 38.6-13",
+  "titulo": "Jeremias tirado da cisterna",
+  "busca": "Doré Jeremiah cistern"
+ },
+ {
+  "livro": "ez",
+  "ref": "intro",
+  "titulo": "Ezequiel profetiza",
+  "busca": "Doré Ezekiel prophesying"
+ },
+ {
+  "livro": "ez",
+  "ref": "Ez 1.4-14",
+  "titulo": "Os seres viventes da visão de Ezequiel",
+  "busca": "Merian Ezekiel vision living creatures wheels (sem figura de Deus Pai)"
  },
  {
   "livro": "dn",
-  "ref": "Dn 3.19-27",
-  "titulo": "Os três jovens na fornalha",
-  "busca": "Gustave Doré Shadrach Meshach and Abednego in the Fiery Furnace"
+  "ref": "intro",
+  "titulo": "Daniel",
+  "busca": "Doré Daniel"
+ },
+ {
+  "livro": "dn",
+  "ref": "Dn 2.31-45",
+  "titulo": "A estátua do sonho de Nabucodonosor",
+  "busca": "Merian Nebuchadnezzar dream statue"
+ },
+ {
+  "livro": "dn",
+  "ref": "Dn 7.1-8",
+  "titulo": "Os quatro animais",
+  "busca": "Merian Daniel four beasts"
+ },
+ {
+  "livro": "os",
+  "ref": "intro",
+  "titulo": "O profeta Oseias",
+  "busca": "Doré Hosea"
+ },
+ {
+  "livro": "jl",
+  "ref": "intro",
+  "titulo": "O profeta Joel",
+  "busca": "Doré Joel"
+ },
+ {
+  "livro": "am",
+  "ref": "intro",
+  "titulo": "O profeta Amós",
+  "busca": "Doré Amos"
+ },
+ {
+  "livro": "ob",
+  "ref": "intro",
+  "titulo": "O profeta Obadias",
+  "busca": "Doré Obadiah"
  },
  {
   "livro": "jn",
-  "ref": "Jn 3.1-5",
-  "titulo": "Jonas prega em Nínive",
-  "busca": "Gustave Doré Jonah Calls on the Ninevites to Repent"
+  "ref": "Jn 1.15-17",
+  "titulo": "Jonas é lançado ao mar",
+  "busca": "Jonah thrown overboard engraving"
  },
  {
-  "livro": "lm",
+  "livro": "mq",
   "ref": "intro",
-  "titulo": "O lamento de Jeremias",
-  "busca": "Gustave Doré Jeremiah lamenting over the destruction of Jerusalem"
+  "titulo": "Miqueias exorta Israel",
+  "busca": "Doré Micah exhorting"
+ },
+ {
+  "livro": "na",
+  "ref": "intro",
+  "titulo": "A queda de Nínive",
+  "busca": "Doré Nineveh fall OR Nahum"
+ },
+ {
+  "livro": "hc",
+  "ref": "intro",
+  "titulo": "O profeta Habacuque",
+  "busca": "Habakkuk engraving"
+ },
+ {
+  "livro": "sf",
+  "ref": "intro",
+  "titulo": "O profeta Sofonias",
+  "busca": "Doré Zephaniah"
+ },
+ {
+  "livro": "ag",
+  "ref": "intro",
+  "titulo": "Ageu e a reconstrução do templo",
+  "busca": "Haggai engraving"
+ },
+ {
+  "livro": "zc",
+  "ref": "intro",
+  "titulo": "A visão dos quatro carros",
+  "busca": "Doré vision four chariots Zechariah"
+ },
+ {
+  "livro": "ml",
+  "ref": "intro",
+  "titulo": "O profeta Malaquias",
+  "busca": "Malachi engraving"
  },
  {
   "livro": "mt",
-  "ref": "Mt 2.1-12",
-  "titulo": "Os magos seguem a estrela",
-  "busca": "Gustave Doré The Star of Bethlehem wise men"
+  "ref": "Mt 8.28-34",
+  "titulo": "Jesus liberta os endemoninhados",
+  "busca": "Doré OR Carolsfeld Gadarene demoniacs"
  },
  {
   "livro": "mt",
-  "ref": "Mt 3.13-17",
-  "titulo": "O batismo de Jesus",
-  "busca": "Gustave Doré The Baptism of Jesus"
+  "ref": "Mt 13.1-9",
+  "titulo": "A parábola do semeador",
+  "busca": "Doré sower parable OR Carolsfeld"
  },
  {
   "livro": "mt",
-  "ref": "Mt 4.1-11",
-  "titulo": "A tentação no deserto",
-  "busca": "Gustave Doré Jesus Tempted"
+  "ref": "Mt 17.1-8",
+  "titulo": "A transfiguração",
+  "busca": "Doré transfiguration OR Carolsfeld"
  },
  {
   "livro": "mt",
-  "ref": "Mt 21.1-11",
-  "titulo": "A entrada em Jerusalém",
-  "busca": "Gustave Doré Entry of Jesus into Jerusalem"
+  "ref": "Mt 25.1-13",
+  "titulo": "As virgens prudentes e as insensatas",
+  "busca": "Doré wise foolish virgins"
  },
  {
   "livro": "mt",
-  "ref": "Mt 21.12-13",
-  "titulo": "Jesus expulsa os vendilhões do templo",
-  "busca": "Gustave Doré Jesus Driving Out the Money Changers"
+  "ref": "Mt 26.69-75",
+  "titulo": "Pedro nega Jesus",
+  "busca": "Carolsfeld Peter denial"
  },
  {
   "livro": "mt",
-  "ref": "Mt 26.26-29",
-  "titulo": "A última ceia",
-  "busca": "Gustave Doré The Last Supper"
+  "ref": "Mt 28.1-7",
+  "titulo": "O anjo no sepulcro vazio",
+  "busca": "Carolsfeld resurrection angel tomb"
  },
  {
   "livro": "mt",
-  "ref": "Mt 26.47-50",
-  "titulo": "O beijo de Judas",
-  "busca": "Gustave Doré The Judas Kiss"
+  "ref": "Mt 28.16-20",
+  "titulo": "A Grande Comissão",
+  "busca": "Carolsfeld great commission OR Jesus sends disciples"
  },
  {
   "livro": "mc",
-  "ref": "Mc 5.35-43",
-  "titulo": "Jesus ressuscita a filha de Jairo",
-  "busca": "Gustave Doré Raising of the Daughter of Jairus"
+  "ref": "Mc 1.16-20",
+  "titulo": "Jesus chama os pescadores",
+  "busca": "Carolsfeld calling fishermen"
  },
  {
   "livro": "mc",
-  "ref": "Mc 6.35-44",
-  "titulo": "A multiplicação dos pães",
-  "busca": "Gustave Doré The Miracle of the Loaves and Fishes"
+  "ref": "Mc 5.1-20",
+  "titulo": "O endemoninhado geraseno",
+  "busca": "Carolsfeld demoniac Gerasa"
  },
  {
   "livro": "mc",
-  "ref": "Mc 10.13-16",
-  "titulo": "Jesus abençoa as crianças",
-  "busca": "Gustave Doré Christ Blessing the Little Children"
+  "ref": "Mc 10.46-52",
+  "titulo": "Bartimeu recebe a visão",
+  "busca": "Carolsfeld Bartimaeus OR Doré blind"
+ },
+ {
+  "livro": "mc",
+  "ref": "Mc 11.15-17",
+  "titulo": "Jesus purifica o templo",
+  "busca": "Doré money changers temple"
+ },
+ {
+  "livro": "mc",
+  "ref": "Mc 16.1-8",
+  "titulo": "As mulheres no sepulcro",
+  "busca": "Doré women tomb"
  },
  {
   "livro": "lc",
   "ref": "Lc 1.26-38",
-  "titulo": "A anunciação",
-  "busca": "Gustave Doré The Annunciation"
+  "titulo": "O anjo Gabriel anuncia o nascimento",
+  "busca": "Doré Annunciation OR Carolsfeld"
  },
  {
   "livro": "lc",
-  "ref": "Lc 2.41-52",
-  "titulo": "Jesus entre os doutores no templo",
-  "busca": "Gustave Doré Jesus Questioning the Doctors"
+  "ref": "Lc 2.8-14",
+  "titulo": "Os anjos aparecem aos pastores",
+  "busca": "Doré angels shepherds"
  },
  {
   "livro": "lc",
-  "ref": "Lc 16.19-31",
-  "titulo": "Lázaro à porta do rico",
-  "busca": "Gustave Doré Lazarus at the Rich Man's House"
+  "ref": "Lc 5.1-11",
+  "titulo": "A pesca maravilhosa",
+  "busca": "Carolsfeld miraculous draught fishes"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 7.36-50",
+  "titulo": "A mulher pecadora unge os pés de Jesus",
+  "busca": "Carolsfeld woman anoints Jesus"
  },
  {
   "livro": "lc",
   "ref": "Lc 19.1-10",
-  "titulo": "Zaqueu na figueira",
-  "busca": "Schnorr von Carolsfeld Zacchaeus"
+  "titulo": "Zaqueu",
+  "busca": "Carolsfeld Zacchaeus"
  },
  {
   "livro": "lc",
-  "ref": "Lc 23.33-43",
-  "titulo": "A crucificação",
-  "busca": "Gustave Doré The Crucifixion"
+  "ref": "Lc 24.50-53",
+  "titulo": "A ascensão",
+  "busca": "Doré Ascension OR Carolsfeld"
  },
  {
   "livro": "jo",
-  "ref": "intro",
-  "titulo": "A ressurreição de Lázaro",
-  "busca": "Gustave Doré The Resurrection of Lazarus"
+  "ref": "Jo 3.1-15",
+  "titulo": "Jesus e Nicodemos",
+  "busca": "Carolsfeld Nicodemus"
  },
  {
   "livro": "jo",
-  "ref": "Jo 2.1-11",
-  "titulo": "As bodas de Caná",
-  "busca": "Gustave Doré The Marriage in Cana"
+  "ref": "Jo 5.1-9",
+  "titulo": "O paralítico de Betesda",
+  "busca": "Carolsfeld Bethesda"
  },
  {
   "livro": "jo",
-  "ref": "Jo 4.5-26",
-  "titulo": "Jesus e a samaritana",
-  "busca": "Gustave Doré Jesus and the Woman of Samaria"
+  "ref": "Jo 10.11-16",
+  "titulo": "O bom pastor",
+  "busca": "Carolsfeld good shepherd"
  },
  {
   "livro": "jo",
-  "ref": "Jo 8.1-11",
-  "titulo": "A mulher apanhada em adultério",
-  "busca": "Gustave Doré The Woman Taken in Adultery"
+  "ref": "Jo 19.1-5",
+  "titulo": "Eis o homem",
+  "busca": "Doré Ecce Homo"
  },
  {
   "livro": "jo",
-  "ref": "Jo 11.38-44",
-  "titulo": "Lázaro sai do sepulcro",
-  "busca": "Schnorr von Carolsfeld Raising of Lazarus"
+  "ref": "Jo 19.25-27",
+  "titulo": "Maria e João junto à cruz",
+  "busca": "Carolsfeld Mary John cross"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 20.24-29",
+  "titulo": "Tomé toca as feridas",
+  "busca": "Doré OR Carolsfeld Thomas"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 21.15-19",
+  "titulo": "Apascenta as minhas ovelhas",
+  "busca": "Carolsfeld feed my sheep Peter"
  },
  {
   "livro": "at",
-  "ref": "At 7.54-60",
-  "titulo": "O apedrejamento de Estêvão",
-  "busca": "Gustave Doré The Stoning of Stephen"
+  "ref": "At 1.9-11",
+  "titulo": "A ascensão e os dois anjos",
+  "busca": "Carolsfeld ascension angels"
  },
  {
   "livro": "at",
-  "ref": "At 8.26-39",
-  "titulo": "Filipe e o eunuco etíope",
-  "busca": "Schnorr von Carolsfeld Philip baptizes the eunuch"
+  "ref": "At 3.1-10",
+  "titulo": "Pedro e João curam o coxo",
+  "busca": "Doré Peter John heal lame"
  },
  {
   "livro": "at",
-  "ref": "At 12.6-11",
-  "titulo": "Pedro libertado da prisão",
-  "busca": "Gustave Doré The Deliverance of Saint Peter"
+  "ref": "At 5.1-11",
+  "titulo": "Ananias e Safira",
+  "busca": "Doré OR Carolsfeld Ananias Sapphira"
+ },
+ {
+  "livro": "at",
+  "ref": "At 10.24-33",
+  "titulo": "Pedro na casa de Cornélio",
+  "busca": "Carolsfeld Peter Cornelius"
  },
  {
   "livro": "at",
   "ref": "At 16.25-34",
   "titulo": "Paulo e Silas na prisão",
-  "busca": "Schnorr von Carolsfeld Paul and Silas in prison Philippi"
- },
- {
-  "livro": "at",
-  "ref": "At 17.22-31",
-  "titulo": "Paulo no Areópago",
-  "busca": "Paul preaching in Athens engraving public domain"
+  "busca": "Doré OR Carolsfeld Paul Silas prison"
  },
  {
   "livro": "at",
   "ref": "At 27.39-44",
   "titulo": "O naufrágio de Paulo",
-  "busca": "Schnorr von Carolsfeld Paul shipwreck Malta"
+  "busca": "Doré shipwreck Paul"
  },
  {
   "livro": "at",
   "ref": "At 28.1-6",
-  "titulo": "Paulo em Malta",
-  "busca": "Gustave Doré Saint Paul at Malta viper"
+  "titulo": "Paulo e a víbora em Malta",
+  "busca": "Carolsfeld Paul Malta viper"
+ },
+ {
+  "livro": "1co",
+  "ref": "intro",
+  "titulo": "Paulo prega em Corinto",
+  "busca": "Carolsfeld Paul Corinth"
+ },
+ {
+  "livro": "1co",
+  "ref": "1Co 15.51-57",
+  "titulo": "A ressurreição dos mortos",
+  "busca": "resurrection of the dead engraving 19th century"
+ },
+ {
+  "livro": "2co",
+  "ref": "2Co 11.32-33",
+  "titulo": "Paulo foge de Damasco num cesto",
+  "busca": "Paul basket Damascus engraving"
+ },
+ {
+  "livro": "gl",
+  "ref": "intro",
+  "titulo": "O apóstolo Paulo",
+  "busca": "Doré St Paul OR Dürer Paul"
+ },
+ {
+  "livro": "ef",
+  "ref": "Ef 6.10-17",
+  "titulo": "A armadura de Deus",
+  "busca": "armour of God engraving 19th century"
+ },
+ {
+  "livro": "fp",
+  "ref": "intro",
+  "titulo": "Paulo prisioneiro em Roma",
+  "busca": "Paul prisoner Rome engraving"
+ },
+ {
+  "livro": "cl",
+  "ref": "intro",
+  "titulo": "Paulo e Timóteo escrevem",
+  "busca": "Paul Timothy engraving"
+ },
+ {
+  "livro": "1ts",
+  "ref": "1Ts 4.16-17",
+  "titulo": "O Senhor descerá do céu",
+  "busca": "second coming engraving 19th century (sem figura de Deus Pai)"
+ },
+ {
+  "livro": "2ts",
+  "ref": "intro",
+  "titulo": "Paulo escreve aos tessalonicenses",
+  "busca": "Paul writing epistle engraving"
+ },
+ {
+  "livro": "1tm",
+  "ref": "intro",
+  "titulo": "Timóteo",
+  "busca": "Timothy engraving"
+ },
+ {
+  "livro": "2tm",
+  "ref": "intro",
+  "titulo": "Paulo, próximo da morte, escreve a Timóteo",
+  "busca": "Paul prison Timothy engraving"
+ },
+ {
+  "livro": "tt",
+  "ref": "intro",
+  "titulo": "Tito em Creta",
+  "busca": "Titus engraving"
+ },
+ {
+  "livro": "fm",
+  "ref": "intro",
+  "titulo": "Onésimo",
+  "busca": "Onesimus Philemon engraving"
  },
  {
   "livro": "hb",
-  "ref": "intro",
+  "ref": "Hb 11.32-40",
   "titulo": "Os heróis da fé",
-  "busca": "Schnorr von Carolsfeld Abraham faith"
+  "busca": "heroes of faith engraving"
+ },
+ {
+  "livro": "tg",
+  "ref": "intro",
+  "titulo": "Tiago, irmão do Senhor",
+  "busca": "James the Just engraving"
+ },
+ {
+  "livro": "1pe",
+  "ref": "intro",
+  "titulo": "O apóstolo Pedro",
+  "busca": "Dürer Peter OR Peter apostle engraving"
+ },
+ {
+  "livro": "2pe",
+  "ref": "intro",
+  "titulo": "Pedro escreve antes da morte",
+  "busca": "Peter engraving"
+ },
+ {
+  "livro": "1jo",
+  "ref": "intro",
+  "titulo": "O apóstolo João, já idoso",
+  "busca": "John apostle old engraving"
+ },
+ {
+  "livro": "2jo",
+  "ref": "intro",
+  "titulo": "O apóstolo João",
+  "busca": "John evangelist engraving"
+ },
+ {
+  "livro": "3jo",
+  "ref": "intro",
+  "titulo": "A hospitalidade aos irmãos",
+  "busca": "Gaius hospitality engraving"
+ },
+ {
+  "livro": "jd",
+  "ref": "intro",
+  "titulo": "Judas, servo de Jesus Cristo",
+  "busca": "Jude apostle engraving"
  },
  {
   "livro": "ap",
-  "ref": "Ap 1.12-16",
-  "titulo": "A visão de João",
-  "busca": "Gustave Doré The Vision of Saint John seven candlesticks"
+  "ref": "Ap 1.9-11",
+  "titulo": "João na ilha de Patmos",
+  "busca": "Doré OR Dürer St John Patmos"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 2.1-7",
+  "titulo": "As cartas às sete igrejas",
+  "busca": "seven churches of Asia engraving"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 4.1-8",
+  "titulo": "O trono e os quatro seres viventes",
+  "busca": "Cranach 1522 OR Merian Revelation 4 (somente se não retratar Deus Pai; se retratar, pule)"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 5.6-10",
+  "titulo": "O Cordeiro e o livro selado",
+  "busca": "Dürer Adoration of the Lamb OR Merian Lamb seven seals"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 6.1-8",
+  "titulo": "Os quatro cavaleiros",
+  "busca": "Dürer Four Horsemen"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 6.9-17",
+  "titulo": "O quinto e o sexto selos",
+  "busca": "Dürer fifth sixth seal"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 7.1-3",
+  "titulo": "Os quatro anjos que seguram os ventos",
+  "busca": "Dürer four angels holding winds"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 7.9-17",
+  "titulo": "A grande multidão de branco",
+  "busca": "Merian great multitude Revelation 7 OR Carolsfeld"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 8.6-13",
+  "titulo": "As sete trombetas",
+  "busca": "Dürer seven trumpets OR Merian trumpets"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 9.1-11",
+  "titulo": "Os gafanhotos do abismo",
+  "busca": "Cranach 1522 locusts OR Merian locusts"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 9.13-15",
+  "titulo": "Os quatro anjos vingadores",
+  "busca": "Dürer four avenging angels"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 10.1-11",
+  "titulo": "João come o livrinho",
+  "busca": "Dürer St John devouring the book"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 11.3-12",
+  "titulo": "As duas testemunhas",
+  "busca": "Cranach two witnesses OR Merian two witnesses"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 12.1-6",
+  "titulo": "A mulher vestida de sol e o dragão",
+  "busca": "Dürer Apocalyptic woman (somente se não retratar Deus Pai)"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 13.1-10",
+  "titulo": "A besta que sobe do mar",
+  "busca": "Cranach beast from sea OR Merian beast sea"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 13.11-18",
+  "titulo": "A besta com chifres de cordeiro",
+  "busca": "Dürer beast with lamb horns"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 14.14-20",
+  "titulo": "A colheita da terra",
+  "busca": "Merian harvest Revelation 14 OR Cranach"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 15.5-8",
+  "titulo": "Os anjos com as sete taças",
+  "busca": "Merian seven bowls angels"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 16.1-11",
+  "titulo": "As taças da ira",
+  "busca": "Cranach vials OR Merian bowls poured"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 17.1-6",
+  "titulo": "A grande Babilônia",
+  "busca": "Dürer Whore of Babylon"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 18.1-3",
+  "titulo": "A queda de Babilônia",
+  "busca": "Doré fall of Babylon OR Merian"
  },
  {
   "livro": "ap",
   "ref": "Ap 19.11-16",
-  "titulo": "O cavaleiro fiel e verdadeiro",
-  "busca": "Gustave Doré The Triumph of Christ Faithful and True"
+  "titulo": "O cavaleiro do cavalo branco",
+  "busca": "Doré OR Merian rider white horse Faithful and True"
  },
  {
   "livro": "ap",
   "ref": "Ap 20.1-3",
   "titulo": "O anjo prende o dragão",
-  "busca": "Gustave Doré An Angel Binding Satan"
+  "busca": "Dürer angel with key bottomless pit OR Doré Satan bound"
  },
  {
   "livro": "ap",
   "ref": "Ap 20.11-15",
-  "titulo": "O juízo final",
-  "busca": "Gustave Doré The Last Judgment Revelation"
+  "titulo": "O juízo diante do grande trono branco",
+  "busca": "Doré last judgment OR Merian (sem figura de Deus Pai)"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 21.9-14",
+  "titulo": "A cidade santa desce do céu",
+  "busca": "Doré New Jerusalem angel shows John"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 22.1-5",
+  "titulo": "O rio da água da vida",
+  "busca": "Merian river of life OR Doré"
  }
 ]

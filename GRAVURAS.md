@@ -1,13 +1,14 @@
 # Gravuras da Bíblia Graphé — instruções para o Claude Code
 
-> **Versão 1.3: trabalhe no ramo `v1.3`, nunca no `main`.** Cada envio ao `main` publica o site e gasta créditos do Netlify. No ramo `v1.3` nada é publicado; no fim, o Gabriel junta tudo no `main` de uma vez.
+> **Versão 1.4: trabalhe no ramo `v1.4`, nunca no `main`.** Cada envio ao `main` publica o site e gasta créditos do Netlify. No ramo `v1.4` nada é publicado; no fim, o Gabriel junta tudo no `main` de uma vez.
 >
-> Comandos: `git fetch origin v1.3 && git checkout v1.3` antes de começar; `git push origin v1.3` ao terminar.
+> Comandos: `git fetch origin v1.4 && git checkout v1.4 && git pull --rebase origin v1.4` antes de começar; ao terminar cada parte, `node tools/validar.js` (precisa dar `problemas: 0`) e `git pull --rebase origin v1.4 && git push origin v1.4`. Outras sessões enviam ao mesmo ramo: mexa só em `img/` e nos arquivos `data/gravuras.js` e `data/fundos.js`.
 
-**Lote atual:** `data/gravuras-sugestoes.json` traz 59 sugestões novas (as anteriores já estão no app). Pule as que não tiverem gravura boa em domínio público e liste-as no fim.
+**Lote atual (1.4):** `data/gravuras-sugestoes.json` traz 159 sugestões, cobrindo quase todos os livros. **Apocalipse deve ser o livro mais ilustrado**: além das 26 sugestões dele, aproveite toda a série de Albrecht Dürer (1498), as xilogravuras de Lucas Cranach para o Novo Testamento de Lutero (1522), as de Hans Holbein (1523), as gravuras de Matthäus Merian (1630), Doré e Schnorr von Carolsfeld, sempre que a cena for fiel ao texto. Pule o que não tiver gravura boa em domínio público e liste no fim.
 
 **Imagens leves:** o Netlify cobra pela transferência de dados. Use no máximo **1200 px de largura** e JPG com qualidade em torno de 75, mirando **menos de 250 KB** por arquivo.
 
+**Fidelidade:** anjos, demônios, querubins e seres viventes só quando a imagem seguir a descrição bíblica (por exemplo, Ez 1 e Ap 4 com quatro rostos e asas). Nada de anjos-bebê, cenas de lendas fora da Bíblia ou imagens que retratem Deus Pai.
 
 Objetivo: colocar gravuras clássicas em **domínio público** (Gustave Doré, Julius Schnorr von Carolsfeld, xilogravuras do século XIX) nas introduções dos livros e em passagens em que uma imagem ajuda a entender o texto.
 
@@ -53,7 +54,7 @@ O app já está pronto para exibir as imagens. Falta só baixar os arquivos e pr
 - Se houver mais de uma gravura para o mesmo capítulo, a primeira da lista é a que aparece no cabeçalho.
 
 7. Guarde os metadados completos (o `credits.json` da skill) junto, em `img/gravuras/credits.json`.
-8. Não mexa na versão do `sw.js` no ramo `v1.3`: ela já foi ajustada para a 1.3.
+8. Não mexa em `sw.js`, `index.html` nem em `js/`: a versão 1.4 já foi ajustada.
 9. Teste abrindo o app localmente (`npx serve .` ou `python3 -m http.server`) e confira: introdução de Gênesis, Gênesis 22, Apocalipse.
 
 ## Cuidados
@@ -61,3 +62,20 @@ O app já está pronto para exibir as imagens. Falta só baixar os arquivos e pr
 - Não use imagens que retratem Deus Pai de forma figurativa se houver alternativa, por sensibilidade reformada (segundo mandamento); prefira cenas narrativas.
 - Não use fotografias de pessoas reais nem obras com direitos autorais.
 - Mantenha o crédito do artista e o link da fonte em todos os itens.
+
+## Fundos para a imagem do versículo (1.4)
+
+O app já desenha degradês e cenas simples. Falta um pacote pequeno de **fotos bonitas** para fundo da imagem de compartilhar.
+
+1. Baixe **16 a 20 fotos** em `img/fundos/`: nascer do sol sobre montanhas, mar ao entardecer, mar da Galileia, campo de trigo, céu com nuvens e raios de sol, céu estrelado, oliveiras, deserto, campo de flores, floresta com luz, lago com reflexo, colinas verdes, uma cruz de madeira em silhueta no pôr do sol, uma Bíblia aberta com luz suave.
+2. Licença: **somente domínio público ou CC0** (por exemplo, fotos do governo dos EUA no Wikimedia Commons, como National Park Service e Fish and Wildlife Service, ou fotos marcadas CC0). Nada de pessoas reconhecíveis, marcas ou texto na foto.
+3. Formato: retrato, **1080 × 1350 px** (recorte central), JPG qualidade 70, **menos de 220 KB** cada. Nome: `img/fundos/<assunto>.jpg` (por exemplo `montanhas-aurora.jpg`).
+4. Crie `data/fundos.js` com a lista (o app lê esse arquivo e mostra as fotos nas opções de fundo):
+
+```js
+window.FUNDOS = [
+  { arquivo: 'img/fundos/montanhas-aurora.jpg', nome: 'Montanhas', cor: 'claro', fonte: 'https://commons.wikimedia.org/wiki/File:...', licenca: 'Domínio público' },
+];
+```
+
+`cor` diz se a foto é `'claro'` ou `'escuro'` na região do meio (o app escolhe a cor do texto e escurece o fundo quando precisa).
