@@ -41,6 +41,14 @@ for (const b in G.NOTES) {
   else if (fs.statSync(R + '/' + g.arquivo).size > 350 * 1024) fail('gravura acima de 350 KB:', g.arquivo);
   if (g.ref !== 'intro' && !G.parseRefs(g.ref).length) fail('gravura com ref inválida:', g.ref);
 });
+if (fs.existsSync(R + '/data/fotos.js')) require(R + '/data/fotos.js');
+(window.FOTOS || []).forEach((f) => {
+  if (!f.arquivo || !fs.existsSync(R + '/' + f.arquivo)) fail('foto sem arquivo:', f.arquivo);
+  else if (fs.statSync(R + '/' + f.arquivo).size > 250 * 1024) fail('foto acima de 250 KB:', f.arquivo);
+  if (!places.has(f.lugar)) fail('foto com lugar que não existe em data/geo.js:', f.lugar);
+  if (!f.licenca || /\bNC\b|\bND\b|n[ãa]o comercial/i.test(f.licenca)) fail('foto sem licença aceita:', f.arquivo, f.licenca);
+  if (!/dom[ií]nio p[uú]blico|CC0/i.test(f.licenca || '') && !f.autor) fail('foto com licença CC precisa do autor:', f.arquivo);
+});
 console.log(Object.entries(porLivro).map(([k, v]) => k + ' ' + v).join(' · '));
 console.log('notas:', total, '· palavras aprox.:', words, '· problemas:', bad);
 process.exit(bad ? 1 : 0);

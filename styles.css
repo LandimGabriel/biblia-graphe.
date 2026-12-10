@@ -665,3 +665,9 @@ blockquote.preacher footer { font: 12.5px var(--sans); color: var(--muted); }
 .tour-bubble p { margin: 6px 0 12px; line-height: 1.5; text-wrap: pretty; }
 .tour-btns { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
 .tour-btns .link { margin-right: auto; color: var(--muted); }
+/* ===== 1.5: fotos dos lugares ===== */
+.pc-foto { margin: 0 0 10px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.pc-foto img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; cursor: zoom-in; }
+.pc-foto figcaption { font: 11.5px/1.4 var(--sans); color: var(--muted); padding: 6px 10px 8px; }
+.pc-strip { margin: -4px 0 10px; }
+.pc-sub { margin: 10px 0 6px; }

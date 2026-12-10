@@ -28,7 +28,8 @@
   G.gravurasAll = () => GR;
 
   const openLightbox = (src) => {
-    const g = GR.find((x) => x.arquivo === src); if (!g) return;
+    const f = (window.FOTOS || []).find((x) => x.arquivo === src);
+    const g = GR.find((x) => x.arquivo === src) || (f && { arquivo: f.arquivo, titulo: f.titulo, artista: f.autor, ano: f.quando, licenca: f.licenca, fonte: f.fonte }); if (!g) return;
     const el = document.createElement('div'); el.className = 'lightbox';
     el.innerHTML = '<img src="' + esc(g.arquivo) + '" alt="' + esc(g.titulo || '') + '"><p><b>' + esc(g.titulo || '') + '</b>' + (g.artista ? ' · ' + esc(g.artista) : '') + (g.ano ? ', ' + esc(g.ano) : '') + '<br>' + esc(g.licenca || 'Domínio público') + (g.fonte ? ' · <a href="' + esc(g.fonte) + '" target="_blank" rel="noopener">fonte</a>' : '') + '</p>';
     document.body.appendChild(el);

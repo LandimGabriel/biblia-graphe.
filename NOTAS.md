@@ -8,7 +8,7 @@
 
 > **O tema `tipologia` foi retirado do app.** Não use mais esse id em `tm` (o validador recusa). As ligações com Cristo continuam, escritas dentro da própria nota.
 
-Quem começa a Bíblia pelos planos anuais lê Gênesis primeiro e não volta depois: se um versículo importante estiver sem nota quando a pessoa passar por ele, uma nota lançada depois não será lida. Por isso **Gênesis passa na frente de tudo**, e cada versículo importante precisa ter nota: faça a Tarefa D antes de continuar as Tarefas A, B, C e E. Depois dela, a ordem é: terminar Romanos (A), Tarefa C (Apocalipse), Tarefa B, Tarefa E.
+Quem começa a Bíblia pelos planos anuais lê Gênesis primeiro e não volta depois: se um versículo importante estiver sem nota quando a pessoa passar por ele, uma nota lançada depois não será lida. Por isso **Gênesis passa na frente de tudo**, e cada versículo importante precisa ter nota: faça a Tarefa D antes de continuar as Tarefas A, B, C e E. Gênesis já ficou pronto (211 notas). **Agora o Novo Testamento vem primeiro**, nesta ordem: terminar Romanos (Tarefa A), Apocalipse (Tarefa C), as cartas da Tarefa B e as cartas do Novo Testamento da Tarefa E. Depois, os livros do Antigo Testamento da Tarefa E.
 
 ## O que você pode mexer
 
@@ -126,14 +126,14 @@ Priorize o que o povo mais pergunta: por que Deus endureceu o coração de fara�
 
 Cada sessão pega um bloco e envia ao terminar cada livro (ou cada parte de Gênesis):
 
-0. **Tarefa D: Gênesis (primeiro de tudo).** Se precisar, divida em duas sessões: capítulos 1 a 25 e 26 a 50.
+0. Tarefa D: Gênesis (feita, 211 notas).
 1. Tarefa A: Gênesis, Salmos, Mateus e Marcos (feita).
 2. Tarefa A: Lucas, João e Atos feitos; falta terminar Romanos (51 de 70 notas).
-3. Tarefa B: 1 e 2 Coríntios, Gálatas e Efésios.
-4. Tarefa B: Filipenses, Colossenses, Hebreus e Tiago.
-5. Tarefa C: Apocalipse.
-6. Tarefa E: Jó, Êxodo, Levítico, Números e Deuteronômio.
-7. Tarefa E: Josué, Juízes, 1 Samuel, Isaías, Daniel e Jonas.
-8. Tarefa E: as cartas do Novo Testamento.
+3. Tarefa C: Apocalipse.
+4. Tarefa B: 1 e 2 Coríntios, Gálatas e Efésios.
+5. Tarefa B: Filipenses, Colossenses, Hebreus e Tiago.
+6. Tarefa E: as cartas do Novo Testamento (1 Tessalonicenses, 1 e 2 Timóteo, 1 e 2 Pedro, 1 João e Judas).
+7. Tarefa E: Jó, Êxodo, Levítico, Números e Deuteronômio.
+8. Tarefa E: Josué, Juízes, 1 Samuel, Isaías, Daniel e Jonas.
 
 No fim de cada sessão, informe quantas notas cada livro ficou tendo e o resultado de `node tools/validar.js`.

@@ -77,7 +77,7 @@
     /* lugares */
     const focus = new Set(opts.focus || []);
     let ids = opts.places || [];
-    if (opts.overview) ids = GEO.places.filter((p) => inside(m, p.at)).map((p) => p.id);
+    if (opts.overview) ids = GEO.places.filter((p) => inside(m, p.at) && !p.mini).map((p) => p.id);
     const labeled = new Set(opts.overview ? OVERVIEW[mid] : ids);
     (opts.routes || []).forEach((rid) => { const r = GEO.routes.find((q) => q.id === rid); r && r.pts.forEach((x) => { if (typeof x === 'string') { labeled.add(x); if (!ids.includes(x)) ids = ids.concat(x); } }); });
     focus.forEach((id) => { labeled.add(id); if (!ids.includes(id)) ids = ids.concat(id); });
@@ -103,9 +103,20 @@
     return s;
   };
 
+  /* fotos reais (data/fotos.js) */
+  G.fotosDe = (id) => (window.FOTOS || []).filter((f) => f.lugar === id);
+  const fotoHTML = (id) => {
+    const fs = G.fotosDe(id); if (!fs.length) return '';
+    const f = fs[0];
+    let h = '<figure class="pc-foto"><img src="' + esc(f.arquivo) + '" alt="' + esc(f.titulo || '') + '" loading="lazy" decoding="async" data-engr="' + esc(f.arquivo) + '"><figcaption>' + esc(f.titulo || '') + (f.quando ? ' · ' + esc(f.quando) : '') + (f.autor ? ' · ' + esc(f.autor) : '') + (f.licenca && !/dom[ií]nio p[uú]blico/i.test(f.licenca) ? ' · ' + esc(f.licenca) : '') + '</figcaption></figure>';
+    if (fs.length > 1) h += '<div class="engr-strip pc-strip">' + fs.slice(1).map((x) => '<img src="' + esc(x.arquivo) + '" alt="' + esc(x.titulo || '') + '" loading="lazy" data-engr="' + esc(x.arquivo) + '">').join('') + '</div>';
+    return h;
+  };
   G.placeCard = (id) => {
     const p = P[id]; if (!p) return '';
-    let h = '<div class="pc"><div class="pc-head"><b>' + esc(p.name) + '</b></div><p>' + esc(p.d || '') + '</p>';
+    let h = '<div class="pc">' + fotoHTML(id) + '<div class="pc-head"><b>' + esc(p.name) + '</b></div><p>' + esc(p.d || '') + '</p>';
+    const subs = GEO.places.filter((q) => q.mini === id);
+    if (subs.length) h += '<p class="muted small pc-sub">Em ' + esc(p.name) + ':</p><div class="chips">' + subs.map((q) => '<button class="chip" data-place="' + q.id + '">' + esc(q.name) + '</button>').join('') + '</div>';
     const refs = G.parseRefs(p.x || '');
     if (refs.length) { h += '<div class="chips">'; refs.forEach((r) => { h += '<button class="chip ref-go" data-open="' + r.b + '.' + r.c + '.' + (r.v || 0) + '">' + esc(G.refLabel(r.b, r.c, r.v, r.v2)) + '</button>'; }); h += '</div>'; }
     return h + '</div>';
@@ -114,7 +125,10 @@
   /* mapa no painel do versículo */
   G.fillMap = (b, c, v) => {
     const box = $('#vs-map'); if (!box) return;
-    const ids = G.placesIn(b, c, v); if (!ids.length) { box.hidden = true; return; }
+    let ids = G.placesIn(b, c, v); if (!ids.length) { box.hidden = true; return; }
+    /* o lugar mais específico (e com foto) vem primeiro no cartão */
+    const rank = (id) => (P[id].mini ? 0 : 2) + (G.fotosDe(id).length ? 0 : 1);
+    ids = ids.slice().sort((a, z) => rank(a) - rank(z));
     const mid = G.chooseMap(ids);
     box.hidden = false;
     box.innerHTML = '<h4>Mapa · ' + esc(GEO.maps[mid].name) + '</h4><div class="map-box">' + G.renderMap(mid, { places: ids, focus: ids }) + '</div><div class="map-info">' + G.placeCard(ids[0]) + '</div><button class="btn ghost sm" data-mapgo="' + mid + ':' + ids.join(',') + '">Abrir no mapa completo</button>';
