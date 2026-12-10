@@ -1,5 +1,5 @@
 /* Bíblia Graphé — service worker: app offline e notificações */
-const VERSION = 'graphe-v1.5.0';
+const VERSION = 'graphe-v1.5.1';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/core.js', 'js/reader.js', 'js/maps.js', 'js/tools.js', 'js/cloud.js', 'js/home.js', 'js/words.js', 'js/leitura.js', 'js/selecao.js', 'js/imagem.js', 'js/sync.js', 'js/amigos.js', 'js/estudos.js', 'js/tutorial.js',
@@ -13,10 +13,16 @@ const SHELL = [
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const old = (await caches.keys()).filter((k) => k !== VERSION);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    /* versão nova: recarrega as janelas abertas para que tudo venha da mesma versão (sem precisar fechar e abrir o app) */
+    if (old.length) (await self.clients.matchAll({ type: 'window' })).forEach((c) => { try { c.navigate(c.url); } catch (err) {} });
+  })());
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -28,7 +34,8 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== location.origin) return; /* textos bíblicos e Supabase seguem direto */
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then((r) => { const cp = r.clone(); caches.open(VERSION).then((c) => c.put('index.html', cp)); return r; }).catch(() => caches.match('index.html')));
+    /* a página vem do mesmo pacote que os scripts; a versão nova chega pela atualização do service worker */
+    e.respondWith(caches.match('index.html').then((hit) => hit || fetch(req).then((r) => { const cp = r.clone(); caches.open(VERSION).then((c) => c.put('index.html', cp)); return r; })));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((r) => {

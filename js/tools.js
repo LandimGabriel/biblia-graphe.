@@ -321,7 +321,7 @@
     try {
       const tr = G.settings.tr;
       if (await G.hasBible(tr)) {
-        await G.loadBible(tr);
+        try { await G.loadBible(tr); } catch (e1) { await new Promise((r) => setTimeout(r, 600)); await G.loadBible(tr); } /* uma segunda tentativa antes de mostrar as boas-vindas */
         if (G.settings.parallel && (await G.hasBible(other(tr)))) await G.loadBible(other(tr)); else G.settings.parallel = false;
         G.hasBible(other(tr)).then((has) => { if (has && !G.bibles[other(tr)]) G.loadBible(other(tr)).catch(() => {}); });
         startReading();
@@ -329,6 +329,12 @@
     } catch (e) { showWelcome(); }
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(() => {});
+      /* app instalado que volta do segundo plano não recarrega a página: procura versão nova ao voltar (no máximo a cada 30 min) */
+      let lastCheck = Date.now();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible' || Date.now() - lastCheck < 30 * 60 * 1000) return;
+        lastCheck = Date.now(); navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {});
+      });
       /* toque na notificação com o app já aberto */
       navigator.serviceWorker.addEventListener('message', (ev) => {
         const d = ev.data || {}; if (d.type !== 'open-url' || !G._booted) return;
