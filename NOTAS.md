@@ -4,6 +4,10 @@
 > Antes de começar: `git fetch origin v1.4 && git checkout v1.4 && git pull --rebase origin v1.4`.
 > Ao terminar cada livro: `node tools/validar.js` (precisa terminar com `problemas: 0`), commit e `git pull --rebase origin v1.4 && git push origin v1.4`.
 
+## Prioridade agora (1.5): Tarefa D, Gênesis primeiro
+
+Quem começa a Bíblia pelos planos anuais lê Gênesis primeiro e não volta depois. Por isso **Gênesis passa na frente de tudo**: faça a Tarefa D antes de continuar as Tarefas A, B, C e E. Depois dela, a ordem é: terminar Romanos (A), Tarefa C (Apocalipse), Tarefa B, Tarefa E.
+
 ## O que você pode mexer
 
 Somente os arquivos `data/notes-*.js`. Não altere `index.html`, `sw.js`, `js/`, `styles.css`, `data/temas.js`, `data/tradicoes.js` nem `data/gravuras.js`: outras sessões estão trabalhando neles ao mesmo tempo. Os arquivos dos livros novos já existem e estão ligados ao app, só que vazios.
@@ -31,13 +35,23 @@ Somente os arquivos `data/notes-*.js`. Não altere `index.html`, `sw.js`, `js/`,
   cf:'Nas confissões: CFW 3.1; Confissão de 1689, 3.1; Catecismo de Heidelberg, P. 1.',
   x:'Jo 1.1; Rm 5.8; 1Jo 4.9-10',          // referências cruzadas separadas por ponto e vírgula
   m:['jerusalem'],                         // lugares do mapa (somente ids que existem em data/geo.js)
-  tm:['graca','justificacao'] }            // temas (somente ids de data/temas.js)
+  tm:['graca','justificacao'],             // temas (somente ids de data/temas.js)
+  q:['Charles Spurgeon','Citação curta, traduzida para o português.','Sermão nº 1234, "Título do sermão" (1875)'] }  // opcional: voz de um pregador clássico
 ```
+
+### Campo `q`: o que grandes pregadores disseram (opcional, 1.5)
+
+O app mostra `q` num quadro "Na voz dos pregadores", no fim da nota. Regras:
+
+- **Somente autores em domínio público** (mortos há mais de 70 anos), e o validador recusa qualquer outro nome. Escreva o nome exatamente assim: Agostinho, Martinho Lutero, João Calvino, John Knox, Thomas Watson, John Owen, Richard Baxter, John Bunyan, Matthew Henry, Jonathan Edwards, George Whitefield, John Wesley, John Gill, Andrew Fuller, Charles Hodge, Charles Spurgeon, J. C. Ryle, Robert Murray M'Cheyne, D. L. Moody, Abraham Kuyper, B. B. Warfield, E. M. Bounds, J. Gresham Machen, A. W. Pink.
+- **Pregadores atuais ficam de fora** (Billy Graham, Augustus Nicodemus, Hernandes Dias Lopes, Yago Martins, Paulo Junior, Elizeu Rodrigues e outros): os textos deles têm direitos autorais, e uma frase atribuída a eles sem fonte conferida seria uma citação inventada.
+- **Nunca invente nem "reconstrua" uma citação.** Use só frases que você consegue conferir na obra original (por exemplo, nos sermões de Spurgeon ou no comentário de Matthew Henry, em domínio público). Se puder buscar na web, confira em fontes como ccel.org ou spurgeongems.org. Se não tiver certeza da frase e da fonte, **não coloque `q`**.
+- No máximo **40 palavras**, traduzidas por você para o português, com a fonte precisa (obra, sermão, capítulo). Uma por nota, e só nas notas em que a frase acrescenta algo. Não precisa ter em todas.
 
 - `r`: `'capítulo:versículo'` ou faixa `'3:16-18'`. Uma nota por passagem; não repita `r` no mesmo livro.
 - `w`: 1 a 4 palavras do original, cada uma com 5 campos: original, transliteração, Strong (`G` grego, `H` hebraico; várias com ` · `), morfologia, sentido.
 - `x`: use as abreviações do app (Gn, Êx, Lv, Nm, Dt, Js, Jz, Rt, 1Sm, 2Sm, 1Rs, 2Rs, 1Cr, 2Cr, Ed, Ne, Et, Jó, Sl, Pv, Ec, Ct, Is, Jr, Lm, Ez, Dn, Os, Jl, Am, Ob, Jn, Mq, Na, Hc, Sf, Ag, Zc, Ml, Mt, Mc, Lc, Jo, At, Rm, 1Co, 2Co, Gl, Ef, Fp, Cl, 1Ts, 2Ts, 1Tm, 2Tm, Tt, Fm, Hb, Tg, 1Pe, 2Pe, 1Jo, 2Jo, 3Jo, Jd, Ap) e o formato `Livro cap.vers` ou `cap.vers-vers`.
-- `tm`: marque os temas que a nota realmente trata, pois a aba Estudos monta as páginas de tema a partir deles. Ids disponíveis: deus, trindade, cristo, espirito, criacao, escritura, pecado, graca, livre-arbitrio, arrependimento, justificacao, santificacao, perseveranca, casamento, divorcio, filhos, sexualidade, anjos, seres-celestiais, demonios, oracao, sofrimento, ansiedade, perdao, dinheiro, trabalho, igreja, batismo, ceia, adoracao, morte, volta, ressurreicao, juizo.
+- `tm`: marque os temas que a nota realmente trata, pois a aba Estudos monta as páginas de tema a partir deles. Ids disponíveis: deus, trindade, cristo, tipologia (Cristo no Antigo Testamento), espirito, criacao, escritura, pecado, graca, livre-arbitrio, arrependimento, justificacao, santificacao, perseveranca, casamento, divorcio, filhos, sexualidade, anjos, seres-celestiais, demonios, oracao, sofrimento, ansiedade, perdao, dinheiro, trabalho, igreja, batismo, ceia, adoracao, morte, volta, ressurreicao, juizo.
 - Mantenha as notas em ordem de capítulo e versículo dentro do arquivo.
 
 ## Tarefa A: aprofundar as notas que já existem
@@ -63,14 +77,61 @@ Arquivo: `notes-apocalipse.js`, com **90 a 110 notas**, de modo que **todo capí
 - Ressalte o consolo pastoral do livro: o Cordeiro vence, a igreja perseguida é guardada, Deus fará novas todas as coisas.
 - Use `tm` (anjos, seres-celestiais, demonios, volta, juizo, ressurreicao, adoracao, sofrimento etc.).
 
+## Tarefa D (1.5, prioridade máxima): Gênesis completo, com Cristo do começo ao fim
+
+Arquivo: `notes-genesis.js`. Hoje tem 80 notas. Meta: **180 a 200 notas**, com **pelo menos 3 em cada um dos 50 capítulos** e muitas mais nos capítulos 1 a 3, 6 a 9, 12, 15, 22, 28, 32, 37 e 49 a 50. Mantenha o `r` das notas que já existem e aprofunde as que ainda estiverem curtas.
+
+1. **Cristo em Gênesis.** Em toda passagem que o Novo Testamento liga a Cristo ou que prepara o caminho para ele, escreva a ligação com cuidado e marque `tm:['tipologia', ...]`. Sempre que puder, mostre o arco completo **Gênesis → Evangelhos → Apocalipse** e ponha as três pontas em `x`. Exemplos que precisam estar lá:
+   - Gn 3.17-18, os espinhos da maldição → a coroa de espinhos (Mt 27.29; Jo 19.2-5) → "nunca mais haverá maldição" (Ap 22.3); com Gl 3.13. Faça desta uma nota especialmente bem escrita, com o hebraico de "espinhos" (קוֹץ, qôts) e o grego de "coroa de espinhos" em `w`.
+   - Gn 1.1-3 → Jo 1.1-5 e 2Co 4.6 → Ap 21.23 e 22.5 (luz, Verbo, nova criação).
+   - Gn 2.2-3, o descanso → Mt 11.28 e Hb 4.9-10.
+   - Gn 2.9 e 3.22-24, a árvore da vida e os querubins na entrada → o véu rasgado (Mt 27.51; Hb 10.19-20) → Ap 2.7 e 22.2, 14.
+   - Gn 2.10, o rio do Éden → Ez 47 → Jo 7.37-39 → Ap 22.1.
+   - Gn 2.21-24, a noiva tirada do lado de Adão → Ef 5.31-32 e Jo 19.34 → as bodas do Cordeiro (Ap 19.7; 21.2).
+   - Gn 3.8-9, "Onde estás?" → Lc 19.10.
+   - Gn 3.15, o protoevangelho → Gl 4.4; Rm 16.20; Hb 2.14 → Ap 12.9 e 20.2, 10.
+   - Gn 3.21, as vestes de pele → o sacrifício que cobre o pecado e a justiça de Cristo que nos veste (Is 61.10; Gl 3.27; Ap 19.8).
+   - Gn 4.4-10, o sacrifício e o sangue de Abel → Hb 11.4 e 12.24; Mt 23.35.
+   - Gn 5.24, Enoque → Hb 11.5 e Jd 14-15.
+   - Gn 6 a 9, a arca e o dilúvio → Mt 24.37-39; 1Pe 3.20-21; 2Pe 3.5-7; o arco-íris → Ap 4.3 e 10.1.
+   - Gn 11.1-9, Babel → Pentecostes (At 2.5-11) → a multidão de todas as línguas (Ap 7.9).
+   - Gn 12.1-3 e 22.18, a bênção às nações por meio da semente → Gl 3.8, 16 → Ap 5.9.
+   - Gn 14.18-20, Melquisedeque → Sl 110.4 → Hb 5 a 7.
+   - Gn 15.6 → Rm 4 e Gl 3.6-9; Tg 2.23. Gn 15.17, Deus passa sozinho entre os animais: a aliança que só ele garante.
+   - Gn 16 e 21, Agar e Sara → Gl 4.21-31.
+   - Gn 19, Sodoma → Lc 17.28-32; 2Pe 2.6-9; Jd 7.
+   - Gn 22, o sacrifício de Isaque → Jo 1.29; 3.16; Rm 8.32; Hb 11.17-19; o monte Moriá e Jerusalém (2Cr 3.1).
+   - Gn 25.23 e 27, Jacó e Esaú → Rm 9.10-13 (com `v` para leituras reformada e arminiana) e Hb 12.16-17.
+   - Gn 28.10-17, a escada de Jacó → Jo 1.51.
+   - Gn 32.22-32, Jacó luta e recebe o nome Israel.
+   - Gn 37 a 50, José como figura de Cristo: amado do pai, rejeitado pelos irmãos, vendido por prata, humilhado e depois exaltado, salvador dos que o traíram (At 7.9-14); e Gn 50.20 → At 2.23 e Rm 8.28.
+   - Gn 38, Tamar, que entra na genealogia de Jesus (Mt 1.3).
+   - Gn 49.8-12, o cetro de Judá e Siló → Ap 5.5 e 22.16.
+2. **Dúvidas que quem começa a ler costuma ter.** Uma nota honesta para cada uma, com `v` quando os cristãos fiéis à Bíblia divergirem: os dias da criação (24 horas, dia-era, estrutura literária; há reformados em todas, mostre isso com justiça), Gn 1 e 2 como dois relatos, "façamos" (Gn 1.26) e a Trindade, a imagem de Deus, com quem Caim se casou, os filhos de Deus e os nefilins (Gn 6.1-4), as idades longas antes do dilúvio, o dilúvio global ou regional, a maldição de Canaã (Gn 9.25, e por que ela **nunca** justificou escravidão de povos), poligamia e pecados dos patriarcas narrados sem aprovação (Abraão, Jacó, Ló e as filhas, Judá), a circuncisão e o batismo (`pb: 1`).
+3. Use `h` (contexto do antigo Oriente Próximo, sem tratar Gênesis como mito), `s` (símbolos), `cf` e, quando houver uma frase conferida, `q` (veja o campo `q`).
+4. Trabalhe em partes (capítulos 1 a 11, 12 a 25, 26 a 36, 37 a 50) e envie ao terminar cada parte.
+
+## Tarefa E (1.5): mais estudos pela Bíblia, com as dúvidas mais comuns
+
+Arquivos já criados, vazios e ligados ao app. Comece pelos que vêm logo depois de Gênesis nos planos de leitura:
+
+- Antigo Testamento: `notes-jo-livro.js` (Jó, ~30), `notes-exodo.js` (~50), `notes-levitico.js` (~25), `notes-numeros.js` (~25), `notes-deuteronomio.js` (~30), `notes-josue.js` (~20), `notes-juizes.js` (~20), `notes-1samuel.js` (~25), `notes-isaias.js` (~50), `notes-daniel.js` (~30), `notes-jonas.js` (~10).
+- Novo Testamento: `notes-1tessalonicenses.js` (~15), `notes-1timoteo.js` (~20), `notes-2timoteo.js` (~15), `notes-1pedro.js` (~20), `notes-2pedro.js` (~12), `notes-1joao.js` (~20), `notes-judas.js` (~6).
+
+Priorize o que o povo mais pergunta: por que Deus endureceu o coração de faraó, as leis do Levítico (o que vale hoje: lei moral, cerimonial e civil, CFW 19), a conquista de Canaã e o juízo sobre os cananeus, Jefté, o sofrimento de Jó, o Servo sofredor (Is 53), as 70 semanas de Daniel (com `v`), Jonas e o peixe, mulheres no ministério (1Tm 2, com respeito às posições), inspiração da Escritura (2Tm 3.16), Cristo pregando aos espíritos (1Pe 3.19), anjos que pecaram (2Pe 2.4; Jd 6), certeza da salvação (1Jo 5.13). Marque `tipologia` sempre que a passagem apontar para Cristo (o êxodo, a Páscoa, o maná, a rocha, a serpente de bronze, o tabernáculo, o Dia da Expiação, o profeta como Moisés).
+
 ## Como dividir em sessões do Claude Code
 
-Cada sessão pega um bloco e envia ao terminar cada livro:
+Cada sessão pega um bloco e envia ao terminar cada livro (ou cada parte de Gênesis):
 
-1. Tarefa A: Gênesis, Salmos, Mateus e Marcos.
-2. Tarefa A: Lucas, João, Atos e Romanos.
+0. **Tarefa D: Gênesis (primeiro de tudo).** Se precisar, divida em duas sessões: capítulos 1 a 25 e 26 a 50.
+1. Tarefa A: Gênesis, Salmos, Mateus e Marcos (feita).
+2. Tarefa A: Lucas, João e Atos feitos; falta terminar Romanos (51 de 70 notas).
 3. Tarefa B: 1 e 2 Coríntios, Gálatas e Efésios.
 4. Tarefa B: Filipenses, Colossenses, Hebreus e Tiago.
 5. Tarefa C: Apocalipse.
+6. Tarefa E: Jó, Êxodo, Levítico, Números e Deuteronômio.
+7. Tarefa E: Josué, Juízes, 1 Samuel, Isaías, Daniel e Jonas.
+8. Tarefa E: as cartas do Novo Testamento.
 
 No fim de cada sessão, informe quantas notas cada livro ficou tendo e o resultado de `node tools/validar.js`.

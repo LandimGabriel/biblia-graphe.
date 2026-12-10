@@ -6,6 +6,7 @@ const SHELL = [
   'data/config.js', 'data/brand.js', 'data/books.js', 'data/geo.js', 'data/plans.js', 'data/votd.js', 'data/palavras.js', 'data/gravuras.js', 'data/tradicoes.js', 'data/temas.js', 'data/fundos.js',
   'data/notes-genesis.js', 'data/notes-salmos.js', 'data/notes-mateus.js', 'data/notes-marcos.js', 'data/notes-lucas.js', 'data/notes-joao.js', 'data/notes-atos.js', 'data/notes-romanos.js',
   'data/notes-1corintios.js', 'data/notes-2corintios.js', 'data/notes-galatas.js', 'data/notes-efesios.js', 'data/notes-filipenses.js', 'data/notes-colossenses.js', 'data/notes-hebreus.js', 'data/notes-tiago.js', 'data/notes-apocalipse.js',
+  'data/notes-exodo.js', 'data/notes-levitico.js', 'data/notes-numeros.js', 'data/notes-deuteronomio.js', 'data/notes-josue.js', 'data/notes-juizes.js', 'data/notes-1samuel.js', 'data/notes-jo-livro.js', 'data/notes-isaias.js', 'data/notes-daniel.js', 'data/notes-jonas.js', 'data/notes-1tessalonicenses.js', 'data/notes-1timoteo.js', 'data/notes-2timoteo.js', 'data/notes-1pedro.js', 'data/notes-2pedro.js', 'data/notes-1joao.js', 'data/notes-judas.js',
   'fonts/bitter.woff', 'fonts/bitter-italic.woff', 'fonts/inter-400.woff', 'fonts/inter-600.woff', 'fonts/cardo.woff',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png', 'icons/badge-96.png'
 ];

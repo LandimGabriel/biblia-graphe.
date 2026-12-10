@@ -12,6 +12,7 @@ if (fs.existsSync(R + '/data/gravuras.js')) require(R + '/data/gravuras.js');
 require(R + '/js/core.js'); const G = window.G;
 const TEMAS = (window.TEMAS && window.TEMAS.temas) || {};
 const places = new Set(((window.GEO && window.GEO.places) || []).map((p) => p.id));
+const AUTORES = new Set(['Agostinho', 'Martinho Lutero', 'João Calvino', 'John Knox', 'Thomas Watson', 'John Owen', 'Richard Baxter', 'John Bunyan', 'Matthew Henry', 'Jonathan Edwards', 'George Whitefield', 'John Wesley', 'John Gill', 'Andrew Fuller', 'Charles Hodge', 'Charles Spurgeon', 'J. C. Ryle', "Robert Murray M'Cheyne", 'D. L. Moody', 'Abraham Kuyper', 'B. B. Warfield', 'E. M. Bounds', 'J. Gresham Machen', 'A. W. Pink']);
 let bad = 0, total = 0, words = 0; const porLivro = {};
 const fail = (...a) => { console.log(...a); bad++; };
 for (const b in G.NOTES) {
@@ -26,6 +27,10 @@ for (const b in G.NOTES) {
     if (n.x) { const parts = n.x.split(';').map((s) => s.trim()).filter(Boolean); const refs = G.parseRefs(n.x); if (refs.length !== parts.length) fail('x com referência que o app não entende:', where, '|', n.x); }
     (n.w || []).forEach((w) => { if (!Array.isArray(w) || w.length !== 5) fail('w precisa de 5 campos:', where, JSON.stringify(w).slice(0, 80)); });
     (n.v || []).forEach((v) => { if (!Array.isArray(v) || v.length !== 2) fail('v precisa de [rótulo, texto]:', where); });
+    if (n.q !== undefined) {
+      if (!Array.isArray(n.q) || n.q.length !== 3 || !n.q.every((x) => typeof x === 'string' && x.trim())) fail('q precisa de [autor, citação, fonte]:', where);
+      else { if (!AUTORES.has(n.q[0])) fail('q com autor fora da lista de domínio público:', where, n.q[0]); if (n.q[1].split(/\s+/).length > 45) fail('q com citação longa demais (máx. 40 palavras):', where); }
+    }
     (n.m || []).forEach((id) => { if (!places.has(id)) fail('m com lugar que não existe em data/geo.js:', where, id); });
     (n.tm || []).forEach((id) => { if (!TEMAS[id]) fail('tm com tema que não existe em data/temas.js:', where, id); });
     words += [n.e, n.h, n.s, n.tx, n.cf].concat((n.v || []).map((v) => v[1])).filter(Boolean).join(' ').split(/\s+/).length;

@@ -1,6 +1,174 @@
 [
  {
   "livro": "gn",
+  "ref": "Gn 1.26-31",
+  "titulo": "A criação do homem",
+  "busca": "Carolsfeld creation of Adam OR Doré creation of man",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 2.18-25",
+  "titulo": "A criação de Eva",
+  "busca": "Doré Creation of Eve OR Carolsfeld Eve created",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 2.8-17",
+  "titulo": "O jardim do Éden e a árvore da vida",
+  "busca": "Carolsfeld Garden of Eden engraving",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 3.1-7",
+  "titulo": "A tentação no jardim",
+  "busca": "Carolsfeld Fall of man OR Dürer Adam and Eve 1504 engraving",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 3.17-24",
+  "titulo": "A expulsão do Éden: espinhos e cardos",
+  "busca": "Doré Adam and Eve driven out of Paradise",
+  "lote": "1.5"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 27.27-31",
+  "titulo": "A coroa de espinhos",
+  "busca": "Dürer crowning with thorns OR Doré crown of thorns",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 4.1-10",
+  "titulo": "Caim e Abel",
+  "busca": "Doré Cain and Abel OR Doré death of Abel",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 7.17-24",
+  "titulo": "O dilúvio",
+  "busca": "Doré The Deluge",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 8.20-9.17",
+  "titulo": "O sacrifício de Noé e o arco-íris",
+  "busca": "Carolsfeld Noah sacrifice rainbow",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 11.1-9",
+  "titulo": "A torre de Babel",
+  "busca": "Doré confusion of tongues",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 12.1-9",
+  "titulo": "Abraão parte para Canaã",
+  "busca": "Doré Abraham journeying into Canaan",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 14.17-20",
+  "titulo": "Melquisedeque abençoa Abraão",
+  "busca": "Carolsfeld Melchizedek Abraham",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 15.1-6",
+  "titulo": "Abraão e as estrelas do céu",
+  "busca": "Carolsfeld Abraham stars covenant",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 18.1-15",
+  "titulo": "Abraão recebe os três visitantes",
+  "busca": "Doré Abraham and the three angels",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 19.15-29",
+  "titulo": "A fuga de Ló e a destruição de Sodoma",
+  "busca": "Doré Lot flees Sodom OR Doré destruction of Sodom",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 21.14-21",
+  "titulo": "Agar e Ismael no deserto",
+  "busca": "Doré Hagar Ishmael wilderness",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 22.1-14",
+  "titulo": "Deus proverá o cordeiro",
+  "busca": "Doré Abraham sacrifice of Isaac OR Carolsfeld Isaac sacrifice",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 24.10-27",
+  "titulo": "Rebeca junto ao poço",
+  "busca": "Doré Eliezer and Rebekah",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 28.10-17",
+  "titulo": "A escada de Jacó",
+  "busca": "Doré Jacob's dream ladder",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 32.22-32",
+  "titulo": "Jacó luta até o amanhecer",
+  "busca": "Doré Jacob wrestling with the angel",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 37.23-28",
+  "titulo": "José vendido pelos irmãos",
+  "busca": "Doré Joseph sold by his brethren",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 41.14-36",
+  "titulo": "José diante de faraó",
+  "busca": "Doré Joseph interpreting Pharaoh's dream",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 45.1-15",
+  "titulo": "José se revela aos irmãos",
+  "busca": "Doré Joseph makes himself known to his brethren",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
+  "ref": "Gn 49.1-12",
+  "titulo": "Jacó abençoa os filhos: o cetro de Judá",
+  "busca": "Carolsfeld Jacob blesses his sons",
+  "lote": "1.5"
+ },
+ {
+  "livro": "gn",
   "ref": "Gn 1.1-5",
   "titulo": "A criação da luz",
   "busca": "Doré Creation of Light"
