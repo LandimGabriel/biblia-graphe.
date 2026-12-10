@@ -6,7 +6,9 @@
 
 ## Prioridade agora (1.5): Tarefa D, Gênesis primeiro
 
-Quem começa a Bíblia pelos planos anuais lê Gênesis primeiro e não volta depois. Por isso **Gênesis passa na frente de tudo**: faça a Tarefa D antes de continuar as Tarefas A, B, C e E. Depois dela, a ordem é: terminar Romanos (A), Tarefa C (Apocalipse), Tarefa B, Tarefa E.
+> **O tema `tipologia` foi retirado do app.** Não use mais esse id em `tm` (o validador recusa). As ligações com Cristo continuam, escritas dentro da própria nota.
+
+Quem começa a Bíblia pelos planos anuais lê Gênesis primeiro e não volta depois: se um versículo importante estiver sem nota quando a pessoa passar por ele, uma nota lançada depois não será lida. Por isso **Gênesis passa na frente de tudo**, e cada versículo importante precisa ter nota: faça a Tarefa D antes de continuar as Tarefas A, B, C e E. Depois dela, a ordem é: terminar Romanos (A), Tarefa C (Apocalipse), Tarefa B, Tarefa E.
 
 ## O que você pode mexer
 
@@ -51,7 +53,7 @@ O app mostra `q` num quadro "Na voz dos pregadores", no fim da nota. Regras:
 - `r`: `'capítulo:versículo'` ou faixa `'3:16-18'`. Uma nota por passagem; não repita `r` no mesmo livro.
 - `w`: 1 a 4 palavras do original, cada uma com 5 campos: original, transliteração, Strong (`G` grego, `H` hebraico; várias com ` · `), morfologia, sentido.
 - `x`: use as abreviações do app (Gn, Êx, Lv, Nm, Dt, Js, Jz, Rt, 1Sm, 2Sm, 1Rs, 2Rs, 1Cr, 2Cr, Ed, Ne, Et, Jó, Sl, Pv, Ec, Ct, Is, Jr, Lm, Ez, Dn, Os, Jl, Am, Ob, Jn, Mq, Na, Hc, Sf, Ag, Zc, Ml, Mt, Mc, Lc, Jo, At, Rm, 1Co, 2Co, Gl, Ef, Fp, Cl, 1Ts, 2Ts, 1Tm, 2Tm, Tt, Fm, Hb, Tg, 1Pe, 2Pe, 1Jo, 2Jo, 3Jo, Jd, Ap) e o formato `Livro cap.vers` ou `cap.vers-vers`.
-- `tm`: marque os temas que a nota realmente trata, pois a aba Estudos monta as páginas de tema a partir deles. Ids disponíveis: deus, trindade, cristo, tipologia (Cristo no Antigo Testamento), espirito, criacao, escritura, pecado, graca, livre-arbitrio, arrependimento, justificacao, santificacao, perseveranca, casamento, divorcio, filhos, sexualidade, anjos, seres-celestiais, demonios, oracao, sofrimento, ansiedade, perdao, dinheiro, trabalho, igreja, batismo, ceia, adoracao, morte, volta, ressurreicao, juizo.
+- `tm`: marque os temas que a nota realmente trata, pois a aba Estudos monta as páginas de tema a partir deles. Ids disponíveis: deus, trindade, cristo, espirito, criacao, escritura, pecado, graca, livre-arbitrio, arrependimento, justificacao, santificacao, perseveranca, casamento, divorcio, filhos, sexualidade, anjos, seres-celestiais, demonios, oracao, sofrimento, ansiedade, perdao, dinheiro, trabalho, igreja, batismo, ceia, adoracao, morte, volta, ressurreicao, juizo.
 - Mantenha as notas em ordem de capítulo e versículo dentro do arquivo.
 
 ## Tarefa A: aprofundar as notas que já existem
@@ -81,7 +83,7 @@ Arquivo: `notes-apocalipse.js`, com **90 a 110 notas**, de modo que **todo capí
 
 Arquivo: `notes-genesis.js`. Hoje tem 80 notas. Meta: **180 a 200 notas**, com **pelo menos 3 em cada um dos 50 capítulos** e muitas mais nos capítulos 1 a 3, 6 a 9, 12, 15, 22, 28, 32, 37 e 49 a 50. Mantenha o `r` das notas que já existem e aprofunde as que ainda estiverem curtas.
 
-1. **Cristo em Gênesis.** Em toda passagem que o Novo Testamento liga a Cristo ou que prepara o caminho para ele, escreva a ligação com cuidado e marque `tm:['tipologia', ...]`. Sempre que puder, mostre o arco completo **Gênesis → Evangelhos → Apocalipse** e ponha as três pontas em `x`. Exemplos que precisam estar lá:
+1. **Cristo em Gênesis.** Em toda passagem que o Novo Testamento liga a Cristo ou que prepara o caminho para ele, escreva a ligação com cuidado dentro da própria nota (em `e` e em `s`). Sempre que puder, mostre o arco completo **Gênesis → Evangelhos → Apocalipse** e ponha as três pontas em `x`. Exemplos que precisam estar lá:
    - Gn 3.17-18, os espinhos da maldição → a coroa de espinhos (Mt 27.29; Jo 19.2-5) → "nunca mais haverá maldição" (Ap 22.3); com Gl 3.13. Faça desta uma nota especialmente bem escrita, com o hebraico de "espinhos" (קוֹץ, qôts) e o grego de "coroa de espinhos" em `w`.
    - Gn 1.1-3 → Jo 1.1-5 e 2Co 4.6 → Ap 21.23 e 22.5 (luz, Verbo, nova criação).
    - Gn 2.2-3, o descanso → Mt 11.28 e Hb 4.9-10.
@@ -118,7 +120,7 @@ Arquivos já criados, vazios e ligados ao app. Comece pelos que vêm logo depois
 - Antigo Testamento: `notes-jo-livro.js` (Jó, ~30), `notes-exodo.js` (~50), `notes-levitico.js` (~25), `notes-numeros.js` (~25), `notes-deuteronomio.js` (~30), `notes-josue.js` (~20), `notes-juizes.js` (~20), `notes-1samuel.js` (~25), `notes-isaias.js` (~50), `notes-daniel.js` (~30), `notes-jonas.js` (~10).
 - Novo Testamento: `notes-1tessalonicenses.js` (~15), `notes-1timoteo.js` (~20), `notes-2timoteo.js` (~15), `notes-1pedro.js` (~20), `notes-2pedro.js` (~12), `notes-1joao.js` (~20), `notes-judas.js` (~6).
 
-Priorize o que o povo mais pergunta: por que Deus endureceu o coração de faraó, as leis do Levítico (o que vale hoje: lei moral, cerimonial e civil, CFW 19), a conquista de Canaã e o juízo sobre os cananeus, Jefté, o sofrimento de Jó, o Servo sofredor (Is 53), as 70 semanas de Daniel (com `v`), Jonas e o peixe, mulheres no ministério (1Tm 2, com respeito às posições), inspiração da Escritura (2Tm 3.16), Cristo pregando aos espíritos (1Pe 3.19), anjos que pecaram (2Pe 2.4; Jd 6), certeza da salvação (1Jo 5.13). Marque `tipologia` sempre que a passagem apontar para Cristo (o êxodo, a Páscoa, o maná, a rocha, a serpente de bronze, o tabernáculo, o Dia da Expiação, o profeta como Moisés).
+Priorize o que o povo mais pergunta: por que Deus endureceu o coração de faraó, as leis do Levítico (o que vale hoje: lei moral, cerimonial e civil, CFW 19), a conquista de Canaã e o juízo sobre os cananeus, Jefté, o sofrimento de Jó, o Servo sofredor (Is 53), as 70 semanas de Daniel (com `v`), Jonas e o peixe, mulheres no ministério (1Tm 2, com respeito às posições), inspiração da Escritura (2Tm 3.16), Cristo pregando aos espíritos (1Pe 3.19), anjos que pecaram (2Pe 2.4; Jd 6), certeza da salvação (1Jo 5.13). Mostre a ligação com Cristo sempre que a passagem apontar para ele (o êxodo, a Páscoa, o maná, a rocha, a serpente de bronze, o tabernáculo, o Dia da Expiação, o profeta como Moisés).
 
 ## Como dividir em sessões do Claude Code
 
