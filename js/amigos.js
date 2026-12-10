@@ -165,7 +165,7 @@
   /* ---------- adicionar amigo: busca, QR Code e convite ---------- */
   G.openAddFriend = () => {
     if (needLogin()) return;
-    const el = $('#qsheet'); let results = null, q = '', loading = false;
+    const el = $('#qsheet'); let results = null, q = '', loading = false, picked = [];
     const status = { amigo: ['Amigos ✓', 'disabled'], enviado: ['Pedido enviado', 'disabled'], recebido: ['Aceitar', 'data-accept'], nenhum: ['Adicionar', 'data-req'] };
     const list = () => {
       if (loading) return '<p class="muted small pad">Buscando…</p>';
@@ -179,6 +179,8 @@
       h += '<label class="search-box"><input class="inp" id="af-q" placeholder="Nome, @usuário ou código" autocomplete="off" autocapitalize="off" value="' + esc(q) + '"></label><div id="af-res">' + list() + '</div>';
       h += '<div class="qr-card"><div class="qr-box" id="af-qr"></div><div class="grow"><b>Meu QR Code</b><p class="muted small">Seu amigo aponta a câmera do celular e vocês viram amigos na hora.</p>' + (p.username ? '<p class="qr-user">@' + esc(p.username) + '</p>' : '<button class="link small" data-username>Escolher @usuário</button>') + '</div></div>';
       h += '<div class="row gap top"><button class="btn grow" data-scan>' + G.ico('camera', 'sm') + ' Ler QR Code</button><button class="btn ghost grow" data-invite>' + G.ico('share', 'sm') + ' Enviar convite</button></div>';
+      h += '<button class="btn ghost wide top" data-agenda>' + G.ico('contacts', 'sm') + (pickerOK() ? ' Convidar da agenda pelo WhatsApp' : ' Convidar pelo WhatsApp') + '</button>';
+      if (picked.length) h += '<div class="picked top">' + picked.map((c, i) => '<article class="friend sm"><div class="grow"><b>' + esc(c.name) + '</b><p class="small muted">' + esc(c.tel || 'sem telefone') + '</p></div>' + (c.num ? '<button class="btn sm" data-wa="' + i + '">' + (c.sent ? 'Enviado ✓' : 'Enviar') + '</button>' : '') + '</article>').join('') + '</div>';
       h += '</div>'; el.innerHTML = h; drawQR($('#af-qr'));
     };
     const search = G.debounce(async () => {
@@ -194,6 +196,17 @@
       if (t.hasAttribute('data-username')) return G.openUsername(() => G.openAddFriend());
       if (t.hasAttribute('data-scan')) return G.scanQR();
       if (t.hasAttribute('data-invite')) return shareInvite();
+      if (t.hasAttribute('data-agenda')) {
+        if (!pickerOK()) return openWA('');
+        try {
+          const cs = await navigator.contacts.select(['name', 'tel'], { multiple: true });
+          picked = (cs || []).map((c) => { const tel = (c.tel || [])[0] || ''; return { name: (c.name || [])[0] || tel || 'Contato', tel, num: waNumber(tel) }; });
+          if (picked.length === 1 && picked[0].num) { openWA(picked[0].num); picked[0].sent = true; }
+          draw();
+        } catch (er) { /* a pessoa fechou a agenda */ }
+        return;
+      }
+      if (t.dataset.wa !== undefined) { const c = picked[+t.dataset.wa]; if (c && c.num) { openWA(c.num); c.sent = true; draw(); } return; }
       try {
         if (t.dataset.req) { t.disabled = true; const r = await cloud.request(t.dataset.req); if (!r.ok) { G.toast(r.erro); t.disabled = false; return; } const u = results.find((x) => x.id === t.dataset.req); if (u) u.status = r.status === 'amigos' ? 'amigo' : 'enviado'; if (r.status === 'amigos') { await cloud.refresh(); G.toast('Agora você e ' + (r.nome || '') + ' são amigos'); } else G.toast('Pedido enviado para ' + (r.nome || '')); }
         else if (t.dataset.accept) { t.disabled = true; await cloud.respond(t.dataset.accept, true); const u = results.find((x) => x.id === t.dataset.accept); if (u) u.status = 'amigo'; await cloud.refresh(); G.toast('Agora vocês são amigos'); }
@@ -203,6 +216,19 @@
     G.openSheetEl(el);
     setTimeout(() => { const i = $('#af-q', el); if (i && !('ontouchstart' in window)) i.focus(); }, 200);
   };
+  /* ---------- convite pela agenda do celular (Android/Chrome) e WhatsApp ---------- */
+  const pickerOK = () => 'contacts' in navigator && navigator.contacts && typeof navigator.contacts.select === 'function';
+  const waNumber = (tel) => {
+    let d = String(tel || '').trim(); const intl = /^(\+|00)/.test(d); d = d.replace(/\D/g, '');
+    if (!d) return '';
+    if (intl) return d.replace(/^00/, '');
+    d = d.replace(/^0+/, '');
+    if (d.length === 10 || d.length === 11) return '55' + d; /* número brasileiro com DDD */
+    if ((d.length === 12 || d.length === 13) && d.startsWith('55')) return d;
+    return d.length >= 10 ? d : '';
+  };
+  const inviteText = () => 'Vamos estudar a Bíblia juntos na Bíblia Graphé? Toque para virar meu amigo lá: ' + cloud.inviteLink();
+  const openWA = (num) => { window.open('https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(inviteText()), '_blank', 'noopener'); };
   const shareInvite = async () => {
     const link = cloud.inviteLink(); const txt = 'Vamos estudar a Bíblia juntos na Bíblia Graphé? Toque para virar meu amigo lá: ' + link;
     if (navigator.share) { try { await navigator.share({ title: 'Convite · Bíblia Graphé', text: txt }); } catch (e) {} }

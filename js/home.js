@@ -138,6 +138,8 @@
     const el = $('#view-inicio'); const s = G.stats(); const nm = firstName();
     let h = '<header class="home-head"><div><h1>' + greet() + (nm ? ', ' + esc(nm) : '') + '</h1><p class="muted">' + esc(dateLine()) + '</p></div>';
     h += '<button class="avatar-btn" data-go-tab="eu" aria-label="Você">' + G.avatarHTML(nm || 'G', G.myAvatar()) + '</button></header>';
+    /* convite para ativar as notificações: some de vez quando a pessoa ativa */
+    if (G.pushCanAsk()) h += '<section class="card notif-card"><span class="notif-ico">' + G.ico('bell') + '</span><div class="grow"><b>Receba o versículo do dia</b><p class="muted small">Ative as notificações e receba um versículo toda manhã.</p></div><button class="btn sm" data-push-on>Ativar</button></section>';
     /* mensagens e pedidos de amizade novos */
     if (G.cloud && G.cloud.user && G.inboxSummary) { const ib = G.inboxSummary(); if (ib) h += ib; }
     /* versículo do dia */
@@ -174,7 +176,6 @@
       h += '<section class="card row-card" data-account><div><div class="eyebrow">Estude com amigos</div><b class="serif">Entre ou crie sua conta</b><p class="muted small">Seus grifos ficam no aparelho; a conta liga você aos amigos.</p></div><span class="chev">›</span></section>';
     }
     /* notificações */
-    if (!G.cloud.pushOn() && !U.pushDismissed) h += '<section class="card notif-card"><div><div class="eyebrow">Notificações</div><b class="serif">Receba o versículo do dia</b><p class="muted small">E um lembrete da leitura do seu plano.</p></div><div class="row gap"><button class="btn sm" data-push-on>Ativar</button><button class="btn sm ghost" data-push-no>Agora não</button></div></section>';
     /* medalhas */
     const got = G.MEDALS.filter((m) => U.medals[m.id]);
     h += '<section class="card" data-go-tab="eu"><div class="row between"><div class="eyebrow">Medalhas</div><span class="muted small">' + got.length + ' de ' + G.MEDALS.length + ' ›</span></div><div class="medal-row">' + (got.length ? got.slice(-6).reverse().map((m) => G.medalSVG(m, false, 46)).join('') : '<p class="small muted">Leia, grife e compartilhe para ganhar medalhas.</p>') + '</div></section>';
@@ -193,8 +194,7 @@
       else if (t.dataset.study) { const [b, c, v] = t.dataset.study.split('.').map(Number); G.go(b, c, v, true); }
       else if (t.hasAttribute('data-friends')) G.openFriends();
       else if (t.hasAttribute('data-account')) G.openAccount();
-      else if (t.hasAttribute('data-push-on')) G.openNotifSettings(true);
-      else if (t.hasAttribute('data-push-no')) { U.pushDismissed = 1; G.saveUser(); G.renderHome(); }
+      else if (t.hasAttribute('data-push-on')) G.quickPush(t);
     });
   });
 
@@ -369,7 +369,7 @@
       else h += '<p class="small"><b>Para instalar:</b> no iPhone, toque em Compartilhar e em “Adicionar à Tela de Início”. No Android, menu ⋮ do navegador → “Instalar app”. No PC, ícone de instalar na barra de endereço.</p>';
       h += '<button class="btn ghost sm" data-shareapp>Enviar o app para um amigo</button></div>';
       h += '<h3 class="sec-title">Backup</h3><div class="card"><p class="small">Grifos, anotações, favoritos e planos ficam neste aparelho. Exporte um backup para não perder nada ao trocar de celular.</p><div class="row gap"><button class="btn ghost" data-export>Exportar backup</button><label class="btn ghost">Importar<input type="file" accept="application/json,.json" id="imp" hidden></label></div></div>';
-      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.4</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
+      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.5</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
       if (c.user) h += '<button class="btn ghost" data-logout>Sair da conta</button>';
     }
     el.innerHTML = h;
@@ -388,7 +388,7 @@
     h += '<p><b>Desenvolvimento.</b> Criada e desenvolvida por <b>Gabriel Landim</b>.</p>';
     h += '<p><b>Suporte e sugestões.</b> Encontrou um erro ou tem uma ideia? Escreva para <a href="mailto:bibliagraphe@gmail.com">bibliagraphe@gmail.com</a>.</p>';
     h += '<h4>Créditos</h4><p class="small">' + Object.values(G.TR).map((t) => esc(t.credit)).join('<br>') + '<br>Referências cruzadas: OpenBible.info (CC BY). Gravuras: domínio público, com créditos em cada imagem. Fontes: Bitter, Inter e Cardo (SIL OFL).</p>';
-    h += '<p class="muted small">Versão 1.4 · Gratuita, sem anúncios.</p></div>';
+    h += '<p class="muted small">Versão 1.5 · Gratuita, sem anúncios.</p></div>';
     el.innerHTML = h; el.scrollTop = 0;
     el.onclick = (e) => { if (e.target.closest('[data-close]')) G.popLayer(); };
     if (!el.classList.contains('open')) G.openSheetEl(el);
@@ -446,7 +446,39 @@
     });
   });
 
+  /* ---------- convite para ativar as notificações ---------- */
+  const permDenied = () => { try { return Notification.permission === 'denied'; } catch (e) { return false; } };
+  G.pushCanAsk = () => !G.cloud.pushOn() && G.cloud.pushSupported() && !permDenied();
+  G.quickPush = async (btn) => {
+    if (btn) { btn.disabled = true; btn.textContent = 'Ativando…'; }
+    try {
+      await G.cloud.enablePush();
+      G.toast('Pronto! O versículo do dia chega às ' + G.settings.push.hour + 'h. Mude o horário no Perfil.', 3800);
+    } catch (e) { G.toast(e.message || 'Não foi possível ativar', 4200); }
+    const fp = $('#notif-float'); if (fp) fp.remove();
+    G.refreshViews();
+  };
+  /* aviso flutuante: aparece uma única vez, na primeira abertura */
+  const firstPrompt = () => {
+    if (G.settings.notifPrompted || G.cloud.pushOn() || permDenied()) return;
+    const ios = G.cloud.isIOS() && !G.cloud.isStandalone();
+    if (!G.cloud.pushSupported() && !ios) return;
+    if (G.layers && G.layers.length) return setTimeout(firstPrompt, 4000);
+    G.settings.notifPrompted = 1; G.saveSettings();
+    const el = document.createElement('div'); el.id = 'notif-float'; el.className = 'notif-float';
+    el.innerHTML = '<span class="notif-ico">' + G.ico('bell') + '</span><div class="grow"><b>Receba o versículo do dia</b>'
+      + (ios ? '<p class="small">No iPhone, instale o app primeiro: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>. Depois abra pelo ícone e ative as notificações.</p><div class="row gap"><button class="btn sm ghost" data-nf-x>Entendi</button></div>'
+        : '<p class="small">Ative as notificações e receba um versículo toda manhã.</p><div class="row gap"><button class="btn sm" data-nf-on>Ativar</button><button class="btn sm ghost" data-nf-x>Agora não</button></div>')
+      + '</div>';
+    document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-nf-on]')) G.quickPush(e.target.closest('[data-nf-on]'));
+      else if (e.target.closest('[data-nf-x]')) { el.classList.remove('in'); setTimeout(() => el.remove(), 250); }
+    });
+  };
+  const waitBoot = setInterval(() => { if (!G._booted) return; clearInterval(waitBoot); setTimeout(firstPrompt, 1800); }, 300);
+
   G.refreshViews = () => { if (G.tab === 'inicio') G.renderHome(); if (G.tab === 'eu') G.renderMe(); };
   G.onCloudChange = () => { G.checkMedals(); G.refreshViews(); };
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { G.touchDay(); if (G.tab === 'inicio') G.renderHome(); G.cloud.syncProfile && G.cloud.user && G.cloud.syncProfile(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { G.touchDay(); G.cloud.pingPresence && G.cloud.pingPresence(); if (G.tab === 'inicio') G.renderHome(); G.cloud.syncProfile && G.cloud.user && G.cloud.syncProfile(); } });
 })();

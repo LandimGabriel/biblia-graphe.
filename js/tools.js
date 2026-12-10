@@ -60,8 +60,12 @@
     const el = $('#qsheet'); const s = G.settings;
     const mb = (t) => (t.est / 1048576 * 0.4).toFixed(1).replace('.', ',');
     let h = '<div class="grab"></div><div class="sheet-head"><h3>Tradução</h3><button class="icon-btn" data-close>✕</button></div><div class="sheet-body">';
-    Object.values(G.TR).forEach((t) => {
-      h += '<button class="opt' + (s.tr === t.id ? ' on' : '') + '" data-tr="' + t.id + '"><b>' + esc(t.name) + ' <span class="tr-tag">' + t.short + '</span></b><span>' + esc(t.desc) + '</span>' + (G.bibles[t.id] ? '' : '<em class="muted small">Toque para baixar (cerca de ' + mb(t) + ' MB)</em>') + '</button>';
+    G.trByLang().forEach(([l, nome, list]) => {
+      h += '<h5 class="cat lang-cat">' + esc(nome) + '</h5>';
+      if (l === 'en') h += '<p class="muted small lang-note">Em outro idioma, só o texto bíblico muda. Grifos, anotações e favoritos continuam nos mesmos versículos, e os estudos e o menu ficam em português.</p>';
+      list.forEach((t) => {
+        h += '<button class="opt' + (s.tr === t.id ? ' on' : '') + '" data-tr="' + t.id + '"><b>' + esc(t.name) + ' <span class="tr-tag">' + t.short + '</span></b><span>' + esc(t.desc) + '</span>' + (G.bibles[t.id] ? '' : '<em class="muted small">Toque para baixar (cerca de ' + mb(t) + ' MB)</em>') + '</button>';
+      });
     });
     h += '<h4 style="margin:18px 0 6px">Leitura em paralelo</h4><p class="muted small" style="margin:0 0 8px">Mostra uma segunda tradução abaixo de cada versículo.</p><div class="chips par-row"><button class="chip' + (!s.parallel ? ' on' : '') + '" data-par="">Desligada</button>';
     Object.values(G.TR).forEach((t) => { if (t.id !== s.tr) h += '<button class="chip' + (s.parallel && G.other(s.tr) === t.id ? ' on' : '') + '" data-par="' + t.id + '">' + t.short + '</button>'; });
@@ -213,8 +217,9 @@
 
   /* ================= áudio (voz do aparelho) ================= */
   G.audio = { playing: false, paused: false, v: 1 };
-  const pickVoice = () => {
+  const pickVoice = (lg = 'pt') => {
     const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    if (lg !== 'pt') return vs.find((x) => new RegExp('^' + lg, 'i').test(x.lang) && /google|natural/i.test(x.name)) || vs.find((x) => new RegExp('^' + lg, 'i').test(x.lang)) || null;
     return vs.find((x) => /pt[-_]BR/i.test(x.lang) && /google|natural|luciana|francisca|thalita/i.test(x.name)) || vs.find((x) => /pt[-_]BR/i.test(x.lang)) || vs.find((x) => /^pt/i.test(x.lang)) || null;
   };
   const speakVerse = () => {
@@ -228,7 +233,7 @@
     $$('.v.speaking').forEach((x) => x.classList.remove('speaking'));
     const ve = $('#v' + A.v); if (ve) { ve.classList.add('speaking'); ve.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     const txt = (A.v === 1 ? G.BOOKS[G.pos.b].name + ', capítulo ' + G.pos.c + '. ' : '') + G.verseText(G.settings.tr, G.pos.b, G.pos.c, A.v);
-    const u = new SpeechSynthesisUtterance(txt); u.lang = 'pt-BR'; const voice = pickVoice(); if (voice) u.voice = voice; u.rate = G.settings.audioRate || 1;
+    const u = new SpeechSynthesisUtterance(txt); const lg = G.trLang(G.settings.tr); u.lang = { pt: 'pt-BR', en: 'en-US', es: 'es-ES', fr: 'fr-FR' }[lg] || 'pt-BR'; const voice = pickVoice(lg); if (voice) u.voice = voice; u.rate = G.settings.audioRate || 1;
     u.onend = () => { if (!A.playing || A.paused) return; A.v++; speakVerse(); };
     u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') { G.toast('A voz do aparelho falhou'); G.audioStop(); } };
     A.u = u; speechSynthesis.speak(u); renderPlayer();
@@ -266,7 +271,10 @@
       let h = '<div class="wl-inner"><img src="icons/icon-192.png" alt="" class="wl-logo" width="84" height="84"><div class="wl-brand"><span class="wm-pre">Bíblia</span>' + G.wordmarkSVG() + '</div><p class="wl-tag">BÍBLIA DE ESTUDO GRATUITA</p><p class="wl-sub">Bíblia de estudo reformada, gratuita.<br>Notas no original hebraico e grego, mapas, planos de leitura e muito mais.</p>';
       if (state === 'pick') {
         h += '<div class="wl-tr">';
-        Object.values(G.TR).forEach((t) => { h += '<button class="opt' + (pick === t.id ? ' on' : '') + '" data-pick="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span></button>'; });
+        G.trByLang().forEach(([l, nome, list]) => {
+          if (l !== 'pt') h += '<h5 class="cat lang-cat">' + esc(nome) + '</h5>';
+          list.forEach((t) => { h += '<button class="opt' + (pick === t.id ? ' on' : '') + '" data-pick="' + t.id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.desc) + '</span></button>'; });
+        });
         h += '</div><button class="btn big" data-go>Baixar e começar</button><p class="muted small">O texto é baixado uma única vez e depois tudo funciona sem internet.</p>';
       } else if (state === 'dl') {
         h += '<div class="progress big"><i style="width:' + Math.round(pct * 100) + '%"></i></div><p class="muted small">Baixando a Bíblia… ' + Math.round(pct * 100) + '%</p>';
@@ -288,8 +296,9 @@
   };
 
   const startReading = () => {
-    const qs = new URLSearchParams(location.search); const q = qs.get('r'); const tab = qs.get('tab'); const inv = qs.get('convite'); const chat = qs.get('chat'); const am = qs.get('amigos');
-    if (q || tab || inv || chat || am) history.replaceState(null, '', location.pathname);
+    const qs = new URLSearchParams(location.search); const q = qs.get('r'); const tab = qs.get('tab'); const inv = qs.get('convite'); const chat = qs.get('chat'); const am = qs.get('amigos'); const tema = qs.get('tema');
+    if (q || tab || inv || chat || am || tema) history.replaceState(null, '', location.pathname);
+    if (tema && window.TEMAS && window.TEMAS.temas[tema] && G.openTema) setTimeout(() => { G.showTab('estudos'); G.openTema(tema); }, 450);
     if ((chat || am) && G.openSocialFromURL) setTimeout(() => G.openSocialFromURL(chat, am), 400);
     G.renderChapter(); G._booted = true;
     setTimeout(() => G.loadXrefs().catch(() => {}), 2500);
@@ -300,7 +309,7 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     G.applySettings(); G.touchDay();
-    if (G.cloud.available() && (G.cloud.hasSession() || G.cloud.pushOn())) G.cloud.init().then(() => { G.refreshViews(); G.cloud.updatePush(); }).catch(() => {});
+    if (G.cloud.available() && (G.cloud.hasSession() || G.cloud.pushOn())) G.cloud.init().then(async () => { G.refreshViews(); await G.cloud.updatePush(); G.cloud.pingPresence(); }).catch(() => {});
     const bw = $('#brand-wm'); if (bw) bw.innerHTML = '<span class="wm-pre">Bíblia</span>' + G.wordmarkSVG();
     $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) { if (b.dataset.tab === 'ler' && G.tab === 'ler') window.scrollTo({ top: 0, behavior: 'smooth' }); G.showTab(b.dataset.tab); if (b.dataset.tab === 'ler') G.renderChapter({ keepScroll: true }); } });
     $('#tb-book').addEventListener('click', G.openPicker);

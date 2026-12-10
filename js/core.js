@@ -161,7 +161,56 @@ G.TR = {
       'https://raw.githubusercontent.com/seven1m/open-bibles/master/por-onbv.usfx.xml',
     ],
   },
+  /* ---------- outros idiomas (1.5): domínio público ---------- */
+  kjv: {
+    id: 'kjv', short: 'KJV', name: 'King James Version', lang: 'en',
+    full: 'King James Version (1611/1769), domínio público',
+    desc: 'A clássica Bíblia inglesa da Reforma.',
+    credit: 'King James Version (1769), domínio público (fonte: midvash/bible-data).',
+    est: 6749364, type: 'json',
+    urls: [
+      'https://cdn.jsdelivr.net/gh/midvash/bible-data@9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en/kjv/kjv.json',
+      'https://raw.githubusercontent.com/midvash/bible-data/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en/kjv/kjv.json',
+    ],
+  },
+  web: {
+    id: 'web', short: 'WEB', name: 'World English Bible', lang: 'en',
+    full: 'World English Bible, domínio público',
+    desc: 'Inglês moderno, tradução fiel e fácil de ler.',
+    credit: 'World English Bible, domínio público (fonte: eBible.org via midvash/bible-data).',
+    est: 6649063, type: 'json',
+    urls: [
+      'https://cdn.jsdelivr.net/gh/midvash/bible-data@9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en/web/web.json',
+      'https://raw.githubusercontent.com/midvash/bible-data/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en/web/web.json',
+    ],
+  },
+  rv1909: {
+    id: 'rv1909', short: 'RV1909', name: 'Reina-Valera 1909', lang: 'es',
+    full: 'Reina-Valera 1909, domínio público',
+    desc: 'A Reina-Valera clássica, em espanhol.',
+    credit: 'Reina-Valera 1909, domínio público (fonte: eBible.org via projeto open-bibles).',
+    est: 11293720, type: 'usfx', fix: 'caps',
+    urls: [
+      'https://raw.githubusercontent.com/seven1m/open-bibles/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-rv1909.usfx.xml',
+      'https://cdn.jsdelivr.net/gh/seven1m/open-bibles@3c3298f0e12b14f279c3080851e07745d8403d0a/spa-rv1909.usfx.xml',
+    ],
+  },
+  lsg: {
+    id: 'lsg', short: 'LSG', name: 'Louis Segond 1910', lang: 'fr',
+    full: 'Louis Segond 1910, domínio público',
+    desc: 'A tradução francesa protestante mais conhecida.',
+    credit: 'Louis Segond (1910), domínio público (fonte: midvash/bible-data).',
+    est: 6868218, type: 'json', fix: 'apos',
+    urls: [
+      'https://cdn.jsdelivr.net/gh/midvash/bible-data@9586bd8228a747962df1ee8692730422fb7eb2ec/versions/fr/lsg/lsg.json',
+      'https://raw.githubusercontent.com/midvash/bible-data/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/fr/lsg/lsg.json',
+    ],
+  },
 };
+/* idiomas das traduções (a interface e os estudos continuam em português) */
+G.LANGS = [['pt', 'Português'], ['en', 'English · Inglês'], ['es', 'Español · Espanhol'], ['fr', 'Français · Francês']];
+G.trLang = (id) => (G.TR[id] && G.TR[id].lang) || 'pt';
+G.trByLang = () => G.LANGS.map(([l, nome]) => [l, nome, Object.values(G.TR).filter((t) => (t.lang || 'pt') === l)]).filter((x) => x[2].length);
 /* tradução que acompanha a principal no modo paralelo */
 G.other = (tr) => { const p = G.settings && G.settings.tr2; return p && p !== tr && G.TR[p] ? p : (tr === 'livre' ? 'almeida' : 'livre'); };
 G.bibleKey = (id) => 'bible:' + ((G.TR[id] && G.TR[id].ver) || 'v1') + ':' + id;
@@ -254,6 +303,9 @@ G.loadBible = async (id, onProgress) => {
     const t = G.TR[id];
     const txt = await G.fetchText(t.urls, t.est, onProgress);
     data = t.type === 'usfx' ? G.parseUSFX(txt) : G.parseBibleJSON(txt);
+    if (t.fix === 'apos') data.forEach((bk) => bk.forEach((ch) => ch.forEach((v, i) => { ch[i] = v.replace(/''/g, '’'); })));
+    /* letra capitular da edição impressa: "EN el principio" → "En el principio" (só a 1ª palavra do capítulo) */
+    if (t.fix === 'caps') data.forEach((bk) => bk.forEach((ch) => { if (ch[0]) ch[0] = ch[0].replace(/(^|[^A-Za-zÀ-ÿ])([A-ZÁÉÍÓÚÑÜ])([A-ZÁÉÍÓÚÑÜ]+)(?![A-Za-zÀ-ÿ])/, (m, a, b, c) => a + b + c.toLowerCase()); }));
     const ok = data.filter((bk) => bk.length > 0).length;
     if (ok < 60) throw new Error('Texto incompleto (' + ok + ' livros)');
     if (t.orto) { /* ortografia atualizada (Almeida 1911) */
@@ -386,6 +438,8 @@ G.ICO = {
   more: 'M6 12h.01M12 12h.01M18 12h.01',
   study: 'M3 9l9-5 9 5-9 5-9-5zM7 11.5V16c3 2 7 2 10 0v-4.5',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  bell: 'M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9zM10 20.5a2.2 2.2 0 0 0 4 0',
+  contacts: 'M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 8v6M22 11h-6',
 };
 G.ico = (name, cls) => '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (G.ICO[name] || '') + '"/></svg>';
 

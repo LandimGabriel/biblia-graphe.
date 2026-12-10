@@ -342,7 +342,12 @@ li.done .dl { color: var(--muted); }
 .flame { color: #D4793A; display: inline-flex; }
 .enc-card { background: var(--accent-soft); border-radius: var(--r); padding: 14px 16px; margin-bottom: 12px; }
 .enc-card p { margin: 0 0 6px; font-size: 14.5px; }
-.notif-card { display: flex; flex-direction: column; gap: 10px; }
+.notif-card { display: flex; align-items: center; gap: 12px; }
+.notif-card .grow b { display: block; } .notif-card p { margin: 2px 0 0; text-wrap: pretty; }
+.notif-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.notif-float { position: fixed; left: 12px; right: 12px; bottom: calc(var(--tab-h) + var(--safe-b) + 12px); z-index: 35; display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0,0,0,.18); transform: translateY(20px); opacity: 0; transition: transform .25s ease, opacity .25s ease; max-width: 520px; margin: 0 auto; }
+.notif-float.in { transform: none; opacity: 1; }
+.notif-float b { display: block; } .notif-float p { margin: 3px 0 10px; text-wrap: pretty; }
 .medal-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .medal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px 6px; margin-top: 12px; }
 .medal-cell { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font-size: 11px; line-height: 1.25; }
@@ -627,3 +632,21 @@ h1, h2, h3, h4, .tema-card b, .note h3, .sheet-head h2, .vs-ref, .eyebrow { text
 .streak .ico, .chat-head .ico.fill { width: 18px; height: 18px; }
 .sh-pane .bg-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; } .sh-pane .bg-row::-webkit-scrollbar { display: none; }
 .sh-pane .bg-sw { flex: none; }
+
+/* ===== 1.5: estudos lidos, compartilhar estudo, pregadores ===== */
+.note-list button .nt { flex: 1; min-width: 0; }
+.note-list button.seen { color: var(--muted); }
+.note-list button.seen .nr { opacity: .7; }
+.seen-ico { color: var(--accent); flex: none; margin-top: 3px; stroke-width: 2.4; }
+.tema-lidas { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; color: var(--muted); }
+.tema-lidas .seen-ico { margin-top: 0; }
+.tema-card.done { background: var(--surface-2); }
+.tema-card.done b { color: var(--muted); }
+.share-study { margin-top: 16px; display: inline-flex; align-items: center; gap: 7px; }
+.sheet-body.tema .share-study { width: 100%; justify-content: center; margin-top: 20px; }
+blockquote.preacher { margin: 6px 0 0; padding: 12px 14px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 12px 12px 0; }
+blockquote.preacher p { margin: 0 0 6px; font-family: var(--serif); font-style: italic; }
+blockquote.preacher footer { font: 12.5px var(--sans); color: var(--muted); }
+.lang-note { margin: -2px 0 8px; } .wl-tr .lang-cat { margin-top: 14px; }
+.btn.wide { display: flex; width: 100%; justify-content: center; align-items: center; gap: 7px; } .picked .friend { border-top: 1px solid var(--line); padding-top: 10px; }
+.btn.wide.top, .picked.top { margin-top: 12px; }

@@ -246,6 +246,7 @@
       n.v.forEach(([label, text]) => { h += '<details class="interp"><summary>' + esc(label) + '</summary><div class="prose">' + G.rich(text) + '</div></details>'; });
       h += '</div>';
     }
+    if (Array.isArray(n.q) && n.q.length === 3) h += '<h4>Na voz dos pregadores</h4><blockquote class="preacher"><p>' + G.inline(n.q[1]) + '</p><footer><b>' + esc(n.q[0]) + '</b> · ' + esc(n.q[2]) + '</footer></blockquote>';
     if (n.cf) h += '<h4>Nas confissões</h4><div class="prose small">' + G.rich(n.cf) + '</div>';
     if (n.x) {
       const refs = G.parseRefs(n.x);

@@ -177,7 +177,7 @@
     Object.values(G.TR).forEach((t) => {
       if (t.id === cur) return;
       if (G.bibles[t.id]) { const tx = G.verseText(t.id, b, c, v); rows.push('<p><span class="tr-tag">' + t.short + '</span> ' + (tx ? esc(tx) : '<span class="muted">(versículo ausente nesta tradução)</span>') + '</p>'); }
-      else missing.push(t);
+      else if ((t.lang || 'pt') === 'pt' || t.lang === G.trLang(cur)) missing.push(t);
     });
     extra += '<section class="vs-sec cmp"><h4>Comparar traduções</h4>' + rows.join('');
     if (missing.length) extra += '<p class="muted small">' + (rows.length ? 'Baixe outras' : 'Baixe outras traduções') + ' para comparar:</p><div class="chips">' + missing.map((t) => '<button class="chip" data-dltr="' + t.id + '">+ ' + esc(t.short) + ' · ' + esc(t.name) + '</button>').join('') + '</div>';

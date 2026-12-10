@@ -166,6 +166,17 @@
     if (!cloud.pushOn() || !cloud.pushSupported()) return;
     try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await saveSub(sub); } catch (e) {}
   };
+  /* presença: avisa o servidor que o app foi aberto hoje (base do aviso de ausência) */
+  cloud.pingPresence = async () => {
+    if (!cloud.pushOn() || !cloud.pushSupported()) return;
+    const d = new Date(); const today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    if (G.settings.pingDay === today) return;
+    try {
+      const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (!sub) return;
+      await cloud.init(); const { error } = await cloud.client.rpc('push_ping', { p_endpoint: sub.endpoint });
+      if (!error) { G.settings.pingDay = today; G.saveSettings(); }
+    } catch (e) {}
+  };
   cloud.disablePush = async () => {
     try {
       const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription();

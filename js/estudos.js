@@ -26,7 +26,10 @@
     return out;
   };
   const fig = (g) => '<figure class="engr"><img src="' + esc(g.arquivo) + '" alt="' + esc(g.titulo || '') + '" loading="lazy" decoding="async" data-engr="' + esc(g.arquivo) + '"><figcaption><b>' + esc(g.titulo || '') + '</b> · ' + esc(g.ref) + (g.artista ? ' · ' + esc(g.artista) : '') + (g.ano ? ', ' + esc(g.ano) : '') + '</figcaption></figure>';
-  const noteBtn = (n) => '<li><button data-open="' + n._b + '.' + n._c + '.' + n._v1 + '"><span class="nr">' + esc(G.refLabel(n._b, n._c, n._v1, n._v2)) + '</span>' + esc(n.t) + '</button></li>';
+  const seen = (n) => !!(G.user.seenNotes && G.user.seenNotes[n._id]);
+  const CHECK = '<svg class="ico xs seen-ico" viewBox="0 0 24 24" aria-label="lido"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const noteBtn = (n) => '<li><button data-open="' + n._b + '.' + n._c + '.' + n._v1 + '"' + (seen(n) ? ' class="seen"' : '') + '><span class="nr">' + esc(G.refLabel(n._b, n._c, n._v1, n._v2)) + '</span><span class="nt">' + esc(n.t) + '</span>' + (seen(n) ? CHECK : '') + '</button></li>';
+  const readCount = (list) => list.filter(seen).length;
 
   /* ---------- aba Estudos ---------- */
   G.renderStudies = () => {
@@ -36,7 +39,7 @@
     h += '<h3 class="sec-title">Estudos por tema</h3>';
     T.grupos.forEach((gr) => {
       h += '<h5 class="cat">' + esc(gr.nome) + '</h5><div class="tema-grid">';
-      gr.temas.forEach((id) => { const t = T.temas[id]; if (!t) return; const n = G.temaNotes(id).length; h += '<button class="tema-card" data-tema="' + id + '"><b>' + esc(t.nome) + '</b><span class="muted small">' + (t.sub ? esc(t.sub) : '') + '</span><span class="tema-n">' + (t.texto ? 'Estudo' : '') + (n ? ' · ' + n + (n > 1 ? ' notas' : ' nota') : '') + '</span></button>'; });
+      gr.temas.forEach((id) => { const t = T.temas[id]; if (!t) return; const nl = G.temaNotes(id); const n = nl.length; const lid = readCount(nl); const all = n && lid === n; h += '<button class="tema-card' + (all ? ' done' : '') + '" data-tema="' + id + '"><b>' + esc(t.nome) + '</b><span class="muted small">' + (t.sub ? esc(t.sub) : '') + '</span><span class="tema-n">' + (t.texto ? 'Estudo' : '') + (n ? ' · ' + n + (n > 1 ? ' notas' : ' nota') : '') + (lid ? '<span class="tema-lidas">' + CHECK + (all ? 'todas lidas' : lid + ' lida' + (lid > 1 ? 's' : '')) + '</span>' : '') + '</span></button>'; });
       h += '</div>';
     });
     h += '<button class="card row-card wide-btn trad-card" data-tradicoes><div><div class="eyebrow">Tradições e controvérsias</div><b class="serif">Como cada igreja entende</b><p class="muted small">Presbiterianos, batistas, Assembleia de Deus e outras, e onde a Reforma diverge de católicos e ortodoxos, com a resposta bíblica.</p></div><span class="chev">›</span></button>';
@@ -46,7 +49,8 @@
     h += '<h3 class="sec-title">Notas por livro</h3>';
     Object.keys(G.NOTES).map(Number).sort((a, b) => a - b).forEach((b) => {
       const list = G.NOTES[b] || []; if (!list.length) return;
-      h += '<details class="card study-book"><summary><div><b>' + esc(G.BOOKS[b].name) + '</b><span class="muted small">' + list.length + ' notas</span></div></summary><ul class="note-list">';
+      const lb = readCount(list);
+      h += '<details class="card study-book"><summary><div><b>' + esc(G.BOOKS[b].name) + '</b><span class="muted small">' + list.length + ' notas' + (lb ? ' · ' + lb + (lb > 1 ? ' lidas' : ' lida') : '') + '</span></div></summary><ul class="note-list">';
       list.slice().sort((x, y) => x._c - y._c || x._v1 - y._v1).forEach((n) => { h += noteBtn(n); });
       h += '</ul></details>';
     });
@@ -96,7 +100,8 @@
     }
     if (t.trad && TR() && TR().temas[t.trad]) h += '<button class="card row-card wide-btn" data-trad="' + t.trad + '"><div><div class="eyebrow">Tradições</div><b>Como cada igreja entende ' + esc(TR().temas[t.trad].nome) + '</b></div><span class="chev">›</span></button>';
     const ns = G.temaNotes(id);
-    if (ns.length) { h += '<h4>Notas de estudo sobre o tema (' + ns.length + ')</h4><ul class="note-list">' + ns.map(noteBtn).join('') + '</ul>'; }
+    if (ns.length) { const lt = readCount(ns); h += '<h4>Notas de estudo sobre o tema (' + ns.length + ')' + (lt ? '<span class="muted small"> · ' + (lt === ns.length ? 'todas lidas' : lt + (lt > 1 ? ' lidas' : ' lida')) + '</span>' : '') + '</h4><ul class="note-list">' + ns.map(noteBtn).join('') + '</ul>'; }
+    h += '<button class="btn ghost share-study" data-share-tema="' + id + '">' + G.ico('share', 'sm') + ' Compartilhar este estudo</button>';
     const rel = []; T.grupos.forEach((g) => { if (g.temas.includes(id)) g.temas.forEach((x) => { if (x !== id) rel.push(x); }); });
     if (rel.length) h += '<h4>Outros temas</h4><div class="chips">' + rel.map((x) => '<button class="chip" data-tema="' + x + '">' + esc(T.temas[x].nome) + '</button>').join('') + '</div>';
     h += '</div>';
@@ -162,8 +167,35 @@
   G.noteHTML = (n) => {
     let h = baseNote(n); const ts = G.temasOfNote(n);
     if (ts.length) h = h.replace(/<\/article>$/, '<div class="note-temas"><span class="muted small">Temas:</span>' + ts.map((id) => '<button class="chip sm" data-tema="' + id + '">' + esc(TM().temas[id].nome) + '</button>').join('') + '</div></article>');
+    h = h.replace(/<\/article>$/, '<button class="btn ghost sm share-study" data-share-note="' + n._b + ':' + esc(n.r) + '">' + G.ico('share', 'sm') + ' Compartilhar estudo</button></article>');
     return h;
   };
+  /* ---------- compartilhar um estudo (nota ou tema) com o link do app ---------- */
+  const plain = (txt) => String(txt || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1').replace(/\n{3,}/g, '\n\n').trim();
+  const appURL = () => location.origin + location.pathname.replace(/index\.html$/, '');
+  const sendText = async (title, text) => {
+    G.user.stats.shares = (G.user.stats.shares || 0) + 1; G.saveUser();
+    if (navigator.share) { try { await navigator.share({ title, text }); } catch (e) { /* cancelado */ } return; }
+    try { await navigator.clipboard.writeText(text); G.toast('Estudo e link copiados'); } catch (e) { G.toast('Não foi possível compartilhar'); }
+  };
+  G.shareNote = (n) => {
+    const ref = G.refLong(n._b, n._c, n._v1, n._v2);
+    const body = n.t + '\n' + ref + '\n\n' + plain(n.e) + (n.q ? '\n\n"' + n.q[1] + '" (' + n.q[0] + ')' : '')
+      + '\n\nLeia o estudo completo na Bíblia Graphé:\n' + G.verseURL(n._b, n._c, n._v1);
+    sendText(n.t, body);
+  };
+  G.shareTema = (id) => {
+    const t = TM().temas[id]; if (!t) return;
+    const body = t.nome + (t.sub ? '\n' + t.sub : '') + '\n\n' + plain(t.texto)
+      + '\n\nLeia o estudo completo e as passagens na Bíblia Graphé:\n' + appURL() + '?tema=' + id;
+    sendText(t.nome, body);
+  };
+  document.addEventListener('click', (e) => {
+    const sn = e.target.closest && e.target.closest('[data-share-note],[data-share-tema]'); if (!sn) return;
+    e.stopPropagation();
+    if (sn.dataset.shareTema) return G.shareTema(sn.dataset.shareTema);
+    const n = byKey[sn.dataset.shareNote]; if (n) G.shareNote(n);
+  }, true);
   document.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('#vsheet [data-tema], #vsheet [data-tradfull]'); if (!t) return;
     e.stopPropagation();
