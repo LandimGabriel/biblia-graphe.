@@ -268,7 +268,7 @@
   const showWelcome = () => {
     const el = $('#welcome'); let pick = G.settings.tr;
     const draw = (state, pct, err) => {
-      let h = '<div class="wl-inner"><img src="icons/icon-192.png" alt="" class="wl-logo" width="84" height="84"><div class="wl-brand"><span class="wm-pre">Bíblia</span>' + G.wordmarkSVG() + '</div><p class="wl-tag">BÍBLIA DE ESTUDO GRATUITA</p><p class="wl-sub">Bíblia de estudo reformada, gratuita.<br>Notas no original hebraico e grego, mapas, planos de leitura e muito mais.</p>';
+      let h = '<div class="wl-inner"><img src="icons/icon-192.png" alt="" class="wl-logo" width="84" height="84"><div class="wl-brand"><span class="wm-pre">Bíblia</span>' + G.wordmarkSVG() + '</div><p class="wl-tag">BÍBLIA DE ESTUDO GRATUITA</p><p class="wl-sub">Estude e medite nas Escrituras com facilidade.<br>Notas no original hebraico e grego, mapas, planos de leitura e muito mais.</p>';
       if (state === 'pick') {
         h += '<div class="wl-tr">';
         G.trByLang().forEach(([l, nome, list]) => {
@@ -283,7 +283,7 @@
       }
       h += '</div>'; el.innerHTML = h;
     };
-    draw('pick'); el.hidden = false;
+    draw('pick'); el.hidden = false; G._fresh = true;
     el.onclick = async (e) => {
       const p = e.target.closest('[data-pick]'); if (p) { pick = p.dataset.pick; draw('pick'); return; }
       if (!e.target.closest('[data-go]')) return;

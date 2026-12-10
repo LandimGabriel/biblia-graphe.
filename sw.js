@@ -2,7 +2,7 @@
 const VERSION = 'graphe-v1.5.0';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
-  'js/core.js', 'js/reader.js', 'js/maps.js', 'js/tools.js', 'js/cloud.js', 'js/home.js', 'js/words.js', 'js/leitura.js', 'js/selecao.js', 'js/imagem.js', 'js/sync.js', 'js/amigos.js', 'js/estudos.js',
+  'js/core.js', 'js/reader.js', 'js/maps.js', 'js/tools.js', 'js/cloud.js', 'js/home.js', 'js/words.js', 'js/leitura.js', 'js/selecao.js', 'js/imagem.js', 'js/sync.js', 'js/amigos.js', 'js/estudos.js', 'js/tutorial.js',
   'data/config.js', 'data/brand.js', 'data/books.js', 'data/geo.js', 'data/plans.js', 'data/votd.js', 'data/palavras.js', 'data/gravuras.js', 'data/tradicoes.js', 'data/temas.js', 'data/fundos.js',
   'data/notes-genesis.js', 'data/notes-salmos.js', 'data/notes-mateus.js', 'data/notes-marcos.js', 'data/notes-lucas.js', 'data/notes-joao.js', 'data/notes-atos.js', 'data/notes-romanos.js',
   'data/notes-1corintios.js', 'data/notes-2corintios.js', 'data/notes-galatas.js', 'data/notes-efesios.js', 'data/notes-filipenses.js', 'data/notes-colossenses.js', 'data/notes-hebreus.js', 'data/notes-tiago.js', 'data/notes-apocalipse.js',

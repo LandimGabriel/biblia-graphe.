@@ -1,6 +1,6 @@
 # Bíblia Graphé
 
-Bíblia de estudo reformada, gratuita, com notas, mapas e o original grego e hebraico.
+Bíblia de estudo gratuita, com notas, mapas e o original grego e hebraico.
 
 App web (PWA) sem etapa de build: o Netlify publica a raiz do repositório.
 

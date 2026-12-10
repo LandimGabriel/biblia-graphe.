@@ -1,7 +1,7 @@
 {
   "name": "Bíblia Graphé",
   "short_name": "Bíblia Graphé",
-  "description": "Bíblia de estudo reformada e gratuita: original hebraico e grego, mapas e planos de leitura.",
+  "description": "Bíblia de estudo gratuita: original hebraico e grego, mapas e planos de leitura.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

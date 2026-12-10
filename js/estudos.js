@@ -141,7 +141,7 @@
   G.openTradicoes = () => {
     const T = TR(); const el = $('#isheet'); el.classList.remove('chat-mode');
     let h = '<div class="grab"></div><div class="sheet-head"><div><div class="eyebrow">Estudos</div><h2>Tradições e controvérsias</h2></div><button class="icon-btn" data-close>✕</button></div><div class="sheet-body">';
-    h += '<p class="muted small">A Bíblia Graphé segue a fé reformada, presbiteriana e batista. Aqui você vê, com respeito, como outras igrejas entendem cada tema, e onde a Reforma mostra pelas Escrituras por que discorda.</p>';
+    h += '<p class="muted small">A Bíblia Graphé quer ser fiel às Escrituras. Aqui você vê, com respeito, como cada igreja entende cada tema e o que a Bíblia diz onde elas divergem.</p>';
     (T.grupos || []).forEach((g) => {
       h += '<h3 class="sec-title">' + esc(g.nome) + '</h3><div class="list">';
       g.temas.forEach((id) => { const t = T.temas[id]; if (!t) return; h += '<button class="list-row" data-trad="' + id + '"><span class="grow"><b>' + esc(t.nome.charAt(0).toUpperCase() + t.nome.slice(1)) + '</b><span class="muted small block">' + esc(t.intro) + '</span></span>' + (t.contra ? '<span class="tag-x sm">controvérsia</span>' : '') + '<span class="chev">›</span></button>'; });

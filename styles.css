@@ -650,3 +650,18 @@ blockquote.preacher footer { font: 12.5px var(--sans); color: var(--muted); }
 .lang-note { margin: -2px 0 8px; } .wl-tr .lang-cat { margin-top: 14px; }
 .btn.wide { display: flex; width: 100%; justify-content: center; align-items: center; gap: 7px; } .picked .friend { border-top: 1px solid var(--line); padding-top: 10px; }
 .btn.wide.top, .picked.top { margin-top: 12px; }
+
+/* ===== 1.5: tutorial guiado ===== */
+.tour { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.tour-blk { position: fixed; pointer-events: auto; background: transparent; }
+.tour-hole { position: fixed; display: none; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(10, 12, 16, .62); outline: 2px solid var(--accent); outline-offset: 2px; transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease; pointer-events: none; }
+.tour.no-tap .tour-hole { pointer-events: auto; }
+.tour-bubble { position: fixed; left: 14px; right: 14px; max-width: 460px; margin: 0 auto; pointer-events: auto; background: var(--surface); color: var(--text); border-radius: 18px; padding: 16px 16px 12px; box-shadow: 0 18px 44px rgba(0, 0, 0, .3); transition: top .25s ease, opacity .2s ease; }
+.tour-bubble.mid { top: 50% !important; transform: translateY(-50%); }
+.tour:not(.moving):has(.tour-bubble.mid) .tour-blk[data-b="t"] { background: rgba(10, 12, 16, .62); }
+.tour.moving .tour-bubble, .tour.moving .tour-hole { opacity: 0; }
+.tour-n { font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.tour-t { display: block; font: 600 18px/1.25 var(--serif); color: var(--ink); }
+.tour-bubble p { margin: 6px 0 12px; line-height: 1.5; text-wrap: pretty; }
+.tour-btns { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+.tour-btns .link { margin-right: auto; color: var(--muted); }

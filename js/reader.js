@@ -242,7 +242,7 @@
     if (n.h) h += '<h4>Contexto histórico</h4><div class="prose">' + G.rich(n.h) + '</div>';
     if (n.s) h += '<h4>Simbologia</h4><div class="prose">' + G.rich(n.s) + '</div>';
     if (n.v && n.v.length) {
-      h += '<h4>' + (n.pb ? 'Visões reformadas: presbiteriana e batista' : 'Interpretações') + '</h4><div class="views">';
+      h += '<h4>' + (n.pb ? 'Visões presbiteriana e batista' : 'Interpretações') + '</h4><div class="views">';
       n.v.forEach(([label, text]) => { h += '<details class="interp"><summary>' + esc(label) + '</summary><div class="prose">' + G.rich(text) + '</div></details>'; });
       h += '</div>';
     }

@@ -369,7 +369,7 @@
       else h += '<p class="small"><b>Para instalar:</b> no iPhone, toque em Compartilhar e em “Adicionar à Tela de Início”. No Android, menu ⋮ do navegador → “Instalar app”. No PC, ícone de instalar na barra de endereço.</p>';
       h += '<button class="btn ghost sm" data-shareapp>Enviar o app para um amigo</button></div>';
       h += '<h3 class="sec-title">Backup</h3><div class="card"><p class="small">Grifos, anotações, favoritos e planos ficam neste aparelho. Exporte um backup para não perder nada ao trocar de celular.</p><div class="row gap"><button class="btn ghost" data-export>Exportar backup</button><label class="btn ghost">Importar<input type="file" accept="application/json,.json" id="imp" hidden></label></div></div>';
-      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.5</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
+      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-tour-again><span class="grow">Ver o tutorial</span><span class="chev">›</span></button><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.5</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
       if (c.user) h += '<button class="btn ghost" data-logout>Sair da conta</button>';
     }
     el.innerHTML = h;
@@ -383,7 +383,7 @@
     h += '<p class="about-greek"><span lang="el">γραφή</span> · <em>graphé</em>, “Escritura”</p>';
     h += '<p><b>O nome.</b> <em>Graphé</em> é a palavra grega usada por Paulo em 2Timóteo 3.16: “Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção e para a educação na justiça”. “Inspirada” traduz <em>theópneustos</em>, literalmente “soprada por Deus”. A Bíblia não é apenas um livro sobre Deus: é a Palavra que ele mesmo deu.</p>';
     h += '<p><b>O propósito.</b> Uma Bíblia de estudo gratuita, para ler, entender e aplicar as Escrituras no dia a dia. As notas aparecem nas passagens que pedem estudo: palavras no original hebraico e grego, contexto histórico, mapas, símbolos e as principais interpretações.</p>';
-    h += '<p><b>Os princípios.</b> A Bíblia Graphé parte da fé reformada, expressa na Confissão de Fé de Westminster e na Confissão Batista de 1689, e tem a Escritura como autoridade final (<em>sola Scriptura</em>). Onde cristãos sinceros divergem, as posições das diferentes tradições são apresentadas com respeito, para que o leitor examine tudo à luz da Palavra, como os bereanos (At 17.11).</p>';
+    h += '<p><b>Os princípios.</b> A Bíblia Graphé quer ser fiel às Escrituras e tem a Palavra de Deus como autoridade final (<em>sola Scriptura</em>). Onde cristãos sinceros divergem, as posições das diferentes tradições são apresentadas com respeito, para que o leitor examine tudo à luz da Palavra, como os bereanos (At 17.11).</p>';
     h += '<p><b>Sempre em aprimoramento.</b> O conteúdo é revisado e está em contínuo aprimoramento: novas notas, livros e recursos são adicionados regularmente. As notas são preparadas com apoio de ferramentas de inteligência artificial e não substituem a leitura atenta das Escrituras nem o ensino da sua igreja local. Hoje há notas de estudo em ' + esc(list) + '.</p>';
     h += '<p><b>Desenvolvimento.</b> Criada e desenvolvida por <b>Gabriel Landim</b>.</p>';
     h += '<p><b>Suporte e sugestões.</b> Encontrou um erro ou tem uma ideia? Escreva para <a href="mailto:bibliagraphe@gmail.com">bibliagraphe@gmail.com</a>.</p>';
@@ -403,6 +403,7 @@
       else if (t.dataset.sub !== undefined && t.hasAttribute('data-sub')) { sub = t.dataset.sub || null; G.renderMe(); window.scrollTo(0, 0); }
       else if (t.dataset.open) { const [b, c, v] = t.dataset.open.split('.').map(Number); G.go(b, c, v, true); }
       else if (t.hasAttribute('data-about')) G.openAbout();
+      else if (t.hasAttribute('data-tour-again')) G.startTour();
       else if (t.hasAttribute('data-photo')) G.pickPhoto();
       else if (t.dataset.img) { const im = U.imgs[+t.dataset.img]; if (im) G.openShare(im.b, im.c, im.v, im.v2, im); }
       else if (t.dataset.goTab) G.showTab(t.dataset.goTab);
@@ -460,7 +461,7 @@
   };
   /* aviso flutuante: aparece uma única vez, na primeira abertura */
   const firstPrompt = () => {
-    if (G.settings.notifPrompted || G.cloud.pushOn() || permDenied()) return;
+    if (G._touring || G.settings.notifPrompted || G.cloud.pushOn() || permDenied()) return;
     const ios = G.cloud.isIOS() && !G.cloud.isStandalone();
     if (!G.cloud.pushSupported() && !ios) return;
     if (G.layers && G.layers.length) return setTimeout(firstPrompt, 4000);
@@ -476,7 +477,13 @@
       else if (e.target.closest('[data-nf-x]')) { el.classList.remove('in'); setTimeout(() => el.remove(), 250); }
     });
   };
-  const waitBoot = setInterval(() => { if (!G._booted) return; clearInterval(waitBoot); setTimeout(firstPrompt, 1800); }, 300);
+  G.afterTour = () => setTimeout(firstPrompt, 1200);
+  /* primeira abertura: tutorial guiado; quem já usava o app vê só o aviso de notificações */
+  const waitBoot = setInterval(() => {
+    if (!G._booted) return; clearInterval(waitBoot);
+    if (G._fresh && !G.settings.tourDone && G.startTour) setTimeout(G.startTour, 900);
+    else setTimeout(firstPrompt, 1800);
+  }, 300);
 
   G.refreshViews = () => { if (G.tab === 'inicio') G.renderHome(); if (G.tab === 'eu') G.renderMe(); };
   G.onCloudChange = () => { G.checkMedals(); G.refreshViews(); };
