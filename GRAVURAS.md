@@ -4,7 +4,15 @@
 >
 > Comandos: `git fetch origin v1.4 && git checkout v1.4 && git pull --rebase origin v1.4` antes de começar; ao terminar cada parte, `node tools/validar.js` (precisa dar `problemas: 0`) e `git pull --rebase origin v1.4 && git push origin v1.4`. Outras sessões enviam ao mesmo ramo: mexa só em `img/` e nos arquivos `data/gravuras.js` e `data/fundos.js`.
 
-**Prioridade agora (1.5): Gênesis.** As 24 sugestões marcadas com `"lote": "1.5"` no topo de `data/gravuras-sugestoes.json` vêm primeiro. Elas acompanham os estudos novos de Gênesis: a criação, a queda e a expulsão do Éden com os espinhos e cardos, a coroa de espinhos de Mt 27 (que responde a Gn 3.18), Melquisedeque, o sacrifício de Isaque, a escada de Jacó, a história de José e a bênção de Judá. Confira em `data/gravuras.js` se a passagem já tem gravura antes de baixar outra. Gênesis deve terminar com pelo menos uma gravura em cada passagem-chave da lista. Depois continue o lote 1.4 do ponto em que parou.
+**Prioridade agora (1.6): Novo Testamento.** Antes de Gênesis e do restante do lote 1.4, faça as gravuras do Novo Testamento que estão em `data/gravuras-sugestoes.json`:
+
+1. **A gravura principal (`ref: 'intro'`) de cada livro do Novo Testamento que ainda não tem**: 1 e 2 Coríntios, Gálatas, Efésios, Filipenses, Colossenses, 1 e 2 Tessalonicenses, 1 e 2 Timóteo, Tito, Filemom, Tiago, 1 e 2 Pedro, 1, 2 e 3 João e Judas. Nas cartas, onde não há cena, use o retrato do autor ou do destinatário numa **série coerente de gravuras de apóstolos** em domínio público (Albrecht Dürer, Martin Schongauer, Lucas van Leyden) ou uma cena de Atos ligada à igreja da carta (Paulo em Corinto, em Éfeso, em Filipos, em Tessalônica).
+2. As 13 sugestões marcadas com `"lote": "1.6"` (Marcos 11, Lucas 20 e 21, Atos 21 a 26 e cenas das cartas).
+3. As demais sugestões do Novo Testamento do lote 1.4 (Mateus, Marcos, Lucas, João, Atos e Apocalipse).
+
+Depois volte ao lote 1.5 (Gênesis) e ao restante do lote 1.4.
+
+**Lote 1.5: Gênesis.** As 24 sugestões marcadas com `"lote": "1.5"` no topo de `data/gravuras-sugestoes.json` vêm primeiro. Elas acompanham os estudos novos de Gênesis: a criação, a queda e a expulsão do Éden com os espinhos e cardos, a coroa de espinhos de Mt 27 (que responde a Gn 3.18), Melquisedeque, o sacrifício de Isaque, a escada de Jacó, a história de José e a bênção de Judá. Confira em `data/gravuras.js` se a passagem já tem gravura antes de baixar outra. Gênesis deve terminar com pelo menos uma gravura em cada passagem-chave da lista. Depois continue o lote 1.4 do ponto em que parou.
 
 **Lote 1.4:** `data/gravuras-sugestoes.json` traz 159 sugestões, cobrindo quase todos os livros. **Apocalipse deve ser o livro mais ilustrado**: além das 26 sugestões dele, aproveite toda a série de Albrecht Dürer (1498), as xilogravuras de Lucas Cranach para o Novo Testamento de Lutero (1522), as de Hans Holbein (1523), as gravuras de Matthäus Merian (1630), Doré e Schnorr von Carolsfeld, sempre que a cena for fiel ao texto. Pule o que não tiver gravura boa em domínio público e liste no fim.
 

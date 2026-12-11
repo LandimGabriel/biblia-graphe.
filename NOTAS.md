@@ -4,7 +4,56 @@
 > Antes de começar: `git fetch origin v1.4 && git checkout v1.4 && git pull --rebase origin v1.4`.
 > Ao terminar cada livro: `node tools/validar.js` (precisa terminar com `problemas: 0`), commit e `git pull --rebase origin v1.4 && git push origin v1.4`.
 
-## Prioridade agora (1.5): Tarefa D, Gênesis primeiro
+## Prioridade agora (1.6): Tarefa F, o Novo Testamento inteiro
+
+> Esta tarefa passa na frente de tudo e substitui a Tarefa B e a parte do Novo Testamento da Tarefa E. A meta é **nenhum capítulo do Novo Testamento sem estudo**, num nível de seminário teológico, escrito para a igreja.
+
+### O que conta como "bem elaborado" nesta tarefa
+
+- **Todos os capítulos** de cada livro com nota, e **2 a 4 notas por capítulo** nas passagens que realmente pedem estudo. Nas cartas densas (Romanos, Efésios, Hebreus), pode passar disso.
+- Cada nota com **4 a 6 parágrafos** em `e`, seguindo o argumento do autor: o que o texto diz, por que diz (o fio da carta), o que significa no conjunto da Bíblia e o que muda na vida da igreja.
+- **Grego** em `w` (2 a 4 palavras centrais, com lema, transliteração, Strong e o sentido no contexto). Explique quando a gramática pesa: tempo verbal, genitivo, partícula, ordem das palavras.
+- **Contexto histórico** em `h`: a cidade, a igreja, o problema que motivou a carta, o mundo greco-romano e judaico.
+- **Teologia bíblica e sistemática**: ligue ao Antigo Testamento (`x`), mostre a doutrina (justificação, união com Cristo, santificação, igreja, sacramentos, escatologia) e cite as confissões em `cf` onde ajudarem.
+- **Textos difíceis com honestidade**, com `v` apresentando as leituras de forma justa e mostrando onde a interpretação da Bíblia Graphé se apoia: por exemplo, 1Co 7; 11.2-16; 12 a 14 (dons, `v` com continuísmo e cessacionismo); 15.29; 2Co 5.1-10; Gl 3 (lei e promessa); Ef 1.3-14 (eleição); Fp 2.5-11 (*kenosis*); Cl 2.11-12 (`pb: 1`); 2Ts 2.1-12; 1Tm 2.8-15; Hb 6.4-8 e 10.26-31; Tg 2.14-26 com Rm 3.28; 1Pe 3.18-22; 2Pe 1.20-21; 1Jo 5.6-8 (com nota textual sobre 1Jo 5.7); Jd 9 e 14.
+- `tm` em todas as notas, e `m` quando a carta citar lugares (Corinto, Éfeso, Filipos, Colossos, Tessalônica, Roma, Creta).
+
+### Metas por livro
+
+| Arquivo | Livro | Notas |
+|---|---|---|
+| notes-1corintios.js | 1 Coríntios (16 cap.) | ~55 |
+| notes-2corintios.js | 2 Coríntios (13) | ~35 |
+| notes-galatas.js | Gálatas (6) | ~25 |
+| notes-efesios.js | Efésios (6) | ~30 |
+| notes-filipenses.js | Filipenses (4) | ~18 |
+| notes-colossenses.js | Colossenses (4) | ~18 |
+| notes-1tessalonicenses.js | 1 Tessalonicenses (5) | ~14 |
+| notes-2tessalonicenses.js | 2 Tessalonicenses (3) | ~8 |
+| notes-1timoteo.js | 1 Timóteo (6) | ~18 |
+| notes-2timoteo.js | 2 Timóteo (4) | ~14 |
+| notes-tito.js | Tito (3) | ~9 |
+| notes-filemom.js | Filemom (1) | ~4 |
+| notes-hebreus.js | Hebreus (13) | ~50 |
+| notes-tiago.js | Tiago (5) | ~18 |
+| notes-1pedro.js | 1 Pedro (5) | ~18 |
+| notes-2pedro.js | 2 Pedro (3) | ~10 |
+| notes-1joao.js | 1 João (5) | ~18 |
+| notes-2joao.js e notes-3joao.js | 2 e 3 João | ~3 cada |
+| notes-judas.js | Judas (1) | ~6 |
+
+E os capítulos que ainda estão sem nota nos livros que já têm: **Marcos 11**, **Lucas 20 e 21**, **Atos 21 a 25** (2 a 3 notas cada, nos arquivos existentes, sem mudar o `r` das notas atuais).
+
+### Sessões em paralelo (cada uma mexe só nos seus arquivos)
+
+- **F1:** 1 Coríntios, 2 Coríntios, Marcos 11, Lucas 20 e 21.
+- **F2:** Gálatas, Efésios, Filipenses, Colossenses, Atos 21 a 25.
+- **F3:** Hebreus, Tiago, 1 Pedro, 2 Pedro, Judas.
+- **F4:** 1 e 2 Tessalonicenses, 1 e 2 Timóteo, Tito, Filemom, 1, 2 e 3 João.
+
+Envie **ao terminar cada livro** (`git pull --rebase origin v1.4`, `node tools/validar.js` com `problemas: 0`, commit e push). Se o limite do dia estiver acabando, envie o que já estiver pronto antes de parar.
+
+## Antes (1.5, feito): Tarefa D, Gênesis primeiro
 
 > **O tema `tipologia` foi retirado do app.** Não use mais esse id em `tm` (o validador recusa). As ligações com Cristo continuam, escritas dentro da própria nota.
 

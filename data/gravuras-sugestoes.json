@@ -1,5 +1,89 @@
 [
  {
+  "livro": "mc",
+  "ref": "Mc 11.1-11",
+  "titulo": "A entrada triunfal em Jerusalém",
+  "busca": "Doré entry of Jesus into Jerusalem OR Carolsfeld triumphal entry",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mc",
+  "ref": "Mc 11.15-18",
+  "titulo": "Jesus purifica o templo",
+  "busca": "Doré Jesus drives money changers temple",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 21.5-6",
+  "titulo": "Jesus anuncia a destruição do templo",
+  "busca": "Doré destruction of Jerusalem temple OR Carolsfeld",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 20.9-19",
+  "titulo": "Os lavradores maus",
+  "busca": "Wicked husbandmen parable engraving 19th century",
+  "lote": "1.6"
+ },
+ {
+  "livro": "at",
+  "ref": "At 21.30-36",
+  "titulo": "Paulo preso no templo",
+  "busca": "Doré Paul arrested OR Carolsfeld Paul seized temple",
+  "lote": "1.6"
+ },
+ {
+  "livro": "at",
+  "ref": "At 26.24-29",
+  "titulo": "Paulo diante de Agripa",
+  "busca": "Paul before Agrippa engraving Doré OR Carolsfeld",
+  "lote": "1.6"
+ },
+ {
+  "livro": "fp",
+  "ref": "Fp 1.12-14",
+  "titulo": "Paulo preso escreve às igrejas",
+  "busca": "Paul in prison engraving 19th century OR Rembrandt Paul prison etching",
+  "lote": "1.6"
+ },
+ {
+  "livro": "2tm",
+  "ref": "2Tm 4.6-8",
+  "titulo": "Combati o bom combate",
+  "busca": "Saint Paul in prison Rome engraving OR Dürer St Paul 1514",
+  "lote": "1.6"
+ },
+ {
+  "livro": "hb",
+  "ref": "Hb 11.1-40",
+  "titulo": "Os heróis da fé",
+  "busca": "Carolsfeld heroes of faith OR Doré Abraham faith",
+  "lote": "1.6"
+ },
+ {
+  "livro": "hb",
+  "ref": "Hb 9.1-12",
+  "titulo": "O tabernáculo e o sumo sacerdote",
+  "busca": "tabernacle high priest engraving 19th century",
+  "lote": "1.6"
+ },
+ {
+  "livro": "1jo",
+  "ref": "1Jo 1.1-4",
+  "titulo": "O que vimos e apalpamos",
+  "busca": "Saint John apostle engraving Dürer OR Schongauer",
+  "lote": "1.6"
+ },
+ {
+  "livro": "fm",
+  "ref": "Fm 1.10-16",
+  "titulo": "Onésimo volta a Filemom",
+  "busca": "Onesimus Philemon engraving 19th century",
+  "lote": "1.6"
+ },
+ {
   "livro": "gn",
   "ref": "Gn 1.26-31",
   "titulo": "A criação do homem",
