@@ -44,12 +44,31 @@
 
 E os capítulos que ainda estão sem nota nos livros que já têm: **Marcos 11**, **Lucas 20 e 21**, **Atos 21 a 25** (2 a 3 notas cada, nos arquivos existentes, sem mudar o `r` das notas atuais).
 
+### Regra de cobertura: toda perícope com estudo
+
+Não basta ter nota em todo capítulo. **Cada perícope** (cada seção que as Bíblias de estudo separam com um título, como "A parábola do semeador" ou "A armadura de Deus") precisa de pelo menos uma nota. Antes de escrever um livro, liste as perícopes dele e confira quais já têm nota.
+
+### Tarefa G: adensar os livros do Novo Testamento que já têm notas
+
+Hoje eles cobrem os capítulos, mas deixam muitas perícopes sem estudo. Acrescente notas novas (sem mudar o `r` das existentes) até chegar perto de:
+
+| Livro | Hoje | Meta |
+|---|---|---|
+| Apocalipse | 92 | ~140 |
+| Mateus | 60 | ~110 |
+| Marcos | 35 | ~65 |
+| Lucas | 50 | ~110 |
+| João | 70 | ~110 |
+| Atos | 45 | ~95 |
+| Romanos | 70 | ~90 |
+
 ### Sessões em paralelo (cada uma mexe só nos seus arquivos)
 
-- **F1:** 1 Coríntios, 2 Coríntios, Marcos 11, Lucas 20 e 21.
-- **F2:** Gálatas, Efésios, Filipenses, Colossenses, Atos 21 a 25.
-- **F3:** Hebreus, Tiago, 1 Pedro, 2 Pedro, Judas.
-- **F4:** 1 e 2 Tessalonicenses, 1 e 2 Timóteo, Tito, Filemom, 1, 2 e 3 João.
+- **F1:** 1 Coríntios, 2 Coríntios, Marcos 11, Lucas 20 e 21. Depois, Tarefa G em **Marcos**.
+- **F2:** Gálatas, Efésios, Filipenses, Colossenses, Atos 21 a 25. Depois, Tarefa G em **Atos**.
+- **F3:** Hebreus, Tiago, 1 Pedro, 2 Pedro, Judas. Depois, Tarefa G em **Romanos**.
+- **F4:** 1 e 2 Tessalonicenses, 1 e 2 Timóteo, Tito, Filemom, 1, 2 e 3 João. Depois, Tarefa G em **João**.
+- **F5:** Tarefa G em **Apocalipse** primeiro, depois **Mateus** e **Lucas**.
 
 Envie **ao terminar cada livro** (`git pull --rebase origin v1.4`, `node tools/validar.js` com `problemas: 0`, commit e push). Se o limite do dia estiver acabando, envie o que já estiver pronto antes de parar.
 
