@@ -7,7 +7,9 @@
 **Prioridade agora (1.6): Novo Testamento.** Antes de Gênesis e do restante do lote 1.4, faça as gravuras do Novo Testamento que estão em `data/gravuras-sugestoes.json`:
 
 1. **A gravura principal (`ref: 'intro'`) de cada livro do Novo Testamento que ainda não tem**: 1 e 2 Coríntios, Gálatas, Efésios, Filipenses, Colossenses, 1 e 2 Tessalonicenses, 1 e 2 Timóteo, Tito, Filemom, Tiago, 1 e 2 Pedro, 1, 2 e 3 João e Judas. Nas cartas, onde não há cena, use o retrato do autor ou do destinatário numa **série coerente de gravuras de apóstolos** em domínio público (Albrecht Dürer, Martin Schongauer, Lucas van Leyden) ou uma cena de Atos ligada à igreja da carta (Paulo em Corinto, em Éfeso, em Filipos, em Tessalônica).
-2. As 13 sugestões marcadas com `"lote": "1.6"` (Marcos 11, Lucas 20 e 21, Atos 21 a 26 e cenas das cartas).
+2. As sugestões marcadas com `"lote": "1.6"`: **os milagres e as parábolas** dos Evangelhos, **as criaturas e visões do Apocalipse** (os seres viventes, os anjos, o dragão, as bestas, as bodas do Cordeiro, o lago de fogo) e, para acompanhar Ap 4, os serafins de Isaías 6 e os querubins de Ezequiel 1, além de Marcos 11, Lucas 20 e 21, Atos 21 a 26 e cenas das cartas.
+   - Em Apocalipse, prefira a série de xilogravuras de **Albrecht Dürer (1498)**, que cobre quase todas as visões, e complete com Doré e Carolsfeld. Mostre as criaturas como o texto as descreve, sem acrescentar detalhes que a Bíblia não dá.
+   - Se uma cena não tiver gravura boa em domínio público, pule e registre no relatório final.
 3. As demais sugestões do Novo Testamento do lote 1.4 (Mateus, Marcos, Lucas, João, Atos e Apocalipse).
 
 Depois volte ao lote 1.5 (Gênesis) e ao restante do lote 1.4.

@@ -84,6 +84,370 @@
   "lote": "1.6"
  },
  {
+  "livro": "mt",
+  "ref": "Mt 8.1-4",
+  "titulo": "Jesus cura o leproso",
+  "busca": "Doré Jesus heals leper OR Carolsfeld Jesus heals leper",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 8.5-13",
+  "titulo": "O servo do centurião",
+  "busca": "Doré centurion servant healed OR Carolsfeld centurion servant healed",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 8.23-27",
+  "titulo": "Jesus acalma a tempestade no mar",
+  "busca": "Doré Christ stilling the tempest OR Carolsfeld Christ stilling the tempest",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 9.1-8",
+  "titulo": "O paralítico descido pelo telhado",
+  "busca": "Doré paralytic let down through roof OR Carolsfeld paralytic let down through roof",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 9.18-26",
+  "titulo": "A mulher que tocou a orla do manto",
+  "busca": "Doré woman touches hem of garment OR Carolsfeld woman touches hem of garment",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 9.27-31",
+  "titulo": "Jesus cura dois cegos",
+  "busca": "Doré Jesus heals two blind men OR Carolsfeld Jesus heals two blind men",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 12.9-14",
+  "titulo": "A mão ressequida curada no sábado",
+  "busca": "Doré man with withered hand OR Carolsfeld man with withered hand",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 14.13-21",
+  "titulo": "A multiplicação dos pães e peixes",
+  "busca": "Doré feeding of five thousand OR Carolsfeld feeding of five thousand",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 14.25-27",
+  "titulo": "Jesus anda sobre as águas",
+  "busca": "Doré Jesus walking on water OR Carolsfeld Jesus walking on water",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 15.21-28",
+  "titulo": "A fé da mulher cananeia",
+  "busca": "Doré Canaanite woman faith OR Carolsfeld Canaanite woman faith",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 17.14-18",
+  "titulo": "O menino liberto do demônio",
+  "busca": "Doré Jesus heals possessed boy OR Carolsfeld Jesus heals possessed boy",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mc",
+  "ref": "Mc 7.31-37",
+  "titulo": "O surdo-mudo: Efatá",
+  "busca": "Doré deaf mute healed Ephphatha OR Carolsfeld deaf mute healed Ephphatha",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mc",
+  "ref": "Mc 8.22-26",
+  "titulo": "O cego de Betsaida",
+  "busca": "Doré blind man Bethsaida OR Carolsfeld blind man Bethsaida",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 4.38-41",
+  "titulo": "Jesus cura a sogra de Pedro e muitos doentes",
+  "busca": "Doré Jesus healing the sick evening OR Carolsfeld Jesus healing the sick evening",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 7.11-17",
+  "titulo": "O filho da viúva de Naim",
+  "busca": "Doré raising widow's son Nain OR Carolsfeld raising widow's son Nain",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 8.40-56",
+  "titulo": "A filha de Jairo",
+  "busca": "Doré raising daughter of Jairus OR Carolsfeld raising daughter of Jairus",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 13.10-17",
+  "titulo": "A mulher encurvada",
+  "busca": "Doré woman bent over healed OR Carolsfeld woman bent over healed",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 17.11-19",
+  "titulo": "Os dez leprosos",
+  "busca": "Doré ten lepers healed OR Carolsfeld ten lepers healed",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 22.50-51",
+  "titulo": "Jesus cura a orelha do servo",
+  "busca": "Doré healing ear of Malchus OR Carolsfeld healing ear of Malchus",
+  "lote": "1.6"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 4.46-54",
+  "titulo": "O filho do oficial do rei",
+  "busca": "Doré nobleman's son healed OR Carolsfeld nobleman's son healed",
+  "lote": "1.6"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 6.16-21",
+  "titulo": "Jesus caminha sobre o mar",
+  "busca": "Doré Jesus walking on the sea OR Carolsfeld Jesus walking on the sea",
+  "lote": "1.6"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 9.1-12",
+  "titulo": "O cego de nascença em Siloé",
+  "busca": "Doré man born blind pool of Siloam OR Carolsfeld man born blind pool of Siloam",
+  "lote": "1.6"
+ },
+ {
+  "livro": "jo",
+  "ref": "Jo 21.1-14",
+  "titulo": "A segunda pesca maravilhosa",
+  "busca": "Doré miraculous draught of fishes OR Carolsfeld miraculous draught of fishes",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 7.24-27",
+  "titulo": "A casa sobre a rocha",
+  "busca": "Doré house built on rock parable OR Carolsfeld house built on rock parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 13.24-30",
+  "titulo": "O joio e o trigo",
+  "busca": "Doré parable wheat and tares OR Carolsfeld parable wheat and tares",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 13.31-32",
+  "titulo": "O grão de mostarda",
+  "busca": "Doré mustard seed parable OR Carolsfeld mustard seed parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 13.44-46",
+  "titulo": "O tesouro escondido e a pérola",
+  "busca": "Doré hidden treasure pearl parable OR Carolsfeld hidden treasure pearl parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 13.47-50",
+  "titulo": "A rede",
+  "busca": "Doré parable of the net fishermen OR Carolsfeld parable of the net fishermen",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 18.23-35",
+  "titulo": "O servo que não perdoou",
+  "busca": "Doré unmerciful servant parable OR Carolsfeld unmerciful servant parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 20.1-16",
+  "titulo": "Os trabalhadores da vinha",
+  "busca": "Doré labourers in the vineyard OR Carolsfeld labourers in the vineyard",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 21.28-32",
+  "titulo": "Os dois filhos",
+  "busca": "Doré parable two sons OR Carolsfeld parable two sons",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 22.1-14",
+  "titulo": "As bodas do filho do rei",
+  "busca": "Doré marriage feast parable wedding garment OR Carolsfeld marriage feast parable wedding garment",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 25.14-30",
+  "titulo": "Os talentos",
+  "busca": "Doré parable of the talents OR Carolsfeld parable of the talents",
+  "lote": "1.6"
+ },
+ {
+  "livro": "mt",
+  "ref": "Mt 25.31-46",
+  "titulo": "As ovelhas e os bodes",
+  "busca": "Doré sheep and goats last judgment OR Carolsfeld sheep and goats last judgment",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 12.16-21",
+  "titulo": "O rico insensato",
+  "busca": "Doré rich fool parable OR Carolsfeld rich fool parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 14.15-24",
+  "titulo": "A grande ceia",
+  "busca": "Doré great supper parable OR Carolsfeld great supper parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 15.3-7",
+  "titulo": "A ovelha perdida",
+  "busca": "Doré lost sheep good shepherd OR Carolsfeld lost sheep good shepherd",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 15.8-10",
+  "titulo": "A dracma perdida",
+  "busca": "Doré lost coin parable OR Carolsfeld lost coin parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 16.1-9",
+  "titulo": "O administrador infiel",
+  "busca": "Doré unjust steward parable OR Carolsfeld unjust steward parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 18.1-8",
+  "titulo": "A viúva persistente",
+  "busca": "Doré unjust judge widow parable OR Carolsfeld unjust judge widow parable",
+  "lote": "1.6"
+ },
+ {
+  "livro": "lc",
+  "ref": "Lc 18.9-14",
+  "titulo": "O fariseu e o publicano",
+  "busca": "Doré Pharisee and publican OR Carolsfeld Pharisee and publican",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 5.11-14",
+  "titulo": "Milhares de anjos adoram o Cordeiro",
+  "busca": "angels worship Lamb Revelation Dürer",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 8.1-5",
+  "titulo": "O anjo com o incensário de ouro",
+  "busca": "angel golden censer Revelation Dürer",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 9.16-19",
+  "titulo": "Os cavalos com cabeça de leão",
+  "busca": "horses lion heads Revelation engraving",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 12.13-17",
+  "titulo": "O dragão persegue a mulher",
+  "busca": "Doré dragon pursues woman wings eagle Revelation OR Carolsfeld dragon pursues woman wings eagle Revelation",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 14.1-5",
+  "titulo": "O Cordeiro no monte Sião",
+  "busca": "Lamb Mount Zion 144000 Dürer",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 14.6-11",
+  "titulo": "Os três anjos que voam no céu",
+  "busca": "Doré three angels flying Revelation OR Carolsfeld three angels flying Revelation",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 19.1-10",
+  "titulo": "As bodas do Cordeiro",
+  "busca": "marriage supper of the Lamb engraving",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 19.17-21",
+  "titulo": "A besta e o falso profeta lançados no lago de fogo",
+  "busca": "beast false prophet lake of fire Doré",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ap",
+  "ref": "Ap 20.7-10",
+  "titulo": "Satanás solto e derrotado",
+  "busca": "Satan cast into lake of fire Doré",
+  "lote": "1.6"
+ },
+ {
+  "livro": "is",
+  "ref": "Is 6.1-7",
+  "titulo": "Os serafins diante do trono",
+  "busca": "seraphim Isaiah vision engraving Doré",
+  "lote": "1.6"
+ },
+ {
+  "livro": "ez",
+  "ref": "Ez 1.4-28",
+  "titulo": "Os querubins e as rodas da visão de Ezequiel",
+  "busca": "Ezekiel vision cherubim wheels engraving",
+  "lote": "1.6"
+ },
+ {
   "livro": "gn",
   "ref": "Gn 1.26-31",
   "titulo": "A criação do homem",
