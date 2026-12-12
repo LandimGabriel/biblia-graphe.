@@ -36,5 +36,24 @@
     "lugar": "oliveiras",
     "titulo": "Monte das Oliveiras e o Getsêmani, vistos da cidade",
     "quando": "c. 1890-1900"
+  },
+  {
+    "local_file": "getsemani-oliveiras-c1900.jpg",
+    "commons_title": "File:Garden of Gethsemane, Jerusalem, Holy Land-LCCN2002725020.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Garden_of_Gethsemane,_Jerusalem,_Holy_Land-LCCN2002725020.jpg",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Garden_of_Gethsemane%2C_Jerusalem%2C_Holy_Land-LCCN2002725020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "artist": "",
+    "date": "between 1890 and 1900date QS:P571,+1500-00-00T00:00:00Z/6,P1319,+1890-00-00T00:00:00Z/9,P1326,+1900-00-00T00:00:00Z/9",
+    "license": "Public domain",
+    "license_url": "",
+    "width": 3756,
+    "height": 2820,
+    "final_width": 1200,
+    "final_height": 825,
+    "final_bytes": 221806,
+    "jpeg_quality": 55,
+    "lugar": "getsemani",
+    "titulo": "Oliveiras do Getsêmani, local tradicional",
+    "quando": "c. 1890-1900"
   }
 ]
