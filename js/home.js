@@ -369,7 +369,7 @@
       else h += '<p class="small"><b>Para instalar:</b> no iPhone, toque em Compartilhar e em “Adicionar à Tela de Início”. No Android, menu ⋮ do navegador → “Instalar app”. No PC, ícone de instalar na barra de endereço.</p>';
       h += '<button class="btn ghost sm" data-shareapp>Enviar o app para um amigo</button></div>';
       h += '<h3 class="sec-title">Backup</h3><div class="card"><p class="small">Grifos, anotações, favoritos e planos ficam neste aparelho. Exporte um backup para não perder nada ao trocar de celular.</p><div class="row gap"><button class="btn ghost" data-export>Exportar backup</button><label class="btn ghost">Importar<input type="file" accept="application/json,.json" id="imp" hidden></label></div></div>';
-      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-tour-again><span class="grow">Ver o tutorial</span><span class="chev">›</span></button><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.5</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
+      h += '<h3 class="sec-title">Sobre</h3><div class="list"><button class="list-row" data-tour-again><span class="grow">Ver o tutorial</span><span class="chev">›</span></button><button class="list-row" data-about><span class="grow">Sobre a Bíblia Graphé</span><span class="muted small">Versão 1.6</span><span class="chev">›</span></button><a class="list-row" href="mailto:bibliagraphe@gmail.com?subject=Suporte%20B%C3%ADblia%20Graph%C3%A9"><span class="grow">Suporte e sugestões</span><span class="muted small">bibliagraphe@gmail.com</span><span class="chev">›</span></a></div>';
       if (c.user) h += '<button class="btn ghost" data-logout>Sair da conta</button>';
     }
     el.innerHTML = h;
@@ -388,7 +388,7 @@
     h += '<p><b>Desenvolvimento.</b> Criada e desenvolvida por <b>Gabriel Landim</b>.</p>';
     h += '<p><b>Suporte e sugestões.</b> Encontrou um erro ou tem uma ideia? Escreva para <a href="mailto:bibliagraphe@gmail.com">bibliagraphe@gmail.com</a>.</p>';
     h += '<h4>Créditos</h4><p class="small">' + Object.values(G.TR).map((t) => esc(t.credit)).join('<br>') + '<br>Referências cruzadas: OpenBible.info (CC BY). Gravuras: domínio público, com créditos em cada imagem. Fontes: Bitter, Inter e Cardo (SIL OFL).</p>';
-    h += '<p class="muted small">Versão 1.5 · Gratuita, sem anúncios.</p></div>';
+    h += '<p class="muted small">Versão 1.6 · Gratuita, sem anúncios.</p></div>';
     el.innerHTML = h; el.scrollTop = 0;
     el.onclick = (e) => { if (e.target.closest('[data-close]')) G.popLayer(); };
     if (!el.classList.contains('open')) G.openSheetEl(el);
